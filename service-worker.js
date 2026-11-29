@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pho-loksewa-v611';
+const CACHE_NAME = 'pho-loksewa-v612';
 const FILES_TO_CACHE = [
   './index.html',
   './manifest.json',

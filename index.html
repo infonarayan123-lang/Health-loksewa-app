@@ -1821,6 +1821,13 @@ button,input,select,textarea{font-family:var(--hl-font)}
 
   /* ===== Subject pick screen only: attractive cards (scoped, other screens unchanged) ===== */
   @keyframes spUp{ from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
+  /* ===== All other link cards (Resources, Acts, Samsamayik, Dictionary PDFs): same polish, looks only ===== */
+  .link-card{ position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.07); animation:spUp .4s ease both; transition:transform .18s ease; }
+  .link-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#14B8A6; }
+  .link-card:active{ transform:scale(0.975); }
+  .link-card .lc-arrow{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.1); color:#fff; flex-shrink:0; font-size:15px; }
+  .link-card .lc-icon{ border-radius:12px; width:40px; height:40px; }
+  @media (prefers-reduced-motion:reduce){ .link-card{ animation:none; transition:none; } }
   #subjectPickScreen .back-link{
     margin:14px 0 0 20px; padding:7px 14px; border-radius:999px; align-self:flex-start; width:fit-content; max-width:calc(100% - 40px);
     background:rgba(20,184,166,0.14); color:#5EEAD4; border:1px solid rgba(20,184,166,0.35);
@@ -29442,7 +29449,7 @@ function hlSafeCssUrl_(u){
 // When the app starts needing a newer backend feature, add it to HL_EXPECTED_BACKEND_ here.
 // ==========================================================================================
 try{ if(document.fonts && document.fonts.load){ document.fonts.load('400 16px Tinos'); document.fonts.load('700 16px Tinos'); document.fonts.load('400 16px "Noto Serif Devanagari"', '\u0905'); document.fonts.load('700 16px "Noto Serif Devanagari"', '\u0905'); } }catch(e){}   // the pictures (canvas) need the fonts ready
-const HL_APP_VERSION_ = 'v611';
+const HL_APP_VERSION_ = 'v612';
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
