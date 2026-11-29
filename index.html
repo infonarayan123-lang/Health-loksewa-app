@@ -1861,6 +1861,72 @@ button,input,select,textarea{font-family:var(--hl-font)}
     background:linear-gradient(135deg,#0F766E,#1E3A8A); border-color:rgba(94,234,212,0.45);
     box-shadow:0 6px 18px rgba(20,184,166,0.28), inset 0 1px 0 rgba(255,255,255,0.18);
   }
+  #pastQuestionsYearScreen .back-link{
+    margin:14px 0 0 20px; padding:7px 14px; border-radius:999px; align-self:flex-start; width:fit-content; max-width:calc(100% - 40px);
+    background:rgba(20,184,166,0.14); color:#5EEAD4; border:1px solid rgba(20,184,166,0.35);
+  }
+  body.light-mode #pastQuestionsYearScreen .back-link{ color:#0F766E; background:rgba(15,118,110,0.08); border-color:rgba(15,118,110,0.3); }
+  #pastQuestionsYearList .link-card{
+    position:relative; overflow:hidden; padding:13px 14px 13px 13px; gap:13px;
+    border:1px solid rgba(255,255,255,0.07);
+    animation:spUp .45s ease both; animation-delay:calc(var(--i,0) * 40ms);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  #pastQuestionsYearList .link-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--sp-c1,#14B8A6);
+  }
+  #pastQuestionsYearList .link-card:active{ transform:scale(0.975); }
+  #pastQuestionsYearList .sp-badge{
+    width:44px; height:44px; border-radius:13px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:22px; background:linear-gradient(135deg,var(--sp-c1,#14B8A6),var(--sp-c2,#0F766E));
+    box-shadow:0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  #pastQuestionsYearList .sp-num{
+    position:absolute; right:56px; top:6px; font-size:34px; font-weight:800; line-height:1;
+    color:rgba(255,255,255,0.05); pointer-events:none;
+  }
+  #pastQuestionsYearList .lc-text{ min-width:0; }
+  #pastQuestionsYearList .lc-text h4{ font-size:14.5px; line-height:1.3; }
+  #pastQuestionsYearList .lc-text p{ color:rgba(255,255,255,0.6); }
+  #pastQuestionsYearList .sp-marks{
+    display:inline-block; margin-top:5px; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;
+    background:rgba(255,255,255,0.1); color:#FDE68A; border:1px solid rgba(253,230,138,0.3);
+  }
+  #pastQuestionsYearList .lc-arrow{
+    width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.1); color:#fff; flex-shrink:0; font-size:15px;
+  }
+  #pastQuestionsYearList .link-card.sp-all{
+    background:linear-gradient(135deg,#0F766E,#1E3A8A); border-color:rgba(94,234,212,0.45);
+    box-shadow:0 6px 18px rgba(20,184,166,0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+
+  /* ===== Set list (Subject-wise step 2): looks only, markup unchanged ===== */
+  #setSelectList .set-card{
+    position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:14px 16px;
+    background:linear-gradient(135deg,#1A2A45,#0F1C2E); color:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.09);
+    animation:spUp .45s ease both; transition:transform .18s ease;
+  }
+  #setSelectList .set-card:active{ transform:scale(0.975); }
+  #setSelectList .set-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#14B8A6; }
+  #setSelectList .set-card:nth-child(1){animation-delay:0ms}#setSelectList .set-card:nth-child(2){animation-delay:40ms}
+  #setSelectList .set-card:nth-child(3){animation-delay:80ms}#setSelectList .set-card:nth-child(4){animation-delay:120ms}
+  #setSelectList .set-card:nth-child(n+5){animation-delay:160ms}
+  #setSelectList .set-icon{ width:46px; height:46px; border-radius:14px; font-size:20px; background:linear-gradient(135deg,#14B8A6,#0F766E); box-shadow:0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3); }
+  #setSelectList .set-text h4{ color:#fff; font-size:15px; }
+  #setSelectList .set-text p{ color:rgba(255,255,255,0.65); }
+  #setSelectList .set-card.completed{ background:linear-gradient(135deg,#064E3B,#0F2A24); border-color:rgba(52,211,153,0.5); }
+  #setSelectList .set-card.completed::before{ background:#34D399; }
+  #setSelectList .set-card.completed .set-icon{ background:linear-gradient(135deg,#34D399,#059669); }
+  #setSelectList .set-card.completed .set-badge{ color:#6EE7B7; font-weight:800; background:rgba(52,211,153,0.15); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; }
+  #setSelectList .set-card.locked{ opacity:0.6; background:linear-gradient(135deg,#1B2330,#121822); }
+  #setSelectList .set-card.locked::before{ background:#64748B; }
+  #setSelectList .set-card.locked .set-icon{ background:linear-gradient(135deg,#64748B,#475569); }
+  #setSelectList .pdf-download-btn{ border-radius:10px; }
+  #setSelectScreen .back-link{ margin:14px 0 0 20px; padding:7px 14px; border-radius:999px; align-self:flex-start; width:fit-content; background:rgba(20,184,166,0.14); color:#5EEAD4; border:1px solid rgba(20,184,166,0.35); }
+  body.light-mode #setSelectScreen .back-link{ color:#0F766E; background:rgba(15,118,110,0.08); border-color:rgba(15,118,110,0.3); }
+  #pastQuestionsYearList{ margin-top:14px; }
   @media (prefers-reduced-motion:reduce){ #subjectPickList .link-card{ animation:none; transition:none; } }
   .link-group-label{
     font-size:11px; font-weight:700; text-transform:uppercase;
@@ -26388,6 +26454,7 @@ function renderPastQuestionsPosts(){
   });
 }
 
+const PQ_COLS_ = [['#F59E0B','#B45309'],['#6366F1','#4338CA'],['#14B8A6','#0F766E'],['#EC4899','#BE185D'],['#0EA5E9','#0369A1'],['#22C55E','#15803D']];
 function renderPastQuestionsList(){
   const papers = PAST_QUESTIONS_BY_POST[currentMcqPost] || [];
   if(papers.length === 0){
@@ -26396,8 +26463,9 @@ function renderPastQuestionsList(){
     return;
   }
   document.getElementById('pastQuestionsYearList').innerHTML = papers.map(paper => `
-    <a class="link-card" href="#" data-paper="${hlEsc(paper)}">
-      <div class="lc-text"><h4>${hlEsc(paper)}</h4><p>Real past exam questions</p></div>
+    <a class="link-card" href="#" data-paper="${hlEsc(paper)}" style="--i:${papers.indexOf(paper)}; --sp-c1:${PQ_COLS_[papers.indexOf(paper) % PQ_COLS_.length][0]}; --sp-c2:${PQ_COLS_[papers.indexOf(paper) % PQ_COLS_.length][1]};">
+      <div class="sp-badge" aria-hidden="true">📜</div>
+      <div class="lc-text"><h4>${hlEsc(paper)}</h4><p>Real past exam questions</p><span class="sp-marks">Past paper</span></div>
       <div class="lc-arrow">→</div>
     </a>
   `).join('');
@@ -29374,7 +29442,7 @@ function hlSafeCssUrl_(u){
 // When the app starts needing a newer backend feature, add it to HL_EXPECTED_BACKEND_ here.
 // ==========================================================================================
 try{ if(document.fonts && document.fonts.load){ document.fonts.load('400 16px Tinos'); document.fonts.load('700 16px Tinos'); document.fonts.load('400 16px "Noto Serif Devanagari"', '\u0905'); document.fonts.load('700 16px "Noto Serif Devanagari"', '\u0905'); } }catch(e){}   // the pictures (canvas) need the fonts ready
-const HL_APP_VERSION_ = 'v610';
+const HL_APP_VERSION_ = 'v611';
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
