@@ -1818,6 +1818,50 @@ button,input,select,textarea{font-family:var(--hl-font)}
   .link-card .lc-text h4{ font-family:var(--hl-font); font-size:14.5px; margin-bottom:2px; color:#fff; }
   .link-card .lc-text p{ font-size:12px; color:rgba(255,255,255,0.65); }
   .link-card .lc-arrow{ margin-left:auto; color:rgba(255,255,255,0.5); font-size:16px; }
+
+  /* ===== Subject pick screen only: attractive cards (scoped, other screens unchanged) ===== */
+  @keyframes spUp{ from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
+  #subjectPickScreen .back-link{
+    margin:14px 0 0 20px; padding:7px 14px; border-radius:999px; align-self:flex-start; width:fit-content; max-width:calc(100% - 40px);
+    background:rgba(20,184,166,0.14); color:#5EEAD4; border:1px solid rgba(20,184,166,0.35);
+  }
+  body.light-mode #subjectPickScreen .back-link{ color:#0F766E; background:rgba(15,118,110,0.08); border-color:rgba(15,118,110,0.3); }
+  #subjectPickScreen .sp-sub{ font-size:12.5px; opacity:0.75; margin:-6px 0 14px; }
+  #subjectPickList .link-card{
+    position:relative; overflow:hidden; padding:13px 14px 13px 13px; gap:13px;
+    border:1px solid rgba(255,255,255,0.07);
+    animation:spUp .45s ease both; animation-delay:calc(var(--i,0) * 40ms);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  #subjectPickList .link-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--sp-c1,#14B8A6);
+  }
+  #subjectPickList .link-card:active{ transform:scale(0.975); }
+  #subjectPickList .sp-badge{
+    width:44px; height:44px; border-radius:13px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:22px; background:linear-gradient(135deg,var(--sp-c1,#14B8A6),var(--sp-c2,#0F766E));
+    box-shadow:0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  #subjectPickList .sp-num{
+    position:absolute; right:56px; top:6px; font-size:34px; font-weight:800; line-height:1;
+    color:rgba(255,255,255,0.05); pointer-events:none;
+  }
+  #subjectPickList .lc-text{ min-width:0; }
+  #subjectPickList .lc-text h4{ font-size:14.5px; line-height:1.3; }
+  #subjectPickList .lc-text p{ color:rgba(255,255,255,0.6); }
+  #subjectPickList .sp-marks{
+    display:inline-block; margin-top:5px; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;
+    background:rgba(255,255,255,0.1); color:#FDE68A; border:1px solid rgba(253,230,138,0.3);
+  }
+  #subjectPickList .lc-arrow{
+    width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.1); color:#fff; flex-shrink:0; font-size:15px;
+  }
+  #subjectPickList .link-card.sp-all{
+    background:linear-gradient(135deg,#0F766E,#1E3A8A); border-color:rgba(94,234,212,0.45);
+    box-shadow:0 6px 18px rgba(20,184,166,0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  @media (prefers-reduced-motion:reduce){ #subjectPickList .link-card{ animation:none; transition:none; } }
   .link-group-label{
     font-size:11px; font-weight:700; text-transform:uppercase;
     letter-spacing:0.05em; color:var(--crimson); margin:16px 0 8px;
@@ -7139,6 +7183,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
     <div class="back-link" data-back="mcqPost">← Back to Posts</div>
     <div class="home-body">
       <div class="section-title">Subject-wise MCQs — choose a subject</div>
+      <div class="sp-sub" id="subjectPickSub"></div>
       <div id="subjectPickList"></div>
       <button class="calc-btn" id="subjectPickAdminAdd" style="display:none; margin-top:14px; width:100%;">➕ Add questions to this exam (admin)</button>
     </div>
@@ -25223,16 +25268,31 @@ function renderSubjectPick(){
       return;
     }
 
-    document.getElementById('subjectPickList').innerHTML = subjectsForThisPost.map(s => {
+    // Looks only: a colour + emoji per subject (picked from the subject name; same name always gives the same look).
+    const SP_COLS = [['#14B8A6','#0F766E'],['#6366F1','#4338CA'],['#F59E0B','#B45309'],['#EC4899','#BE185D'],['#0EA5E9','#0369A1'],['#22C55E','#15803D']];
+    const SP_ICONS = [['epidem','🦠'],['statist','📊'],['demograph','👥'],['nutrition','🥗'],['food','🥗'],['environment','🌿'],['sanitation','🚰'],['occupation','🦺'],['educat','📣'],['planning','🗂️'],['manage','🗂️'],['international','🌍'],['child','🧒'],['reproduct','🤰'],['skin','🩹'],['surg','🔪'],['eye','👁️'],['mental','🧠'],['oral','🦷'],['first aid','🚑'],['emergency','🚑'],['medicine','💊'],['pharma','💊'],['act','⚖️'],['regulation','⚖️'],['policy','📜'],['awareness','💡'],['communit','🤝'],['organi','🏛️'],['anatomy','🫀'],['physiolog','🫁'],['nurs','💉'],['health','🏥']];
+    let spTotal = 0, spCount = 0;
+    document.getElementById('subjectPickList').innerHTML = subjectsForThisPost.map((s, i) => {
       const marks = marksForThisPost[s.name];
-      const marksLabel = marks ? ` (${marks} marks)` : '';
+      const isAll = /^all subjects/i.test(s.name);
+      if(!isAll){ spCount++; if(marks) spTotal += marks; }
+      const lower = String(s.name).toLowerCase();
+      let icon = isAll ? '🎯' : '📘';
+      if(!isAll){ for(const [k,e] of SP_ICONS){ if(lower.indexOf(k) !== -1){ icon = e; break; } } }
+      const col = SP_COLS[i % SP_COLS.length];
+      const marksChip = marks ? `<span class="sp-marks">${marks} marks</span>` : '';
       return `
-      <a class="link-card" href="#" data-subject="${hlEsc(s.name)}">
-        <div class="lc-text"><h4>${hlEsc(s.name)}${marksLabel}</h4><p>Tap to begin</p></div>
+      <a class="link-card${isAll ? ' sp-all' : ''}" href="#" data-subject="${hlEsc(s.name)}" style="--i:${i}; --sp-c1:${col[0]}; --sp-c2:${col[1]};">
+        <div class="sp-badge" aria-hidden="true">${icon}</div>
+        <div class="lc-text"><h4>${hlEsc(s.name)}</h4><p>${isAll ? 'Practise questions from every subject' : 'Tap to begin'}</p>${marksChip}</div>
         <div class="lc-arrow">→</div>
       </a>
     `;
     }).join('');
+    try{
+      const sub = document.getElementById('subjectPickSub');
+      if(sub) sub.textContent = spCount + ' subjects' + (spTotal ? ' · ' + spTotal + ' marks in the exam' : '');
+    }catch(e){}
 
     document.querySelectorAll('#subjectPickList .link-card').forEach(card => {
       card.addEventListener('click', (e) => {
@@ -29314,7 +29374,7 @@ function hlSafeCssUrl_(u){
 // When the app starts needing a newer backend feature, add it to HL_EXPECTED_BACKEND_ here.
 // ==========================================================================================
 try{ if(document.fonts && document.fonts.load){ document.fonts.load('400 16px Tinos'); document.fonts.load('700 16px Tinos'); document.fonts.load('400 16px "Noto Serif Devanagari"', '\u0905'); document.fonts.load('700 16px "Noto Serif Devanagari"', '\u0905'); } }catch(e){}   // the pictures (canvas) need the fonts ready
-const HL_APP_VERSION_ = 'v609';
+const HL_APP_VERSION_ = 'v610';
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
