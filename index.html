@@ -2798,6 +2798,7 @@ button,input,select,textarea{font-family:var(--hl-font)}
   .hl-ac-s{ font-size:11px; color:var(--ink-soft); line-height:1.35; font-weight:500; }
   .hl-ac-tip{ font-size:12px; line-height:1.5; padding:10px 12px; border-radius:12px; margin:0 0 8px; background:var(--panel); border:1px dashed var(--line); color:var(--ink); }
   @media (min-width:1000px){ .hl-ac-grid{ grid-template-columns:repeat(3,1fr); } }
+  .hl-chip.hl-chip-off{ display:none !important; }
 </style>
 <style id="qfStyle">
 .qf-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--panel); cursor:pointer; }
@@ -7746,14 +7747,21 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
     <div class="home-body">
       <div class="section-title">Admin Control Center</div>
       <p class="hl-ac-sub">Owner tools in one place. Every action is checked again by the server, so this page alone gives no power.</p>
+      <button type="button" class="hl-ac-card" data-acfn="search" style="width:100%; min-height:0; flex-direction:row; align-items:center; gap:10px; margin:0 0 14px; --acc:#14B8A6;"><span class="hl-ac-ic"><i class="bi bi-search"></i></span><span style="display:flex; flex-direction:column; gap:2px;"><span class="hl-ac-t">Search everything</span><span class="hl-ac-s">Find a word in questions, notes and guides (e.g. malaria)</span></span></button>
       <input type="search" id="hlAcSearch" class="hl-ac-search" placeholder="Find a tool..." aria-label="Find an admin tool" autocomplete="off">
       <div class="hl-ac-sec" style="--acc:#14B8A6"><div class="hl-ac-h">Overview</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acfn="stats"><span class="hl-ac-ic"><i class="bi bi-graph-down-arrow"></i></span><span class="hl-ac-t">Student results</span><span class="hl-ac-s">Hardest questions and weakest chapters</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="report"><span class="hl-ac-ic"><i class="bi bi-clipboard2-pulse"></i></span><span class="hl-ac-t">Question health</span><span class="hl-ac-s">Missing explanations, repeats, broken questions</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminDashboard"><span class="hl-ac-ic"><i class="bi bi-speedometer2"></i></span><span class="hl-ac-t">Dashboard</span><span class="hl-ac-s">Counts of students, questions and activity</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminCheck"><span class="hl-ac-ic"><i class="bi bi-heart-pulse"></i></span><span class="hl-ac-t">Backend check</span><span class="hl-ac-s">Is the server answering? Which version?</span></button>
       </div></div>
       <div class="hl-ac-sec" style="--acc:#0EA5E9"><div class="hl-ac-h">Questions and content</div><div class="hl-ac-grid">
         <button type="button" class="hl-ac-card" data-acgo="menuAdminContent"><span class="hl-ac-ic"><i class="bi bi-collection"></i></span><span class="hl-ac-t">All content</span><span class="hl-ac-s">Edit Sheet tabs: questions, notes, guides</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminExams"><span class="hl-ac-ic"><i class="bi bi-mortarboard"></i></span><span class="hl-ac-t">Exams setup</span><span class="hl-ac-s">New exams and subjects</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="library"><span class="hl-ac-ic"><i class="bi bi-journal-bookmark"></i></span><span class="hl-ac-t">Study Library</span><span class="hl-ac-s">Notes, guides, PDFs: search, show or hide</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="homelayout"><span class="hl-ac-ic"><i class="bi bi-layout-text-window"></i></span><span class="hl-ac-t">Home layout</span><span class="hl-ac-s">Order and hide the Home buttons</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="slides"><span class="hl-ac-ic"><i class="bi bi-images"></i></span><span class="hl-ac-t">Home slides</span><span class="hl-ac-s">Banner slides: add, edit, Free or Premium</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="hidden"><span class="hl-ac-ic"><i class="bi bi-eye-slash"></i></span><span class="hl-ac-t">Draft and archived</span><span class="hl-ac-s">Hidden questions: publish or delete</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminImages"><span class="hl-ac-ic"><i class="bi bi-image"></i></span><span class="hl-ac-t">Upload a picture</span><span class="hl-ac-s">For questions, notes and explanations</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminTexts"><span class="hl-ac-ic"><i class="bi bi-pencil-square"></i></span><span class="hl-ac-t">Edit texts</span><span class="hl-ac-s">Change words inside the app</span></button>
       </div></div>
@@ -7769,6 +7777,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
         <button type="button" class="hl-ac-card" data-acgo="menuAdminSwitches"><span class="hl-ac-ic"><i class="bi bi-toggle-on"></i></span><span class="hl-ac-t">Feature switches</span><span class="hl-ac-s">Quick stop switches</span></button>
       </div></div>
       <div class="hl-ac-sec" style="--acc:#EF4444"><div class="hl-ac-h">Security and history</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acfn="backup"><span class="hl-ac-ic"><i class="bi bi-cloud-arrow-up"></i></span><span class="hl-ac-t">Backup</span><span class="hl-ac-s">Copies of your Sheet in Google Drive</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminLog"><span class="hl-ac-ic"><i class="bi bi-journal-text"></i></span><span class="hl-ac-t">Admin log</span><span class="hl-ac-s">Every change, with Undo</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminView"><span class="hl-ac-ic"><i class="bi bi-person-gear"></i></span><span class="hl-ac-t">Student preview</span><span class="hl-ac-s">Turn Admin view off to see the app like a student</span></button>
       </div></div>
@@ -26729,6 +26738,13 @@ function hlAnSync_(){ // once a day: "the app was opened today" and yesterday's 
       localStorage.removeItem(k);
       if(day >= oldest && m && typeof m === 'object') hlAnSend_({ action: 'usagePing', kind: 'screens', date: day, screens: m });
     });
+    const qkeys = []; for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(k && k.indexOf('hl_an_q_') === 0) qkeys.push(k); }
+    qkeys.sort().forEach((k) => {
+      const day = k.slice(8); if(day >= today) return;
+      let m = null; try{ m = JSON.parse(localStorage.getItem(k) || '{}'); }catch(e){ m = null; }
+      localStorage.removeItem(k);
+      if(day >= oldest && m && typeof m === 'object'){ const top = {}; Object.keys(m).sort((x, y) => m[y][0] - m[x][0]).slice(0, 80).forEach(h => { top[h] = m[h]; }); hlAnSend_({ action: 'usagePing', kind: 'qstats', date: day, qs: top }); }
+    });
   }catch(e){}
 }
 setTimeout(hlAnSync_, 5000);
@@ -32124,7 +32140,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v690'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v701'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
@@ -32483,10 +32499,10 @@ safeOn('menuAdminWebTexts', 'click', () => { try{ hlOpenWebTexts_(); }catch(err)
 safeOn('menuAdminFeatures', 'click', () => { hlOpenAdminFeatures_(); });
 // v690: Admin Control Center. The entry opens the page; each card presses the existing owner button (only if it is there).
 safeOn('menuAdminCenter', 'click', () => { showScreen(adminCenterScreen); try{ const s = document.getElementById('hlAcSearch'); if(s){ s.value = ''; s.dispatchEvent(new Event('input')); } }catch(e){} });
-document.querySelectorAll('#adminCenterScreen [data-acgo]').forEach(c => c.addEventListener('click', () => { window.hlNavFromProfile_ = true; const b = document.getElementById(c.dataset.acgo); if(b) b.click(); }));
+document.querySelectorAll('#adminCenterScreen [data-acgo], #adminCenterScreen [data-acfn]').forEach(c => c.addEventListener('click', () => { if(c.dataset.acfn === 'hidden'){ hlOpenHiddenQuestions_(); return; } if(c.dataset.acfn === 'library'){ hlOpenStudyLibrary_(); return; } if(c.dataset.acfn === 'search'){ hlOpenAdminSearch_(); return; } if(c.dataset.acfn === 'backup'){ hlOpenBackup_(); return; } if(c.dataset.acfn === 'report'){ hlOpenContentReport_(); return; } if(c.dataset.acfn === 'stats'){ hlOpenQuestionStats_(); return; } if(c.dataset.acfn === 'homelayout'){ hlOpenHomeLayout_(); return; } if(c.dataset.acfn === 'slides'){ hlOpenContentManager_('__cmall', Math.max(0, HL_ALL_CONTENT_TABS_.indexOf('Home Carousel'))); return; } window.hlNavFromProfile_ = true; const b = document.getElementById(c.dataset.acgo); if(b) b.click(); }));
 safeOn('hlAcSearch', 'input', () => {
   const q = String(document.getElementById('hlAcSearch').value || '').trim().toLowerCase(); let any = false;
-  document.querySelectorAll('#adminCenterScreen .hl-ac-card').forEach(c => { const hit = !q || c.textContent.toLowerCase().indexOf(q) >= 0; c.style.display = hit ? '' : 'none'; if(hit) any = true; });
+  document.querySelectorAll('#adminCenterScreen .hl-ac-sec .hl-ac-card').forEach(c => { const hit = !q || c.textContent.toLowerCase().indexOf(q) >= 0; c.style.display = hit ? '' : 'none'; if(hit) any = true; });
   document.querySelectorAll('#adminCenterScreen .hl-ac-sec').forEach(s => { const cards = s.querySelectorAll('.hl-ac-card'); if(cards.length) s.style.display = [...cards].some(c => c.style.display !== 'none') ? '' : 'none'; });
   const n = document.getElementById('hlAcNone'); if(n) n.style.display = (q && !any) ? '' : 'none';
 });
@@ -33678,8 +33694,15 @@ function hlRenderAdminQuizControls_(q){
     + '<div style="display:flex; gap:6px;">'
     + '<button type="button" id="hlAdminEditBtn" style="flex:1; margin:0; padding:7px 4px; font-size:12px;">Edit</button>'
     + '<button type="button" id="hlAdminAddBtn" style="' + sec + '">Add new</button>'
-    + '<button type="button" id="hlAdminDeleteBtn" style="' + sec + ' color:var(--wrong-on-light);">Delete</button>'
+    + '<button type="button" id="hlAdminDeleteBtn" style="' + sec + ' color:var(--wrong-on-light);">Trash</button>'
+    + '</div><div style="display:flex; gap:6px; margin-top:6px;">'
+    + '<button type="button" id="hlAdminDupBtn" style="' + sec + '">Duplicate</button>'
+    + '<button type="button" id="hlAdminMoveBtn" style="' + sec + '">Move</button>'
+    + '<button type="button" id="hlAdminArchBtn" style="' + sec + '">Archive</button>'
     + '</div><div id="hlAdminQuizStatus" style="font-size:11.5px; margin-top:6px; color:var(--ink); min-height:0;"></div>';
+  bar.querySelector('#hlAdminDupBtn').onclick = () => hlAdminQAction_(quizQuestions[currentIndex], 'duplicate');
+  bar.querySelector('#hlAdminMoveBtn').onclick = () => hlAdminQAction_(quizQuestions[currentIndex], 'move');
+  bar.querySelector('#hlAdminArchBtn').onclick = () => hlAdminQAction_(quizQuestions[currentIndex], 'archive');
   bar.querySelector('#hlAdminEditBtn').onclick = () => hlOpenAdminEditModal_(quizQuestions[currentIndex]);
   bar.querySelector('#hlAdminAddBtn').onclick = () => hlOpenAdminAddModal_(quizQuestions[currentIndex]);
   bar.querySelector('#hlAdminDeleteBtn').onclick = () => hlAdminDeleteCurrent_(quizQuestions[currentIndex]);
@@ -33787,6 +33810,9 @@ function hlOpenAdminAddModal_(currentQ){
     + ['A','B','C','D'].map(x => '<label style="' + L + '">Option ' + x + '</label><input id="hlAaOption' + x + '" style="' + F + '">').join('')
     + '<label style="' + L + '">Correct answer</label><select id="hlAaCorrect" style="' + F + '"><option>A</option><option>B</option><option>C</option><option>D</option></select>'
     + '<label style="' + L + '">Explanation</label><textarea id="hlAaExplanation" rows="3" style="' + F + '"></textarea>'
+    + '<label style="' + L + '">Source (optional: book or guideline)</label><input id="hlAaSource" style="' + F + '">'
+    + '<label style="' + L + '">Save as</label><select id="hlAaMode" style="' + F + '"><option value="">Published - students see it now</option><option value="Draft">Draft - hidden from students</option><option value="Review">Review - hidden, waiting to be checked</option></select>'
+    + '<label style="' + L + '">Publish on (optional date; Nepal time)</label><input id="hlAaDate" type="date" style="' + F + '">'
     + '<button type="button" id="hlAaBulk" style="width:100%; margin:12px 0 0; padding:7px; font-size:12px; background:none; color:var(--ink-on-elevated); border:1.5px dashed rgba(255,255,255,0.4);">Add many at once (paste from a sheet)</button>'
     + '<div id="hlAaStatus" style="font-size:12px; min-height:16px; margin-top:10px; color:var(--ink-on-elevated);"></div>'
     + '<div style="display:flex; gap:8px; margin-top:10px;"><button type="button" id="hlAaSave" style="flex:1; margin:0;">Add question</button>'
@@ -33810,7 +33836,8 @@ function hlOpenAdminAddModal_(currentQ){
       OptionC: modal.querySelector('#hlAaOptionC').value.trim(),
       OptionD: modal.querySelector('#hlAaOptionD').value.trim(),
       CorrectAnswer: modal.querySelector('#hlAaCorrect').value,
-      Explanation: modal.querySelector('#hlAaExplanation').value.trim()
+      Explanation: modal.querySelector('#hlAaExplanation').value.trim(),
+      Source: modal.querySelector('#hlAaSource').value.trim()
     };
     if(!sel.value){ status.textContent = 'Please choose a tab.'; return; }
     if(!fields.Question){ status.textContent = 'The question text cannot be empty.'; return; }
@@ -33821,11 +33848,11 @@ function hlOpenAdminAddModal_(currentQ){
       const res = await postJsonWithTimeout({
         action: 'adminAddQuestion',
         idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''),
-        post, tab: sel.value, fields
+        post, tab: sel.value, fields, status: (modal.querySelector('#hlAaMode').value || (modal.querySelector('#hlAaDate').value ? 'Draft' : '')), publishOn: modal.querySelector('#hlAaDate').value
       });
       const data = await res.json();
       if(data && data.ok){
-        status.textContent = 'Added to ' + data.tab + (data.id ? ' (ID ' + data.id + ')' : '') + '. Students see it now.';
+        status.textContent = 'Added to ' + data.tab + (data.id ? ' (ID ' + data.id + ')' : '') + (data.status === 'Draft' || data.status === 'Review' ? '. Saved as ' + data.status.toUpperCase() + ': students do not see it. Publish it from Admin Control Center > Draft and archived.' : '. Students see it now.');
         setTimeout(() => { if(document.body.contains(modal)) modal.remove(); }, 1800);
         return;
       }
@@ -34130,7 +34157,9 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
     + '<div style="font-size:14px; font-weight:800; ' + T + '">Add many questions</div>'
     + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Type in the sheet below, or copy rows from Excel / Google Sheets (columns: <b>Question | A | B | C | D | Answer | Explanation | Chapter</b>) and paste into the first Question cell. Each row has its own <b>Tab</b>, so you can fill different subjects in one go. Up to 200 rows.</div>'
     + '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 8px;"><label style="font-size:11px; font-weight:700; ' + S + '">Tab for all rows</label><select id="hlBkTab" style="' + F + ' width:auto; min-width:160px; max-width:100%;"></select>'
-    + '<button type="button" id="hlBkApplyAll" class="hl-bk-mini">Apply to all rows</button></div>'
+    + '<button type="button" id="hlBkApplyAll" class="hl-bk-mini">Apply to all rows</button>'
+    + '<label style="font-size:11px; font-weight:700; margin-left:10px; ' + S + '">Save as</label><select id="hlBkMode" style="' + F + ' width:auto;"><option value="">Published</option><option value="Draft">Draft (hidden)</option><option value="Review">Review (hidden)</option></select>'
+    + '<label style="font-size:11px; font-weight:700; margin-left:10px; ' + S + '">Publish on</label><input id="hlBkDate" type="date" style="' + F + ' width:auto;"></div>'
     + '<div class="hl-bk-wrap"><table class="hl-bk-grid" id="hlBkGrid"><thead><tr><th>#</th><th>Tab</th>' + COLS.map(c => '<th>' + c + '</th>').join('') + '<th></th></tr></thead><tbody></tbody></table></div>'
     + '<div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0;"><button type="button" id="hlBkRow" class="hl-bk-mini">+ Row</button><button type="button" id="hlBkRow5" class="hl-bk-mini">+ 5 rows</button><button type="button" id="hlBkClear" class="hl-bk-mini">Clear all</button></div>'
     + '<div id="hlBkPreview" style="font-size:12px; margin-top:10px; ' + T + '"></div>'
@@ -34236,7 +34265,7 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
           action: 'adminBulkAddQuestions',
           idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''),
           post: post || ((typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho'),
-          tab: t, questions: list.map(it => it.fields)
+          tab: t, questions: list.map(it => it.fields), status: (modal.querySelector('#hlBkMode').value || (modal.querySelector('#hlBkDate').value ? 'Draft' : '')), publishOn: modal.querySelector('#hlBkDate').value
         });
         const data = await res.json();
         if(data && data.ok){
@@ -34247,35 +34276,455 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
       }catch(err){ notes.push(t + ': could not reach the server. Nothing was changed for this tab.'); }
     }
     done.forEach(tr => tr.remove()); if(!body.children.length) for(let i = 0; i < 6; i++) addRow(); renum();
-    prev.innerHTML = '<div style="font-weight:800;">Added ' + addedTotal + ' of ' + items.length + '. Students see them now.</div>' + notes.slice(0, 12).map(x => '<div style="' + S + '">' + hlEsc(x) + '</div>').join('') + (notes.length ? '<div style="' + S + ' margin-top:4px;">Rows that were not added are still in the sheet above, so you can fix them and try again.</div>' : '');
+    prev.innerHTML = '<div style="font-weight:800;">Added ' + addedTotal + ' of ' + items.length + (modal.querySelector('#hlBkMode').value ? '. Saved as ' + modal.querySelector('#hlBkMode').value.toUpperCase() + ': students do not see them yet.' : '. Students see them now.') + '</div>' + notes.slice(0, 12).map(x => '<div style="' + S + '">' + hlEsc(x) + '</div>').join('') + (notes.length ? '<div style="' + S + ' margin-top:4px;">Rows that were not added are still in the sheet above, so you can fix them and try again.</div>' : '');
     ready = null; addBtn.disabled = true;
   };
 }
-async function hlAdminDeleteCurrent_(q){
+// v692: question actions (Duplicate / Move / Archive) and the Draft & archived manager. Backend action 'adminQuestionAction'; nothing here deletes a question.
+function hlAdminTabsForPost_(post, extra){
+  let tabs = [];
+  try{ tabs = (post === 'pho' ? KNOWN_SUBJECTS : (KNOWN_SUBJECTS_BY_POST[post] || KNOWN_SUBJECTS)).slice(); }catch(e){}
+  try{ (PAST_QUESTIONS_BY_POST[post] || []).forEach(n => { if(n && !tabs.includes(n)) tabs.push(n); }); }catch(e){}
+  if(extra && !tabs.includes(extra)) tabs.unshift(extra);
+  return tabs.filter(t => !/^all subjects/i.test(String(t)));   // "All Subjects (Mixed)" is not a real tab
+}
+async function hlAdminQCall_(payload){
+  const res = await postJsonWithTimeout(Object.assign({ action: 'adminQuestionAction', idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : '') }, payload));
+  return await res.json();
+}
+async function hlAdminQAction_(q, what){
+  if(!q) return;
+  const statusEl = document.getElementById('hlAdminQuizStatus');
+  const say = t => { if(statusEl) statusEl.textContent = t; };
+  const post = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  const hintSheet = q.PastPaper || (typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.subject) || '';
+  const base = { post, hintSheet, originalQuestion: String(q.Question == null ? '' : q.Question) };
+  const short = String(q.Question || '').slice(0, 100);
+  try{
+    if(what === 'archive'){
+      if(!(await customConfirm('Archive this question?\n\n"' + short + '"\n\nStudents will not see it any more. It is NOT deleted: you can publish it again from Admin Control Center > Draft and archived.'))) return;
+      say('Archiving…');
+      const d = await hlAdminQCall_(Object.assign({ op: 'setStatus', status: 'Archived' }, base));
+      say(d && d.ok ? 'Archived in ' + d.tab + '. Hidden from students. It stays in this quiz until you finish.' : hlAdminErrorText_(d)); return;
+    }
+    if(what === 'duplicate'){
+      if(!(await customConfirm('Make a copy of this question?\n\n"' + short + '"\n\nThe copy is saved as a DRAFT (hidden from students) in the same tab, so you can change it first.'))) return;
+      say('Copying…');
+      const d = await hlAdminQCall_(Object.assign({ op: 'duplicate' }, base));
+      say(d && d.ok ? 'Copy saved as Draft in ' + d.tab + ' (ID ' + d.id + '). Publish it from Admin Control Center > Draft and archived.' : hlAdminErrorText_(d)); return;
+    }
+    if(what === 'move'){
+      const tabs = hlAdminTabsForPost_(post, hintSheet).filter(t => t !== hintSheet);
+      let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+      modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+      modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+      const F = 'width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; margin-top:8px;';
+      modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:16px; width:100%; max-width:380px; max-height:88vh; overflow-y:auto;">'
+        + '<div style="font-size:14px; font-weight:800; color:var(--ink-on-elevated);">Move this question</div>'
+        + '<div style="font-size:11.5px; margin-top:4px; color:var(--ink-soft-on-elevated);">' + hlEsc(short) + '</div>'
+        + '<select id="hlMvTab" style="' + F + '">' + tabs.map(t => '<option>' + hlEsc(t) + '</option>').join('') + '</select>'
+        + '<div id="hlMvStatus" style="font-size:12px; min-height:16px; margin-top:10px; color:var(--ink-on-elevated);"></div>'
+        + '<div style="display:flex; gap:8px; margin-top:10px;"><button type="button" id="hlMvOk" style="flex:1; margin:0;">Move</button><button type="button" id="hlMvNo" style="flex:1; margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Cancel</button></div></div>';
+      document.body.appendChild(modal);
+      modal.querySelector('#hlMvNo').onclick = () => modal.remove();
+      modal.querySelector('#hlMvOk').onclick = async () => {
+        const st = modal.querySelector('#hlMvStatus'), tgt = modal.querySelector('#hlMvTab').value; if(!tgt){ st.textContent = 'Choose a tab.'; return; }
+        modal.querySelector('#hlMvOk').disabled = true; st.textContent = 'Moving…';
+        try{
+          const d = await hlAdminQCall_(Object.assign({ op: 'move', targetTab: tgt }, base));
+          if(d && d.ok){ st.textContent = 'Moved to ' + d.tab + '.'; say('Moved to ' + d.tab + '. It stays in this quiz until you finish.'); setTimeout(() => { if(document.body.contains(modal)) modal.remove(); }, 1500); return; }
+          st.textContent = hlAdminErrorText_(d);
+        }catch(e){ st.textContent = 'Could not reach the server. Nothing was changed.'; }
+        modal.querySelector('#hlMvOk').disabled = false;
+      };
+    }
+  }catch(err){ say('Could not reach the server. Nothing was changed.'); }
+}
+// v693: Study Library manager. One list of the study tabs with a search box, counts, and a Show/Hide switch per item (uses the existing 'adminContentRead' / 'adminContentSave': no backend change).
+const HL_LIB_TABS_ = ['Study Notes', 'Health Guide', 'Quick References', 'Mnemonics', 'Formulas', 'Resources', 'Video Lessons', 'Syllabus', 'Second Paper Notes', 'Second Paper PDFs', 'Second Paper Syllabus', 'Special Sets', 'Past Questions List', 'Guidelines', 'Constitution Documents', 'Health Acts and Regulations', 'Other Acts and Regulations', 'Samsamayik Documents', 'Dictionary', 'FAQs'];
+function hlLibHidden_(v){ return /^(no|false|0|hide|hidden)$/i.test(String(v == null ? '' : v).trim()); }
+function hlOpenStudyLibrary_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  const posts = ['pho']; try{ Object.keys(KNOWN_SUBJECTS_BY_POST).forEach(k => { if(!posts.includes(k)) posts.push(k); }); }catch(e){}
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:600px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Study Library</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Pick a tab, then Show or Hide items for students. To change the words, use <b>All content</b>.</div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><select id="slTab" style="' + F + ' flex:1; min-width:150px;">' + HL_LIB_TABS_.map(t => '<option>' + hlEsc(t) + '</option>').join('') + '</select>'
+    + '<select id="slPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
+    + '<button type="button" id="slLoad" style="margin:0; padding:8px 12px;">Open</button></div>'
+    + '<input id="slFind" type="search" placeholder="Search this list..." style="' + F + ' width:100%; box-sizing:border-box; margin-top:8px; display:none;">'
+    + '<div id="slSum" style="margin-top:8px; font-size:12px; font-weight:700; ' + T + '"></div>'
+    + '<div id="slList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="slClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); let data = null;
+  $('#slClose').onclick = () => modal.remove();
+  function draw(){
+    const q = String($('#slFind').value || '').trim().toLowerCase(); const list = $('#slList');
+    const canHide = data.headers.indexOf('Visible') !== -1;
+    const hidden = data.rows.filter(r => hlLibHidden_(r.values.Visible)).length;
+    $('#slSum').textContent = data.rows.length + ' items' + (canHide ? ' · ' + (data.rows.length - hidden) + ' shown · ' + hidden + ' hidden' : ' · this tab has no Visible column, so items cannot be hidden here');
+    const shown = data.rows.map((r, i) => ({ r, i })).filter(x => !q || Object.keys(x.r.values).some(k => String(x.r.values[k]).toLowerCase().indexOf(q) >= 0)).slice(0, 150);
+    if(!shown.length){ list.textContent = 'Nothing found.'; return; }
+    list.innerHTML = shown.map(x => {
+      const v = x.r.values, hid = hlLibHidden_(v.Visible), meta = ['Exam', 'Category', 'Section', 'Subject', 'Access'].map(k => v[k] ? hlEsc(String(v[k])) : '').filter(Boolean).join(' · ');
+      return '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px; ' + (hid ? 'opacity:.7;' : '') + '">'
+        + '<div style="font-size:10.5px; font-weight:800; ' + S + '">' + (canHide ? (hid ? 'HIDDEN' : 'SHOWN') : '') + (meta ? (canHide ? ' · ' : '') + meta : '') + '</div>'
+        + '<div style="margin:3px 0 ' + (canHide ? '6' : '0') + 'px;">' + hlEsc(String(hlCmRowLabel_(v, data.headers)).slice(0, 160)) + '</div>'
+        + (canHide ? '<button type="button" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px;">' + (hid ? 'Show to students' : 'Hide from students') + '</button>' : '') + '</div>';
+    }).join('') + (data.rows.length > 150 && !q ? '<div style="' + S + '">Showing the first 150. Use the search box.</div>' : '');
+    list.querySelectorAll('button[data-i]').forEach(b => b.onclick = async () => {
+      const row = data.rows[parseInt(b.dataset.i, 10)], hid = hlLibHidden_(row.values.Visible); b.disabled = true; b.textContent = 'Saving…';
+      try{
+        const res = await hlCmPost_({ action: 'adminContentSave', tab: data.tab, post: $('#slPost').value, row: row.row, original: row.values, values: { Visible: hid ? 'Yes' : 'No' } });
+        if(res && res.ok){ row.values = Object.assign({}, row.values, { Visible: hid ? 'Yes' : 'No' }); draw(); return; }
+        $('#slSum').textContent = hlCmErrorText_(res); if(res && res.error === 'changed') load();
+      }catch(e){ $('#slSum').textContent = 'Could not reach the server. Nothing was changed.'; }
+      draw();
+    });
+  }
+  async function load(){
+    $('#slSum').textContent = 'Loading…'; $('#slList').textContent = '';
+    try{
+      const d = await hlCmPost_({ action: 'adminContentRead', tab: $('#slTab').value, post: $('#slPost').value });
+      if(!d || !d.ok){ $('#slSum').textContent = hlCmErrorText_(d); return; }
+      data = d; $('#slFind').style.display = ''; draw();
+    }catch(e){ $('#slSum').textContent = 'Could not reach the server.'; }
+  }
+  $('#slLoad').onclick = load; $('#slFind').oninput = () => { if(data) draw(); };
+}
+// v694: Home layout. App Settings keys home_order (group and button order) and home_hide (buttons hidden from Home). Empty = the built-in layout.
+// A hidden button only disappears from Home: the feature itself still works (use Features on/off to switch a feature off).
+function hlHomeKey_(el){ return el.classList.contains('hl-chip') ? String(el.dataset.go || '').toLowerCase() : (el.id === 'cardPracticeHub' ? 'grp_practice' : (el.id === 'cardLearnHub' ? 'grp_learn' : '')); }
+function hlHomeList_(key){
+  let raw = '';
+  try{ if(hlAppSettings_) raw = hlSetting_(key, ''); else { const c = JSON.parse(localStorage.getItem('hl_app_settings_cache') || 'null'); if(c && typeof c[key] === 'string') raw = c[key]; } }catch(e){}
+  return String(raw || '').split(/[,;\s]+/).filter(k => /^[a-z][a-z0-9_]{1,30}$/.test(k));
+}
+function hlApplyHomeLayout_(){
+  try{
+    const order = hlHomeList_('home_order'), hide = hlHomeList_('home_hide'), rank = el => { const i = order.indexOf(hlHomeKey_(el)); return i < 0 ? 999 : i; };
+    document.querySelectorAll('.hl-hub').forEach(g => {
+      const box = g.querySelector('.hl-hub-chips'); if(!box) return;
+      const chips = [...box.querySelectorAll('.hl-chip')];
+      chips.forEach((c, i) => { if(c.dataset.oi == null) c.dataset.oi = String(i); });   // remember the built-in position
+      chips.map(c => ({ c, i: parseInt(c.dataset.oi, 10) })).sort((a, b) => (rank(a.c) - rank(b.c)) || (a.i - b.i)).forEach(x => box.appendChild(x.c));
+      chips.forEach(c => c.classList.toggle('hl-chip-off', hide.indexOf(hlHomeKey_(c)) !== -1));
+    });
+    const groups = [...document.querySelectorAll('.dash-grid > .hl-hub')];
+    if(groups.length){
+      groups.forEach((g, i) => { if(g.dataset.oi == null) g.dataset.oi = String(i); });
+      const after = groups[groups.length - 1].nextSibling, parent = groups[0].parentNode;
+      groups.map(g => ({ g, i: parseInt(g.dataset.oi, 10) })).sort((a, b) => (rank(a.g) - rank(b.g)) || (a.i - b.i)).forEach(x => parent.insertBefore(x.g, after));
+    }
+  }catch(e){}
+}
+(function(){
+  const orig = window.hlLoadAppSettings_ || (typeof hlLoadAppSettings_ === 'function' ? hlLoadAppSettings_ : null);
+  hlApplyHomeLayout_();   // from the saved copy at once, so Home never flickers
+  const t = setInterval(() => { try{ if(hlAppSettings_){ hlApplyHomeLayout_(); } }catch(e){} }, 4000); setTimeout(() => clearInterval(t), 60000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) hlApplyHomeLayout_(); });
+})();
+function hlOpenHomeLayout_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const groups = [...document.querySelectorAll('.dash-grid > .hl-hub')].map(g => ({ key: hlHomeKey_(g), name: (g.querySelector('.hl-hub-t') || {}).textContent || g.id,
+    chips: [...g.querySelectorAll('.hl-chip')].map(c => ({ key: hlHomeKey_(c), name: (c.querySelector('span') || {}).textContent || c.dataset.go, hidden: c.classList.contains('hl-chip-off') })) }));
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:460px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Home layout</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Move groups and buttons up or down, or hide a button from Home. A hidden button only leaves Home: the feature still works from its own screen.</div>'
+    + '<div id="hlLayBody"></div><div id="hlLayMsg" style="font-size:12px; min-height:16px; margin-top:8px; ' + T + '"></div>'
+    + '<div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;"><button type="button" id="hlLaySave" style="margin:0;">Save</button><button type="button" id="hlLayReset" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Back to default</button><button type="button" id="hlLayClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const body = modal.querySelector('#hlLayBody'), msg = modal.querySelector('#hlLayMsg');
+  const mini = 'margin:0; padding:4px 9px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line); width:auto;';
+  function draw(){
+    body.innerHTML = groups.map((g, gi) => '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 10px;">'
+      + '<div style="display:flex; align-items:center; gap:6px;"><b style="flex:1; ' + T + '">' + hlEsc(g.name) + '</b><button type="button" style="' + mini + '" data-g="' + gi + '" data-m="-1">▲</button><button type="button" style="' + mini + '" data-g="' + gi + '" data-m="1">▼</button></div>'
+      + g.chips.map((c, ci) => '<div style="display:flex; align-items:center; gap:6px; margin-top:6px; ' + (c.hidden ? 'opacity:.55;' : '') + '"><span style="flex:1; ' + T + '">' + hlEsc(c.name) + (c.hidden ? ' (hidden)' : '') + '</span>'
+        + '<button type="button" style="' + mini + '" data-g="' + gi + '" data-c="' + ci + '" data-m="-1">▲</button><button type="button" style="' + mini + '" data-g="' + gi + '" data-c="' + ci + '" data-m="1">▼</button>'
+        + '<button type="button" style="' + mini + '" data-g="' + gi + '" data-c="' + ci + '" data-h="1">' + (c.hidden ? 'Show' : 'Hide') + '</button></div>').join('') + '</div>').join('');
+    body.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const gi = parseInt(b.dataset.g, 10), ci = b.dataset.c == null ? -1 : parseInt(b.dataset.c, 10), m = b.dataset.m ? parseInt(b.dataset.m, 10) : 0;
+      if(b.dataset.h){ groups[gi].chips[ci].hidden = !groups[gi].chips[ci].hidden; }
+      else if(ci < 0){ const j = gi + m; if(j >= 0 && j < groups.length){ const t = groups[gi]; groups[gi] = groups[j]; groups[j] = t; } }
+      else { const arr = groups[gi].chips, j = ci + m; if(j >= 0 && j < arr.length){ const t = arr[ci]; arr[ci] = arr[j]; arr[j] = t; } }
+      draw();
+    });
+  }
+  draw();
+  modal.querySelector('#hlLayClose').onclick = () => modal.remove();
+  async function put(order, hide){
+    msg.textContent = 'Saving…';
+    try{
+      const a = await hlCmPost_({ action: 'adminSetAppSetting', key: 'home_order', value: order });
+      if(!a || !a.ok){ msg.textContent = hlAdminErrorText_(a); return; }
+      const b = await hlCmPost_({ action: 'adminSetAppSetting', key: 'home_hide', value: hide });
+      if(!b || !b.ok){ msg.textContent = hlAdminErrorText_(b); return; }
+      hlAppSettings_ = Object.assign({}, hlAppSettings_ || {}, { home_order: String(a.value || ''), home_hide: String(b.value || '') }); hlAppSettingsAt_ = Date.now();
+      try{ localStorage.setItem('hl_app_settings_cache', JSON.stringify(hlAppSettings_)); }catch(e){}
+      hlApplyHomeLayout_(); msg.textContent = 'Saved. Students see it the next time they open the app (within about 5 minutes).';
+    }catch(e){ msg.textContent = 'Could not reach the server. Nothing was changed.'; }
+  }
+  modal.querySelector('#hlLaySave').onclick = () => put(groups.map(g => g.key).concat(...groups.map(g => g.chips.map(c => c.key))).join(','), [].concat(...groups.map(g => g.chips.filter(c => c.hidden).map(c => c.key))).join(','));
+  modal.querySelector('#hlLayReset').onclick = async () => { if(await customConfirm('Put the Home buttons back to the built-in order, with none hidden?')) put('', ''); };
+}
+// v695: Admin search. Backend action 'adminSearch' looks in every question tab of the exam (drafts and archived too) and in the study / guide tabs.
+function hlOpenAdminSearch_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const posts = ['pho']; try{ Object.keys(KNOWN_SUBJECTS_BY_POST).forEach(k => { if(!posts.includes(k)) posts.push(k); }); }catch(e){}
+  const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:600px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Search everything</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Type a word, for example <b>malaria</b>. It looks in the questions of the chosen exam (including drafts) and in notes, guides and other study tabs.</div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><input id="asQ" type="search" placeholder="Word to find..." autocomplete="off" style="' + F + ' flex:1; min-width:140px;">'
+    + '<select id="asPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
+    + '<button type="button" id="asGo" style="margin:0; padding:8px 12px;">Search</button></div>'
+    + '<div id="asSum" style="margin-top:8px; font-size:12px; font-weight:700; ' + T + '"></div><div id="asList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="asClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); $('#asClose').onclick = () => modal.remove();
+  async function go(){
+    const q = $('#asQ').value.trim(); if(q.length < 2){ $('#asSum').textContent = 'Type at least 2 letters.'; return; }
+    $('#asGo').disabled = true; $('#asSum').textContent = 'Searching… (can take up to 20 seconds)'; $('#asList').textContent = '';
+    try{
+      const d = await hlCmPost_({ action: 'adminSearch', q, post: $('#asPost').value });
+      if(!d || !d.ok){ $('#asSum').textContent = hlAdminErrorText_(d); $('#asGo').disabled = false; return; }
+      $('#asSum').textContent = d.hits.length + ' found in ' + d.searched + ' tabs' + (d.hits.length >= 60 ? ' (showing the first 60: use a longer word)' : '') + (d.partial ? ' · search was cut short' : '');
+      $('#asList').innerHTML = d.hits.map((h, i) => '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px;">'
+        + '<div style="font-size:10.5px; font-weight:800; ' + S + '">' + hlEsc(h.type.toUpperCase()) + ' · ' + hlEsc(h.tab) + (h.id ? ' · ID ' + hlEsc(h.id) : '') + (h.status ? ' · ' + hlEsc(h.status.toUpperCase()) : '') + '</div>'
+        + '<div style="margin:3px 0 6px;">' + hlEsc(h.title) + '</div>'
+        + '<div style="display:flex; gap:6px; flex-wrap:wrap;">' + (h.type === 'Content'
+          ? '<button type="button" data-i="' + i + '" data-do="open" style="margin:0; padding:6px 10px; font-size:12px;">Open this tab to edit</button>'
+          : (/^trash$/i.test(h.status) ? '<button type="button" data-i="' + i + '" data-do="rest" style="margin:0; padding:6px 10px; font-size:12px;">Restore to Draft</button>' : /^(draft|review|archived)$/i.test(h.status) ? '<button type="button" data-i="' + i + '" data-do="pub" style="margin:0; padding:6px 10px; font-size:12px;">Publish</button>' : '<button type="button" data-i="' + i + '" data-do="arch" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Archive</button>')) + '</div></div>').join('');
+      $('#asList').querySelectorAll('button[data-do]').forEach(b => b.onclick = async () => {
+        const h = d.hits[parseInt(b.dataset.i, 10)];
+        if(b.dataset.do === 'open'){ modal.remove(); hlOpenContentManager_('__cmall', Math.max(0, HL_ALL_CONTENT_TABS_.indexOf(h.tab))); return; }
+        b.disabled = true; b.textContent = 'Saving…';
+        try{
+          const r = await hlAdminQCall_({ op: 'setStatus', status: b.dataset.do === 'pub' ? 'Published' : (b.dataset.do === 'rest' ? 'Draft' : 'Archived'), post: $('#asPost').value, hintSheet: h.tab, originalQuestion: h.title });
+          b.textContent = r && r.ok ? (b.dataset.do === 'pub' ? 'Published' : (b.dataset.do === 'rest' ? 'Restored' : 'Archived')) : hlAdminErrorText_(r);
+        }catch(e){ b.textContent = 'Could not reach the server.'; }
+      });
+    }catch(e){ $('#asSum').textContent = 'Could not reach the server.'; }
+    $('#asGo').disabled = false;
+  }
+  $('#asGo').onclick = go; $('#asQ').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); go(); } });
+  setTimeout(() => { try{ $('#asQ').focus(); }catch(e){} }, 50);
+}
+// v696: Sheet backup screen (backend action 'adminBackup').
+function hlOpenBackup_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:480px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Backup of your Google Sheet</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">A full copy of the main Sheet (all tabs) is kept in your Google Drive, in the folder "Health Loksewa Backups". The newest 14 are kept. It does not include other exams\' Sheets or student accounts.</div>'
+    + '<div id="bkSum" style="font-size:12px; font-weight:700; ' + T + '">Loading…</div><div id="bkList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
+    + '<div style="display:flex; gap:8px; margin-top:10px;"><button type="button" id="bkNow" style="margin:0;">Back up now</button><button type="button" id="bkClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div>'
+    + '<div style="font-size:11px; margin-top:10px; ' + S + '">To get something back: open the backup in Drive, copy the rows or tab you need, and paste them into the live Sheet.</div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); $('#bkClose').onclick = () => modal.remove();
+  function show(d){
+    $('#bkSum').textContent = (d.daily ? 'Daily backup is ON (about 2 AM).' : 'Daily backup is NOT on yet: in Apps Script run setupDailyBackup once.') + ' ' + d.backups.length + ' copies kept.';
+    $('#bkList').innerHTML = d.backups.length ? d.backups.map(b => '<div style="display:flex; gap:8px; align-items:center; border-bottom:1px solid var(--line); padding:6px 0;"><span style="flex:1;">' + hlEsc(b.name.replace(/^HL Backup /, '')) + '</span>'
+      + (/^https:\/\/(docs|drive)\.google\.com\//.test(b.url) ? '<a href="' + hlEsc(b.url) + '" target="_blank" rel="noopener" style="color:var(--teal, #14B8A6); font-weight:700;">Open</a>' : '') + '</div>').join('') : 'No backups yet.';
+  }
+  async function call(op){
+    $('#bkNow').disabled = true; $('#bkSum').textContent = op === 'now' ? 'Making a copy… (can take up to a minute)' : 'Loading…';
+    try{
+      const d = await hlCmPost_({ action: 'adminBackup', op });
+      if(d && d.ok){ show(d); if(op === 'now') $('#bkSum').textContent = 'Backup saved. ' + $('#bkSum').textContent; }
+      else $('#bkSum').textContent = hlAdminErrorText_(d);
+    }catch(e){ $('#bkSum').textContent = 'Could not reach the server.'; }
+    $('#bkNow').disabled = false;
+  }
+  $('#bkNow').onclick = () => call('now'); call('list');
+}
+// v697: Content health report (backend action 'adminContentReport'): coverage and quality of the questions, from the Sheet only (no student data).
+function hlOpenContentReport_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const posts = ['pho']; try{ Object.keys(KNOWN_SUBJECTS_BY_POST).forEach(k => { if(!posts.includes(k)) posts.push(k); }); }catch(e){}
+  const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:640px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Question health report</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Shows, for each subject tab: how many questions, and how many have no explanation, no chapter, are repeated, or are broken. It reads only your Sheet, never student data.</div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><select id="crPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
+    + '<button type="button" id="crGo" style="margin:0; padding:8px 12px;">Make report</button><button type="button" id="crCsv" style="margin:0; padding:8px 12px; display:none; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Download CSV</button></div>'
+    + '<div id="crSum" style="margin-top:8px; font-size:12px; font-weight:700; ' + T + '"></div><div id="crList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="crClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); $('#crClose').onclick = () => modal.remove(); let rep = null;
+  const KIND = { noExplanation: 'No explanation', noChapter: 'No chapter', noSource: 'No source', repeated: 'Repeated', broken: 'Broken (answer or options)' };
+  function draw(){
+    const tabs = rep.tabs, sum = k => tabs.reduce((n, t) => n + (t[k] || 0), 0);
+    $('#crSum').textContent = sum('total') + ' questions in ' + tabs.length + ' tabs · ' + sum('hidden') + ' hidden · ' + sum('noExplanation') + ' without explanation · ' + sum('broken') + ' broken · ' + sum('repeated') + ' repeated' + (rep.partial ? ' · report cut short (too many tabs)' : '');
+    $('#crList').innerHTML = tabs.map((t, i) => {
+      const bad = t.broken + t.repeated, tot = t.total - t.hidden, pc = k => tot ? Math.round(100 * t.answers[k] / tot) : 0;
+      return '<div style="border:1px solid var(--line); border-left:4px solid ' + (t.broken ? '#EF4444' : (t.noExplanation > tot / 2 ? '#F59E0B' : '#14B8A6')) + '; border-radius:10px; padding:8px; margin:0 0 8px;">'
+        + '<div style="font-weight:800;">' + hlEsc(t.tab) + ' · ' + t.total + ' questions' + (t.hidden ? ' (' + t.hidden + ' hidden)' : '') + '</div>'
+        + '<div style="font-size:11.5px; margin-top:3px; ' + S + '">No explanation ' + t.noExplanation + ' · short explanation ' + t.shortExplanation + ' · no chapter ' + t.noChapter + (t.hasSource ? ' · no source ' + t.noSource : '') + ' · repeated ' + t.repeated + ' · broken ' + t.broken + '</div>'
+        + '<details style="margin-top:4px;"><summary style="cursor:pointer;">Chapters (' + Object.keys(t.chapters || {}).length + ')</summary>' + (Object.keys(t.chapters || {}).length ? Object.keys(t.chapters).sort((x, y) => t.chapters[x] - t.chapters[y]).map(k => '<div style="font-size:11.5px; padding:2px 0; ' + (t.chapters[k] < 5 ? 'color:#F59E0B; font-weight:700;' : S) + '">' + hlEsc(k) + ': ' + t.chapters[k] + (t.chapters[k] < 5 ? ' (thin)' : '') + '</div>').join('') + (t.chaptersCut ? '<div style="font-size:11px; ' + S + '">Only the 60 biggest chapters are shown.</div>' : '') : '<div style="font-size:11.5px; ' + S + '">No Chapter values filled in.</div>') + '</details>'
+        + (t.hasSource ? '' : '<div style="font-size:11px; margin-top:2px; ' + S + '">This tab has no Source column. Add a header called Source in the Sheet to track references.</div>')
+        + '<div style="font-size:11.5px; margin-top:2px; ' + S + '">Correct answers: A ' + pc('A') + '% · B ' + pc('B') + '% · C ' + pc('C') + '% · D ' + pc('D') + '%' + ((Math.max(pc('A'), pc('B'), pc('C'), pc('D')) > 40 && tot >= 20) ? ' (one letter is too common)' : '') + '</div>'
+        + Object.keys(KIND).filter(k => t.samples[k].length).map(k => '<details style="margin-top:4px;"><summary style="cursor:pointer;">' + KIND[k] + ' - examples</summary>' + t.samples[k].map(q => '<div style="font-size:11.5px; ' + S + ' padding:2px 0;">• ' + hlEsc(q) + '</div>').join('') + '</details>').join('') + '</div>';
+    }).join('') || 'No question tabs found.';
+    $('#crCsv').style.display = '';
+  }
+  $('#crGo').onclick = async () => {
+    $('#crGo').disabled = true; $('#crSum').textContent = 'Reading the Sheet… (can take up to 25 seconds)'; $('#crList').textContent = '';
+    try{
+      const d = await hlCmPost_({ action: 'adminContentReport', post: $('#crPost').value });
+      if(d && d.ok){ rep = d; draw(); } else $('#crSum').textContent = hlAdminErrorText_(d);
+    }catch(e){ $('#crSum').textContent = 'Could not reach the server.'; }
+    $('#crGo').disabled = false;
+  };
+  $('#crCsv').onclick = () => {
+    if(!rep) return;
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [['Tab', 'Total', 'Hidden', 'No explanation', 'Short explanation', 'No chapter', 'Repeated', 'Broken', 'A', 'B', 'C', 'D'].join(',')].concat(rep.tabs.map(t => [q(t.tab), t.total, t.hidden, t.noExplanation, t.shortExplanation, t.noChapter, t.repeated, t.broken, t.answers.A, t.answers.B, t.answers.C, t.answers.D].join(',')));
+    const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'question-health-' + rep.post + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+}
+// v701: Student results report (backend action 'adminQuestionStats'): hardest questions and weakest chapters, from anonymous quiz numbers.
+function hlOpenQuestionStats_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const posts = ['pho']; try{ Object.keys(KNOWN_SUBJECTS_BY_POST).forEach(k => { if(!posts.includes(k)) posts.push(k); }); }catch(e){}
+  const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:640px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Student results</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Which questions and chapters students get wrong most often (last 30 days). The numbers are anonymous: each phone sends only counts per question, no name or account. Only questions answered at least a few times are listed. To stop it, put <b>analytics = off</b> in the App Settings tab.</div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><select id="qsPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
+    + '<button type="button" id="qsGo" style="margin:0; padding:8px 12px;">Make report</button><button type="button" id="qsCsv" style="margin:0; padding:8px 12px; display:none; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Download CSV</button></div>'
+    + '<div id="qsSum" style="margin-top:8px; font-size:12px; font-weight:700; ' + T + '"></div><div id="qsList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="qsClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); $('#qsClose').onclick = () => modal.remove(); let rep = null;
+  $('#qsGo').onclick = async () => {
+    $('#qsGo').disabled = true; $('#qsSum').textContent = 'Reading the numbers… (can take up to 25 seconds)'; $('#qsList').textContent = '';
+    try{
+      const d = await hlCmPost_({ action: 'adminQuestionStats', post: $('#qsPost').value });
+      if(!d || !d.ok){ $('#qsSum').textContent = hlAdminErrorText_(d); }
+      else {
+        rep = d;
+        $('#qsSum').textContent = d.answers ? d.answers + ' answers on ' + d.questionsWithData + ' questions · ' + d.wrongPct + '% wrong overall' + (d.enabled ? '' : ' · counting is switched OFF') : (d.enabled ? 'No numbers yet. Students\' phones send them once a day, after the app update is out.' : 'Counting is switched off (analytics = off).');
+        const row = (x, extra) => '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 6px;"><div style="font-size:10.5px; font-weight:800; ' + S + '">' + hlEsc(x.tab) + (x.chapter ? ' · ' + hlEsc(x.chapter) : '') + '</div>' + (x.q ? '<div style="margin:3px 0;">' + hlEsc(x.q) + '</div>' : '') + '<div style="font-weight:800; color:' + (x.pct >= 60 ? '#EF4444' : '#F59E0B') + ';">' + x.pct + '% wrong <span style="font-weight:500; ' + S + '">(' + x.w + ' of ' + x.a + ' answers)</span></div></div>';
+        $('#qsList').innerHTML = (d.hardest.length ? '<div style="font-weight:800; margin:4px 0;">Hardest questions</div>' + d.hardest.map(row).join('') : '') + (d.chapters.length ? '<div style="font-weight:800; margin:8px 0 4px;">Weakest chapters</div>' + d.chapters.map(row).join('') : '') + (d.partial ? '<div style="' + S + '">Report cut short (too many tabs).</div>' : '');
+        $('#qsCsv').style.display = d.hardest.length ? '' : 'none';
+      }
+    }catch(e){ $('#qsSum').textContent = 'Could not reach the server.'; }
+    $('#qsGo').disabled = false;
+  };
+  $('#qsCsv').onclick = () => {
+    if(!rep) return; const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [['Tab', 'Chapter', 'Question', 'Answers', 'Wrong', 'Wrong %'].join(',')].concat(rep.hardest.map(x => [q(x.tab), q(x.chapter), q(x.q), x.a, x.w, x.pct].join(',')));
+    const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'hardest-questions-' + rep.post + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+}
+function hlOpenHiddenQuestions_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const posts = ['pho']; try{ Object.keys(KNOWN_SUBJECTS_BY_POST).forEach(k => { if(!posts.includes(k)) posts.push(k); }); }catch(e){}
+  const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:560px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Draft and archived questions</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">These are hidden from students. Pick an exam and a tab, then Publish a question to show it again.</div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><select id="hqPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
+    + '<select id="hqTab" style="' + F + ' flex:1; min-width:140px;"></select><select id="hqFilter" style="' + F + '"><option value="">All hidden</option><option value="draft">Draft</option><option value="review">Review</option><option value="archived">Archived</option><option value="trash">Trash</option></select><button type="button" id="hqLoad" style="margin:0; padding:8px 12px;">Show</button><button type="button" id="hqDue" style="margin:0; padding:8px 12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Publish due now</button></div>'
+    + '<div id="hqList" style="margin-top:10px; font-size:12px; ' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="hqClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const postSel = modal.querySelector('#hqPost'), tabSel = modal.querySelector('#hqTab'), list = modal.querySelector('#hqList');
+  const fillTabs = () => { tabSel.innerHTML = hlAdminTabsForPost_(postSel.value).map(t => '<option>' + hlEsc(t) + '</option>').join(''); };
+  fillTabs(); postSel.onchange = fillTabs;
+  modal.querySelector('#hqClose').onclick = () => modal.remove();
+  async function load(){
+    list.textContent = 'Loading…';
+    try{
+      const d = await hlAdminQCall_({ op: 'list', post: postSel.value, tab: tabSel.value });
+      if(!d || !d.ok){ list.textContent = hlAdminErrorText_(d); return; }
+      if(!d.items.length){ list.textContent = 'No draft or archived questions in ' + d.tab + '.'; return; }
+      const fl = modal.querySelector('#hqFilter').value, nT = d.items.filter(x => /^trash$/i.test(x.Status)).length;
+      const shown = d.items.map((it, i) => ({ it, i })).filter(x => fl ? x.it.Status.toLowerCase() === fl : !/^trash$/i.test(x.it.Status));
+      if(!fl && nT) list.insertAdjacentHTML('afterbegin', '<div style="font-size:11.5px; margin-bottom:6px; ' + S + '">' + nT + ' in Trash (choose "Trash" in the list above to see them).</div>');
+      if(!shown.length){ list.textContent = 'Nothing here for this choice.'; return; }
+      list.innerHTML = (!fl && nT ? '<div style="font-size:11.5px; margin-bottom:6px; ' + S + '">' + nT + ' in Trash: choose "Trash" in the list above to see them.</div>' : '') + shown.map(({ it, i }) => '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px;">'
+        + '<div style="font-size:10.5px; font-weight:800; ' + S + '">' + hlEsc(it.Status) + (it.ID ? ' · ID ' + hlEsc(it.ID) : '') + (it.PublishOn ? ' · publishes ' + hlEsc(it.PublishOn) : '') + '</div>'
+        + '<div style="margin:3px 0 6px;">' + hlEsc(String(it.Question || '').slice(0, 220)) + '</div>'
+        + '<div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" data-i="' + i + '" data-do="' + (/^trash$/i.test(it.Status) ? 'restore' : 'pub') + '" style="margin:0; padding:6px 10px; font-size:12px;">' + (/^trash$/i.test(it.Status) ? 'Restore to Draft' : 'Publish') + '</button>'
+        + (/^(draft|review)$/i.test(it.Status) ? '<input type="date" data-i="' + i + '" class="hqDate" value="' + hlEsc(it.PublishOn || '') + '" style="margin:0; padding:4px 6px; font-size:12px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink);"><button type="button" data-i="' + i + '" data-do="sch" style="margin:0; padding:6px 10px; font-size:12px;">Schedule</button>' : '')
+        + (/^(draft|review)$/i.test(it.Status) ? '<button type="button" data-i="' + i + '" data-do="mv" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">' + (/^draft$/i.test(it.Status) ? 'Send to Review' : 'Back to Draft') + '</button>' : '')
+        + '<button type="button" data-i="' + i + '" data-do="' + (/^trash$/i.test(it.Status) ? 'del' : 'trash') + '" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--wrong-on-light); border:1.5px solid var(--line);">' + (/^trash$/i.test(it.Status) ? 'Delete forever' : 'Move to Trash') + '</button></div></div>').join('');
+      list.querySelectorAll('button[data-do]').forEach(b => b.onclick = async () => {
+        const it = d.items[parseInt(b.dataset.i, 10)]; const base = { post: postSel.value, hintSheet: d.tab, originalQuestion: it.Question };
+        try{
+          if(b.dataset.do === 'sch'){
+            const dv = list.querySelector('input.hqDate[data-i="' + b.dataset.i + '"]').value;
+            const r = await hlAdminQCall_(Object.assign({ op: 'schedule', date: dv }, base));
+            if(r && r.ok){ load(); } else { list.insertAdjacentHTML('afterbegin', '<div style="color:var(--wrong-on-light);">' + hlEsc(hlAdminErrorText_(r)) + '</div>'); }
+          } else if(b.dataset.do === 'mv'){
+            const r = await hlAdminQCall_(Object.assign({ op: 'setStatus', status: /^draft$/i.test(it.Status) ? 'Review' : 'Draft' }, base));
+            if(r && r.ok){ load(); } else { list.insertAdjacentHTML('afterbegin', '<div style="color:var(--wrong-on-light);">' + hlEsc(hlAdminErrorText_(r)) + '</div>'); }
+          } else if(b.dataset.do === 'restore' || b.dataset.do === 'trash'){
+            const r = await hlAdminQCall_(Object.assign({ op: 'setStatus', status: b.dataset.do === 'restore' ? 'Draft' : 'Trash' }, base));
+            if(r && r.ok){ load(); } else { list.insertAdjacentHTML('afterbegin', '<div style="color:var(--wrong-on-light);">' + hlEsc(hlAdminErrorText_(r)) + '</div>'); }
+          } else if(b.dataset.do === 'pub'){
+            const r = await hlAdminQCall_(Object.assign({ op: 'setStatus', status: 'Published' }, base));
+            if(r && r.ok){ b.closest('div[style*="border"]').remove(); } else { list.insertAdjacentHTML('afterbegin', '<div style="color:var(--wrong-on-light);">' + hlEsc(hlAdminErrorText_(r)) + '</div>'); }
+          } else {
+            if(!(await customConfirm('Delete this question FOR GOOD?\n\n"' + String(it.Question).slice(0, 120) + '"\n\nIt is removed from the Sheet. A full copy is kept in the "Admin Edit Log" tab.'))) return;
+            const res = await postJsonWithTimeout(Object.assign({ action: 'adminDeleteQuestion', idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : '') }, base));
+            const r = await res.json();
+            if(r && r.ok){ b.closest('div[style*="border"]').remove(); } else { list.insertAdjacentHTML('afterbegin', '<div style="color:var(--wrong-on-light);">' + hlEsc(hlAdminErrorText_(r)) + '</div>'); }
+          }
+        }catch(e){ list.insertAdjacentHTML('afterbegin', '<div style="color:var(--wrong-on-light);">Could not reach the server. Nothing was changed.</div>'); }
+      });
+    }catch(e){ list.textContent = 'Could not reach the server.'; }
+  }
+  modal.querySelector('#hqLoad').onclick = load; modal.querySelector('#hqFilter').onchange = () => { if(list.textContent || list.innerHTML) load(); };
+  modal.querySelector('#hqDue').onclick = async () => {
+    list.textContent = 'Checking dates…';
+    try{ const d = await hlAdminQCall_({ op: 'runDue' }); list.textContent = d && d.ok ? d.published + ' question(s) published because their date has come.' + (d.nightly ? '' : ' (The nightly job is not on yet: run setupScheduledPublish once in Apps Script.)') : hlAdminErrorText_(d); }
+    catch(e){ list.textContent = 'Could not reach the server.'; }
+  };
+}
+async function hlAdminDeleteCurrent_(q){   // v700: the quiz Delete button now moves the question to the Trash (it can be restored)
   if(!q) return;
   const statusEl = document.getElementById('hlAdminQuizStatus');
   const say = (t) => { if(statusEl) statusEl.textContent = t; };
-  const ok = await customConfirm('Delete this question for ALL students?\n\n"' + String(q.Question || '').slice(0, 120) + '"\n\nIt is removed from the Sheet. A full copy is saved in the "Admin Edit Log" tab, so it can be restored.');
+  const ok = await customConfirm('Move this question to the Trash?\n\n"' + String(q.Question || '').slice(0, 120) + '"\n\nStudents will not see it any more. You can bring it back from Admin Control Center > Draft and archived > Trash.');
   if(!ok) return;
-  say('Deleting…');
+  say('Moving to Trash…');
   try{
-    const res = await postJsonWithTimeout({
-      action: 'adminDeleteQuestion',
-      idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''),
-      post: (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho',
-      hintSheet: q.PastPaper || (currentSetInfo && currentSetInfo.subject) || '',
-      originalQuestion: String(q.Question == null ? '' : q.Question)
-    });
-    const data = await res.json();
-    if(data && data.ok){
-      // Left in THIS quiz on purpose (removing it mid-quiz would shift your answers); gone for everyone next time
-      say('Deleted from ' + data.tab + '. Students will not see it from now on. It stays in this quiz until you finish.');
-      return;
-    }
-    say(hlAdminErrorText_(data));
-  }catch(err){
-    say('Could not reach the server. Nothing was changed.');
-  }
+    const d = await hlAdminQCall_({ op: 'setStatus', status: 'Trash', post: (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho',
+      hintSheet: q.PastPaper || (typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.subject) || '', originalQuestion: String(q.Question == null ? '' : q.Question) });
+    say(d && d.ok ? 'Moved to Trash (' + d.tab + '). Students will not see it. It stays in this quiz until you finish.' : hlAdminErrorText_(d));
+  }catch(err){ say('Could not reach the server. Nothing was changed.'); }
 }
 function hlOpenAdminEditModal_(q){
   if(!q) return;
@@ -34492,7 +34941,25 @@ safeOn('idkBtn', 'click', () => handleAnswer('IDK'));
 
 
 // ---------- Results ----------
+// v701: anonymous per-question results. At the end of a quiz, how many questions were answered and how many wrongly is added to a small per-day list on the phone (keyed by a hash of the question text),
+// and sent once a day with the other anonymous usage numbers. No name, no account. The owner's own admin browsing, Revision and Mistake-review quizzes are not counted. Off when analytics = off.
+function hlAnQHash_(t){ const s = String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); let x = 2166136261; for(let i = 0; i < s.length; i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); }
+function hlAnQStats_(){
+  try{
+    if(hlAnOff_()) return;
+    if(typeof hlAdminModeOn_ === 'function' && hlAdminModeOn_()) return;
+    if((typeof mistakeReviewActive !== 'undefined' && mistakeReviewActive) || (currentSetInfo && currentSetInfo.subject === 'Revision')) return;
+    const k = 'hl_an_q_' + hlAnLocalDay_(new Date()); let m = {}; try{ m = JSON.parse(localStorage.getItem(k) || '{}') || {}; }catch(e){ m = {}; }
+    quizQuestions.forEach((q, i) => {
+      const a = answers[i]; if(!a || a.idk || !q || !q.Question) return;
+      const h = hlAnQHash_(q.Question), r = m[h] || [0, 0]; r[0] = Math.min(50, r[0] + 1); if(!a.correct) r[1] = Math.min(r[0], r[1] + 1); m[h] = r;
+    });
+    const keys = Object.keys(m); if(keys.length > 300){ const keep = {}; keys.slice(-300).forEach(x => { keep[x] = m[x]; }); m = keep; }
+    localStorage.setItem(k, JSON.stringify(m));
+  }catch(e){}
+}
 function finishQuiz(){
+  hlAnQStats_();
   showScreen(resultsScreen);
   document.getElementById('battleResultBox').style.display = 'none'; // reset — only Battle quizzes populate this
   document.getElementById('rapidFireResultBox').style.display = 'none'; // reset — only Rapid Fire quizzes populate this
