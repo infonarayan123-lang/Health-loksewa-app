@@ -31933,7 +31933,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v681'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v682'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
@@ -33275,7 +33275,7 @@ safeOn('menuBlockedUsers', 'click', () => { hlOpenBlockedUsers_(); });
 safeOn('menuCommunityRules', 'click', () => { openLegalInfo('Community Rules', hlCommunityRulesHtml_()); });
 // Support and About > "How we check our content": opens the website page in a new tab. WEB version only (the Android app shows no website mentions: the row is hidden there).
 // The address is a constant on purpose (it is changed together with the app on the day the domain changes).
-const HL_CONTENT_POLICY_URL_ = 'https://infonarayan123-lang.github.io/Health-Loksewa-Hub-lang.github.io/content-policy.html';
+const HL_CONTENT_POLICY_URL_ = 'https://healthloksewa.com/content-policy.html';
 function hlContentPolicyRow_(){ const b = document.getElementById('menuContentPolicy'); if(b) b.style.display = hlIsNative_() ? 'none' : ''; }
 hlContentPolicyRow_();
 try{ const acc = document.getElementById('accSupport'); if(acc) acc.addEventListener('toggle', hlContentPolicyRow_); }catch(e){}
