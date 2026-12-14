@@ -2783,6 +2783,21 @@ button,input,select,textarea{font-family:var(--hl-font)}
   .hl-bk-grid tr.hl-bk-bad td{ background:rgba(220,38,38,.18); }
   .hl-bk-x{ width:auto !important; margin:0 !important; padding:4px 8px !important; font-size:12px; background:none !important; color:var(--ink-soft) !important; border:none !important; box-shadow:none !important; }
   .hl-bk-mini{ width:auto !important; margin:0 !important; padding:6px 12px !important; font-size:12px !important; background:var(--panel) !important; color:var(--ink) !important; border:1.5px solid var(--line) !important; border-radius:8px; box-shadow:none !important; }
+
+  /* v690: Admin Control Center. The old owner buttons stay in the page (the cards press them) but are hidden from Support and About. */
+  #accSupport .profile-menu-item[id^="menuAdmin"]:not(#menuAdminCenter){ display:none !important; }
+  .hl-ac-sub{ font-size:12px; color:var(--ink-soft); margin:0 0 12px; line-height:1.5; }
+  .hl-ac-search{ width:100%; box-sizing:border-box; padding:10px 12px; font-size:13.5px; border:1.5px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); margin:0 0 14px; }
+  .hl-ac-sec{ margin:0 0 16px; }
+  .hl-ac-h{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--acc,#14B8A6); margin:0 0 8px; }
+  .hl-ac-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .hl-ac-card{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; padding:12px; margin:0; width:auto; min-height:104px; border-radius:14px; cursor:pointer; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--acc,#14B8A6); font-family:inherit; box-shadow:none; }
+  .hl-ac-card:active{ transform:scale(.98); }
+  .hl-ac-ic{ width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--acc,#14B8A6); background:rgba(20,184,166,.14); background:color-mix(in srgb, var(--acc) 18%, transparent); }
+  .hl-ac-t{ font-size:13.5px; font-weight:800; line-height:1.25; }
+  .hl-ac-s{ font-size:11px; color:var(--ink-soft); line-height:1.35; font-weight:500; }
+  .hl-ac-tip{ font-size:12px; line-height:1.5; padding:10px 12px; border-radius:12px; margin:0 0 8px; background:var(--panel); border:1px dashed var(--line); color:var(--ink); }
+  @media (min-width:1000px){ .hl-ac-grid{ grid-template-columns:repeat(3,1fr); } }
 </style>
 <style id="qfStyle">
 .qf-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--panel); cursor:pointer; }
@@ -3658,6 +3673,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
           <button class="profile-menu-item" id="menuCommunityRules"><span class="pm-icon"><i class="bi bi-people"></i></span> Community Rules</button>
           <button class="profile-menu-item" id="menuContentPolicy"><span class="pm-icon"><i class="bi bi-patch-check"></i></span> How we check our content</button>
           <button class="profile-menu-item" id="menuReportProblem"><span class="pm-icon"><i class="bi bi-flag"></i></span> Report a problem or user</button>
+          <button class="profile-menu-item" id="menuAdminCenter" style="display:none;"><span class="pm-icon"><i class="bi bi-grid-1x2"></i></span> Admin Control Center</button>
           <button class="profile-menu-item" id="menuAdminReports" style="display:none;"><span class="pm-icon"><i class="bi bi-shield-exclamation"></i></span> Reports (admin)</button>
           <button class="profile-menu-item" id="menuAdminSwitches" style="display:none;"><span class="pm-icon"><i class="bi bi-toggles"></i></span> Feature switches (admin)</button>
           <button class="profile-menu-item" id="menuAdminUsers" style="display:none;"><span class="pm-icon"><i class="bi bi-people"></i></span> Users &amp; Premium (admin)</button>
@@ -7724,6 +7740,46 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
     </div>
   </div>
 
+  <!-- v690: Admin Control Center - one tidy page for all owner tools. Every card presses the existing owner button (which stays in the page, hidden), so nothing about how the tools work changes. -->
+  <div class="screen" id="adminCenterScreen">
+    <div class="back-link" data-back="profile">&larr; Back</div>
+    <div class="home-body">
+      <div class="section-title">Admin Control Center</div>
+      <p class="hl-ac-sub">Owner tools in one place. Every action is checked again by the server, so this page alone gives no power.</p>
+      <input type="search" id="hlAcSearch" class="hl-ac-search" placeholder="Find a tool..." aria-label="Find an admin tool" autocomplete="off">
+      <div class="hl-ac-sec" style="--acc:#14B8A6"><div class="hl-ac-h">Overview</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminDashboard"><span class="hl-ac-ic"><i class="bi bi-speedometer2"></i></span><span class="hl-ac-t">Dashboard</span><span class="hl-ac-s">Counts of students, questions and activity</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminCheck"><span class="hl-ac-ic"><i class="bi bi-heart-pulse"></i></span><span class="hl-ac-t">Backend check</span><span class="hl-ac-s">Is the server answering? Which version?</span></button>
+      </div></div>
+      <div class="hl-ac-sec" style="--acc:#0EA5E9"><div class="hl-ac-h">Questions and content</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminContent"><span class="hl-ac-ic"><i class="bi bi-collection"></i></span><span class="hl-ac-t">All content</span><span class="hl-ac-s">Edit Sheet tabs: questions, notes, guides</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminExams"><span class="hl-ac-ic"><i class="bi bi-mortarboard"></i></span><span class="hl-ac-t">Exams setup</span><span class="hl-ac-s">New exams and subjects</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminImages"><span class="hl-ac-ic"><i class="bi bi-image"></i></span><span class="hl-ac-t">Upload a picture</span><span class="hl-ac-s">For questions, notes and explanations</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminTexts"><span class="hl-ac-ic"><i class="bi bi-pencil-square"></i></span><span class="hl-ac-t">Edit texts</span><span class="hl-ac-s">Change words inside the app</span></button>
+      </div></div>
+      <div class="hl-ac-sec" style="--acc:#8B5CF6"><div class="hl-ac-h">Students and reports</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminUsers"><span class="hl-ac-ic"><i class="bi bi-people"></i></span><span class="hl-ac-t">Users and Premium</span><span class="hl-ac-s">Find a student, give or end Premium</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminReports"><span class="hl-ac-ic"><i class="bi bi-shield-exclamation"></i></span><span class="hl-ac-t">Reports</span><span class="hl-ac-s">Problems and users reported by students</span></button>
+      </div></div>
+      <div class="hl-ac-sec" style="--acc:#F59E0B"><div class="hl-ac-h">Platform</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminNotify"><span class="hl-ac-ic"><i class="bi bi-megaphone"></i></span><span class="hl-ac-t">Send notification</span><span class="hl-ac-s">Message to students</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminAiLimits"><span class="hl-ac-ic"><i class="bi bi-sliders"></i></span><span class="hl-ac-t">AI limits</span><span class="hl-ac-s">How much AI students can use</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminWebTexts"><span class="hl-ac-ic"><i class="bi bi-globe2"></i></span><span class="hl-ac-t">Website words</span><span class="hl-ac-s">Edit website page texts</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminFeatures"><span class="hl-ac-ic"><i class="bi bi-toggles"></i></span><span class="hl-ac-t">Features on/off</span><span class="hl-ac-s">Hide or show parts of the app</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminSwitches"><span class="hl-ac-ic"><i class="bi bi-toggle-on"></i></span><span class="hl-ac-t">Feature switches</span><span class="hl-ac-s">Quick stop switches</span></button>
+      </div></div>
+      <div class="hl-ac-sec" style="--acc:#EF4444"><div class="hl-ac-h">Security and history</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminLog"><span class="hl-ac-ic"><i class="bi bi-journal-text"></i></span><span class="hl-ac-t">Admin log</span><span class="hl-ac-s">Every change, with Undo</span></button>
+        <button type="button" class="hl-ac-card" data-acgo="menuAdminView"><span class="hl-ac-ic"><i class="bi bi-person-gear"></i></span><span class="hl-ac-t">Student preview</span><span class="hl-ac-s">Turn Admin view off to see the app like a student</span></button>
+      </div></div>
+      <div class="hl-ac-sec" style="--acc:#14B8A6"><div class="hl-ac-h">Tips</div>
+        <div class="hl-ac-tip"><b>Add or edit a question:</b> turn Admin view on, open any quiz, and use the Edit / Add / Add many buttons shown there.</div>
+        <div class="hl-ac-tip"><b>Home slides, Pricing, Live Schedule:</b> these are tabs in your Google Sheet (Home Carousel, Pricing, Live Schedule).</div>
+      </div>
+      <p id="hlAcNone" class="hl-ac-sub" style="display:none;">No tool matches. Try another word.</p>
+    </div>
+  </div>
+
   <div class="screen" id="offlinePackScreen">
     <div class="back-link" data-back="subjectPick">← Back to Subjects</div>
     <div class="home-body">
@@ -9808,7 +9864,7 @@ const studyPlannerScreen = document.getElementById('studyPlannerScreen');
 const revisionTopicPickScreen = document.getElementById('revisionTopicPickScreen');
 const notificationsScreen = document.getElementById('notificationsScreen');
 const whatsNewScreen = document.getElementById('whatsNewScreen');
-const subjectPickScreen = document.getElementById('subjectPickScreen'); const offlinePackScreen = document.getElementById('offlinePackScreen');
+const subjectPickScreen = document.getElementById('subjectPickScreen'); const offlinePackScreen = document.getElementById('offlinePackScreen'); const adminCenterScreen = document.getElementById('adminCenterScreen');
 const pastQuestionsPostScreen = document.getElementById('pastQuestionsPostScreen');
 const pastQuestionsYearScreen = document.getElementById('pastQuestionsYearScreen');
 const mcqPostScreen = document.getElementById('mcqPostScreen');
@@ -9820,7 +9876,7 @@ const quizScreen = document.getElementById('quizScreen');
 const resultsScreen = document.getElementById('resultsScreen');
 let ALL_SCREENS;
 try{
-ALL_SCREENS = [offlinePackScreen, pdfToolsScreen, pdfWorkScreen, noteDetailsScreen, studyNotesScreen, studyNoteReaderScreen, appLoadingScreen, notifOnboardingScreen, appLockScreen, verifyEmailScreen, loginScreen, postGateScreen, moodCheckinScreen, moodEmotionsScreen, moodCausesScreen, onboardingWizardScreen, onboardingSummaryScreen, homeScreen, learnScreen, liveClassScreen, practiceScreen, syllabusScreen, currentAffairsScreen, docViewerScreen, gkScreen, ainSangrahaScreen, samsamayikScreen, docListScreen, resourcesScreen, webPortalScreen, newsPortalScreen, aiChatScreen, profileScreen, appLockSettingsScreen, screenTimeScreen, focusSessionScreen, changePasswordScreen, legalInfoScreen, upgradeScreen, progressScreen, subjectProgressScreen, subjectDetailScreen, questionPerformanceScreen, weakAreasScreen, achievementsScreen, achievementDetailScreen, learnHubProgressScreen, revisionProgressScreen, studyActivityScreen, progressGoalsScreen, progressHistoryScreen, leaderboardScreen, bookmarksScreen, myBookmarksHubScreen, mistakeBookScreen, flashcardsScreen, fcDeckDetailScreen, fcCardEditScreen, fcStudyScreen, fcProgressScreen, fcAiGenerateScreen, fcCommunityScreen, answerCheckerScreen, battleScreen, battleLobbyScreen, quickBattleSearchScreen, battleLiveScreen, battleResultScreen, dailyBattleResultScreen, rapidFireScreen, rapidFireSetupScreen, healthGuideScreen, cprDemoScreen, formulaScreen, quickRefScreen, quickRefDetailScreen, videoScreen, studyResourcesScreen, inspirationHubScreen, inspirationDetailScreen, mnemonicsScreen, mnemonicDetailScreen, mnemonicCreateScreen, mnemonicPracticeScreen, healthDaysScreen, dictionaryScreen, enNpDictionaryScreen, healthDayDetailScreen, healthDayCalendarScreen, calculatorScreen, basicCalcScreen, bmiCalcScreen, healthCalcScreen, hcBmrScreen, hcIbwScreen, hcWhrScreen, hcWhtrScreen, hcBsaScreen, hcBfScreen, hcEddScreen, hcAgeScreen, hcChildGrowthScreen, indicatorCalcScreen, icImrScreen, icMmrScreen, icCfrScreen, icAttackScreen, icCbrScreen, icCdrScreen, icNmrScreen, icU5mrScreen, epiCalcScreen, epiScreeningScreen, epiIncidenceScreen, epiPrevalenceScreen, epiRiskOddsScreen, epiCfrScreen, epiVeScreen, epiSarScreen, epiParScreen, epiNnhScreen, statsCalcScreen, statsDescriptiveScreen, statsZScreen, statsSampleSizeScreen, statsCiScreen, statsChiScreen, statsRngScreen, statsTtestScreen, statsAnovaScreen, statsCorrScreen, statsAlphaScreen, studyToolsCalcScreen, studyTimerScreen, immunizationScreen, pensionScreen, taxCalcScreen, salaryCalcScreen, salaryComparisonScreen, realSalaryScreen, myHealthScreen, everydayToolsScreen, wellnessScreen, safetySignalScreen, faqsScreen, tournamentPostScreen, tournamentScreen, monthlyTournamentScreen, studyGroupsScreen, groupCreateScreen, groupPreviewScreen, groupDetailScreen, startDiscussionScreen, discussionThreadScreen, notesScreen, noteEditorScreen, noteTrashScreen, noteReaderScreen, handwrittenNoteScreen, scanNoteScreen, pdfAnnotateScreen, reminderScreen, notificationPrefsScreen, revisionScreen, revisionSubjectPickScreen, revisionTopicPickScreen, revisionCalendarScreen, examRevisionScreen, sevenDayRevisionScreen, studyPlannerSetupScreen, studyPlannerScreen, notificationsScreen, whatsNewScreen, mcqPostScreen, mockPostScreen, comingSoonScreen, subjectPickScreen, pastQuestionsPostScreen, pastQuestionsYearScreen, setSelectScreen, setupScreen, quizScreen, resultsScreen, secondPaperScreen, secondPaperTopicScreen, secondPaperYearScreen, specialSetsScreen];
+ALL_SCREENS = [adminCenterScreen, offlinePackScreen, pdfToolsScreen, pdfWorkScreen, noteDetailsScreen, studyNotesScreen, studyNoteReaderScreen, appLoadingScreen, notifOnboardingScreen, appLockScreen, verifyEmailScreen, loginScreen, postGateScreen, moodCheckinScreen, moodEmotionsScreen, moodCausesScreen, onboardingWizardScreen, onboardingSummaryScreen, homeScreen, learnScreen, liveClassScreen, practiceScreen, syllabusScreen, currentAffairsScreen, docViewerScreen, gkScreen, ainSangrahaScreen, samsamayikScreen, docListScreen, resourcesScreen, webPortalScreen, newsPortalScreen, aiChatScreen, profileScreen, appLockSettingsScreen, screenTimeScreen, focusSessionScreen, changePasswordScreen, legalInfoScreen, upgradeScreen, progressScreen, subjectProgressScreen, subjectDetailScreen, questionPerformanceScreen, weakAreasScreen, achievementsScreen, achievementDetailScreen, learnHubProgressScreen, revisionProgressScreen, studyActivityScreen, progressGoalsScreen, progressHistoryScreen, leaderboardScreen, bookmarksScreen, myBookmarksHubScreen, mistakeBookScreen, flashcardsScreen, fcDeckDetailScreen, fcCardEditScreen, fcStudyScreen, fcProgressScreen, fcAiGenerateScreen, fcCommunityScreen, answerCheckerScreen, battleScreen, battleLobbyScreen, quickBattleSearchScreen, battleLiveScreen, battleResultScreen, dailyBattleResultScreen, rapidFireScreen, rapidFireSetupScreen, healthGuideScreen, cprDemoScreen, formulaScreen, quickRefScreen, quickRefDetailScreen, videoScreen, studyResourcesScreen, inspirationHubScreen, inspirationDetailScreen, mnemonicsScreen, mnemonicDetailScreen, mnemonicCreateScreen, mnemonicPracticeScreen, healthDaysScreen, dictionaryScreen, enNpDictionaryScreen, healthDayDetailScreen, healthDayCalendarScreen, calculatorScreen, basicCalcScreen, bmiCalcScreen, healthCalcScreen, hcBmrScreen, hcIbwScreen, hcWhrScreen, hcWhtrScreen, hcBsaScreen, hcBfScreen, hcEddScreen, hcAgeScreen, hcChildGrowthScreen, indicatorCalcScreen, icImrScreen, icMmrScreen, icCfrScreen, icAttackScreen, icCbrScreen, icCdrScreen, icNmrScreen, icU5mrScreen, epiCalcScreen, epiScreeningScreen, epiIncidenceScreen, epiPrevalenceScreen, epiRiskOddsScreen, epiCfrScreen, epiVeScreen, epiSarScreen, epiParScreen, epiNnhScreen, statsCalcScreen, statsDescriptiveScreen, statsZScreen, statsSampleSizeScreen, statsCiScreen, statsChiScreen, statsRngScreen, statsTtestScreen, statsAnovaScreen, statsCorrScreen, statsAlphaScreen, studyToolsCalcScreen, studyTimerScreen, immunizationScreen, pensionScreen, taxCalcScreen, salaryCalcScreen, salaryComparisonScreen, realSalaryScreen, myHealthScreen, everydayToolsScreen, wellnessScreen, safetySignalScreen, faqsScreen, tournamentPostScreen, tournamentScreen, monthlyTournamentScreen, studyGroupsScreen, groupCreateScreen, groupPreviewScreen, groupDetailScreen, startDiscussionScreen, discussionThreadScreen, notesScreen, noteEditorScreen, noteTrashScreen, noteReaderScreen, handwrittenNoteScreen, scanNoteScreen, pdfAnnotateScreen, reminderScreen, notificationPrefsScreen, revisionScreen, revisionSubjectPickScreen, revisionTopicPickScreen, revisionCalendarScreen, examRevisionScreen, sevenDayRevisionScreen, studyPlannerSetupScreen, studyPlannerScreen, notificationsScreen, whatsNewScreen, mcqPostScreen, mockPostScreen, comingSoonScreen, subjectPickScreen, pastQuestionsPostScreen, pastQuestionsYearScreen, setSelectScreen, setupScreen, quizScreen, resultsScreen, secondPaperScreen, secondPaperTopicScreen, secondPaperYearScreen, specialSetsScreen];
 }catch(err){ ALL_SCREENS = undefined; if(window.showDebugError) showDebugError("A required setting (" + "ALL_SCREENS" + ") failed to initialize.\n\nReal error: " + (err && err.message ? err.message : String(err))); }
 window.showScreen = showScreen;
 window.notifOnboardingScreen = notifOnboardingScreen;
@@ -10395,7 +10451,7 @@ function updateBottomNav(activeScreen){
   const learnScreens = [learnScreen, secondPaperScreen, secondPaperTopicScreen, secondPaperYearScreen, syllabusScreen, gkScreen, ainSangrahaScreen, samsamayikScreen, docListScreen, docViewerScreen, currentAffairsScreen, resourcesScreen, webPortalScreen, newsPortalScreen, videoScreen, studyResourcesScreen, formulaScreen, studyNotesScreen, studyNoteReaderScreen, quickRefScreen, quickRefDetailScreen, mnemonicsScreen, mnemonicDetailScreen, mnemonicCreateScreen, mnemonicPracticeScreen, healthDaysScreen, dictionaryScreen, enNpDictionaryScreen, inspirationHubScreen, inspirationDetailScreen, healthDayDetailScreen, healthDayCalendarScreen, faqsScreen, calculatorScreen, basicCalcScreen, bmiCalcScreen, healthCalcScreen, hcBmrScreen, hcIbwScreen, hcWhrScreen, hcWhtrScreen, hcBsaScreen, hcBfScreen, hcEddScreen, hcAgeScreen, hcChildGrowthScreen, indicatorCalcScreen, icImrScreen, icMmrScreen, icCfrScreen, icAttackScreen, icCbrScreen, icCdrScreen, icNmrScreen, icU5mrScreen, epiCalcScreen, epiScreeningScreen, epiIncidenceScreen, epiPrevalenceScreen, epiRiskOddsScreen, epiCfrScreen, epiVeScreen, epiSarScreen, epiParScreen, epiNnhScreen, statsCalcScreen, statsDescriptiveScreen, statsZScreen, statsSampleSizeScreen, statsCiScreen, statsChiScreen, statsRngScreen, statsTtestScreen, statsAnovaScreen, statsCorrScreen, statsAlphaScreen, studyToolsCalcScreen, studyTimerScreen, immunizationScreen, pensionScreen, taxCalcScreen, salaryCalcScreen, salaryComparisonScreen, realSalaryScreen, myHealthScreen, everydayToolsScreen, wellnessScreen, safetySignalScreen, healthGuideScreen, cprDemoScreen];
   const practiceScreens = [practiceScreen, mcqPostScreen, subjectPickScreen, offlinePackScreen, setSelectScreen, setupScreen, resultsScreen, mockPostScreen, specialSetsScreen, pastQuestionsPostScreen, pastQuestionsYearScreen, tournamentPostScreen, tournamentScreen, monthlyTournamentScreen, revisionScreen, revisionSubjectPickScreen, revisionTopicPickScreen, revisionCalendarScreen, examRevisionScreen, sevenDayRevisionScreen, studyPlannerSetupScreen, studyPlannerScreen, bookmarksScreen, myBookmarksHubScreen, mistakeBookScreen, flashcardsScreen, fcDeckDetailScreen, fcCardEditScreen, fcStudyScreen, fcProgressScreen, fcAiGenerateScreen, fcCommunityScreen, answerCheckerScreen, battleScreen, battleLobbyScreen, quickBattleSearchScreen, battleLiveScreen, battleResultScreen, dailyBattleResultScreen, rapidFireScreen, rapidFireSetupScreen];
   const myProgressScreens = [progressScreen, subjectProgressScreen, subjectDetailScreen, questionPerformanceScreen, weakAreasScreen, achievementsScreen, achievementDetailScreen, learnHubProgressScreen, revisionProgressScreen, studyActivityScreen, progressGoalsScreen, progressHistoryScreen, leaderboardScreen, studyGroupsScreen, groupCreateScreen, groupPreviewScreen, groupDetailScreen, startDiscussionScreen, discussionThreadScreen, notesScreen];
-  const profileScreens = [profileScreen, appLockSettingsScreen, screenTimeScreen, focusSessionScreen, changePasswordScreen, legalInfoScreen, upgradeScreen, notificationsScreen, reminderScreen, notificationPrefsScreen];
+  const profileScreens = [profileScreen, adminCenterScreen, appLockSettingsScreen, screenTimeScreen, focusSessionScreen, changePasswordScreen, legalInfoScreen, upgradeScreen, notificationsScreen, reminderScreen, notificationPrefsScreen];
 
   let activeKey = '';
   if(homeScreens.includes(activeScreen)) activeKey = 'home';
@@ -32068,7 +32124,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v689'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v690'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
@@ -32425,6 +32481,15 @@ safeOn('menuAdminExams', 'click', () => { hlOpenAdminExams_(); });
 safeOn('menuAdminTexts', 'click', () => { hlOpenAdminTexts_(); });
 safeOn('menuAdminWebTexts', 'click', () => { try{ hlOpenWebTexts_(); }catch(err){} });
 safeOn('menuAdminFeatures', 'click', () => { hlOpenAdminFeatures_(); });
+// v690: Admin Control Center. The entry opens the page; each card presses the existing owner button (only if it is there).
+safeOn('menuAdminCenter', 'click', () => { showScreen(adminCenterScreen); try{ const s = document.getElementById('hlAcSearch'); if(s){ s.value = ''; s.dispatchEvent(new Event('input')); } }catch(e){} });
+document.querySelectorAll('#adminCenterScreen [data-acgo]').forEach(c => c.addEventListener('click', () => { window.hlNavFromProfile_ = true; const b = document.getElementById(c.dataset.acgo); if(b) b.click(); }));
+safeOn('hlAcSearch', 'input', () => {
+  const q = String(document.getElementById('hlAcSearch').value || '').trim().toLowerCase(); let any = false;
+  document.querySelectorAll('#adminCenterScreen .hl-ac-card').forEach(c => { const hit = !q || c.textContent.toLowerCase().indexOf(q) >= 0; c.style.display = hit ? '' : 'none'; if(hit) any = true; });
+  document.querySelectorAll('#adminCenterScreen .hl-ac-sec').forEach(s => { const cards = s.querySelectorAll('.hl-ac-card'); if(cards.length) s.style.display = [...cards].some(c => c.style.display !== 'none') ? '' : 'none'; });
+  const n = document.getElementById('hlAcNone'); if(n) n.style.display = (q && !any) ? '' : 'none';
+});
 safeOn('menuAdminDashboard', 'click', () => { hlOpenAdminDashboard_(); });
 // ==========================================================================================
 // EXAM SETTINGS (Oct 2026): the Mock Test size (questions), time (minutes) and marks per question of each exam come from the Google
@@ -33637,7 +33702,7 @@ function hlRenderAdminBar_(activeScreen){
   try{
     if(window.currentUser){ if(hlIsAdminUser_()) localStorage.setItem('hl_debug_admin_device', '1'); else localStorage.removeItem('hl_debug_admin_device'); }
   }catch(e){}
-  try{ ['menuAdminReports', 'menuAdminSwitches', 'menuAdminUsers', 'menuAdminImages', 'menuAdminNotify', 'menuAdminCheck', 'menuAdminAiLimits', 'menuAdminContent', 'menuAdminLog', 'menuAdminExams', 'menuAdminTexts', 'menuAdminWebTexts', 'menuAdminFeatures', 'menuAdminDashboard'].forEach(id => { const rb = document.getElementById(id); if(rb) rb.style.display = hlAdminModeOn_() ? '' : 'none'; }); }catch(e){}   // the Reports and Feature switches items show only while Admin view is ON
+  try{ ['menuAdminCenter', 'menuAdminReports', 'menuAdminSwitches', 'menuAdminUsers', 'menuAdminImages', 'menuAdminNotify', 'menuAdminCheck', 'menuAdminAiLimits', 'menuAdminContent', 'menuAdminLog', 'menuAdminExams', 'menuAdminTexts', 'menuAdminWebTexts', 'menuAdminFeatures', 'menuAdminDashboard'].forEach(id => { const rb = document.getElementById(id); if(rb) rb.style.display = hlAdminModeOn_() ? '' : 'none'; }); }catch(e){}   // the Reports and Feature switches items show only while Admin view is ON
   const menuBtn = document.getElementById('menuAdminView');
   if(menuBtn){
     const isAdmin = hlIsAdminUser_();
