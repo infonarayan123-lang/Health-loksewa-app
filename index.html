@@ -21891,6 +21891,8 @@ async function hlShrinkPicture_(file, maxSide, limitChars){
 }
 async function hlUploadPicture_(file){
   if(!file) throw new Error('none'); if(!navigator.onLine) throw new Error('offline');
+  if(!/^image\/(jpeg|png|webp|gif)$/i.test(file.type || '')) throw new Error('Use a JPG, PNG, WEBP or GIF picture.');
+  if(file.size > 12 * 1024 * 1024) throw new Error('This picture is bigger than 12 MB. Please choose a smaller one.');
   const dataUrl = await hlShrinkPicture_(file, 1400, 560000);
   const res = await postJsonWithTimeout({ action: 'adminUploadImage', idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''), dataUrl, name: String(file.name || '').slice(0, 60) }, 60000), data = await res.json();
   if(data && data.ok && /^https:\/\//.test(data.url || '')) return data.url;
@@ -26849,7 +26851,7 @@ document.querySelectorAll('.back-link').forEach(b => {
 // consumeOneRealHistoryEntry's history.back() calls above), so a software back-tap is never
 // double-processed here. ----------
 // v688: the phone Back button also closes an open owner Add / Edit question box (before, the page changed behind the box and the box stayed on top)
-window.addEventListener('popstate', function(){ try{ const m = document.getElementById('hlAdminEditModal'); if(m) m.remove(); }catch(e){} });
+window.addEventListener('popstate', function(){ try{ const m = document.getElementById('hlAdminEditModal'); if(m) m.remove(); const c = document.getElementById('hlCmModal'); if(c) c.remove(); }catch(e){} });
 window.addEventListener('popstate', function(){
   if(hlBackGuardActive){ hlBackGuardActive = false; return; }
   if(hlRealHistoryDepth > 0) hlRealHistoryDepth--; // the browser just consumed one of our entries for real
@@ -32140,7 +32142,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v701'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v702'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
@@ -33043,7 +33045,7 @@ function hlOpenAdminFeatures_(){
 }
 // ---- Edit texts ----
 const HL_TEXTS_CACHE_KEY_ = 'hl_texts_cache';
-const HL_NOTEXT_ADMIN_SEL_ = '[data-hl-notext],[id^="menuAdmin"],[id^="hlAiLim"],[id^="hlCheck"],[id^="hlExams"],[id^="hlLog"],[id^="hlNotify"],[id^="hlReports"],[id^="hlSwitches"],[id^="hlUsers"],[id^="hlAa"],[id^="hlAdmin"],[id^="hlCm"],[id^="hlTexts"],[id^="hlFeat"],[id^="hlDash"]';
+const HL_NOTEXT_ADMIN_SEL_ = '[data-hl-notext],[id^="menuAdmin"],[id^="hlAiLim"],[id^="hlCheck"],[id^="hlExams"],[id^="hlLog"],[id^="hlNotify"],[id^="hlReports"],[id^="hlSwitches"],[id^="hlUsers"],[id^="hlAa"],[id^="hlAdmin"],[id^="hlCm"],[id^="hlTexts"],[id^="hlFeat"],[id^="hlDash"],[id^="hlNotice"]';
 const HL_NOTEXT_TAG_SEL_ = 'script,style,textarea,input,select,[contenteditable]';
 const HL_TEXT_ATTRS_ = ['placeholder', 'title', 'aria-label'];
 let hlTextMap_ = new Map(), hlTextsAt_ = 0, hlTextsOrig_ = new WeakMap(), hlTextsDone_ = new WeakMap(), hlAttrDone_ = new WeakMap(), hlTextsObs_ = null, hlTextsPending_ = new Set(), hlTextsTimer_ = null, hlEditTexts_ = false;
@@ -33209,6 +33211,7 @@ function hlTextsEditDialog_(info){   // info: { kind: 'text'|'attr', original, c
   };
   save.onclick = () => send(false); rm.onclick = () => send(true);
 }
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ const o = document.getElementById('hlTextsEditOverlay'); if(o) o.remove(); } });
 document.addEventListener('click', function(e){
   if(!hlEditTexts_) return;
   try{
@@ -33950,7 +33953,7 @@ function hlCmRefreshScreen_(screenId){
   }catch(e){}
   return false;
 }
-async function hlOpenContentManager_(screenId, tabIndex){
+async function hlOpenContentManager_(screenId, tabIndex, opts){
   const tabs = hlAdminScreenTabs_(screenId);
   if(!tabs.length) return;
   const tab = tabs[Math.min(tabIndex || 0, tabs.length - 1)];
@@ -34029,6 +34032,16 @@ async function hlOpenContentManager_(screenId, tabIndex){
       if(res && res.ok){ const refreshed = hlCmRefreshScreen_(screenId); showList('Deleted.' + (refreshed ? ' Students see it now.' : ' Reopen this screen to see it.')); }
       else showList(hlCmErrorText_(res));
     });
+    // v702: opened from the Study Library: go straight to Add, Edit or Delete of one item
+    if(opts && !opts.done){
+      opts.done = true;
+      if(opts.add){ showEditor(data.headers, null); }
+      else if(opts.row){
+        const k = data.rows.findIndex(r => r.row === opts.row);
+        if(k >= 0){ if(opts.del){ const db = list.querySelector('.hlCmDel[data-i="' + k + '"]'); if(db) db.click(); } else showEditor(data.headers, data.rows[k]); }
+        else msgEl.textContent = 'That item was not found (the Sheet may have changed). Please try again.';
+      }
+    }
   }
 
   function showEditor(headers, rowObj){
@@ -34037,17 +34050,46 @@ async function hlOpenContentManager_(screenId, tabIndex){
     modal.innerHTML = head((isNew ? 'Add to: ' : 'Edit: ') + tab) + noteHtml
       + headers.map((h, i) => {
           const F = 'width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px;';
-          return '<label style="display:block; font-size:11px; font-weight:700; margin:8px 0 3px;">' + hlEsc(h) + '</label>'
-            + (hlCmIsLong_(h, vals[h]) ? '<textarea class="hlCmField" data-h="' + i + '" rows="4" style="' + F + '"></textarea>' : '<input class="hlCmField" data-h="' + i + '" style="' + F + '">');
+          const B = 'flex:1; margin:0; padding:6px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);';
+          const lab = '<label style="display:block; font-size:11px; font-weight:700; margin:8px 0 3px;">' + hlEsc(h) + '</label>';
+          if(/^visible$/i.test(h)){
+            const cv = String(vals[h] || '').trim(), opts = ['', 'Yes', 'No']; if(opts.indexOf(cv) === -1) opts.push(cv);
+            return lab + '<select class="hlCmField" data-h="' + i + '" style="' + F + '">' + opts.map(o => '<option value="' + hlEsc(o) + '">' + (o === '' ? '(blank = shown)' : hlEsc(o)) + '</option>').join('') + '</select>';
+          }
+          if(/image|photo|picture|thumbnail|banner|cover/i.test(h)){
+            return lab + '<input class="hlCmField" data-h="' + i + '" placeholder="https://… or press Choose picture" style="' + F + '">'
+              + '<div style="display:flex; gap:8px; margin-top:6px;"><button type="button" class="hlCmPic" data-h="' + i + '" style="' + B + '">Choose picture</button><button type="button" class="hlCmPicRm" data-h="' + i + '" style="' + B + '">Remove picture</button></div>'
+              + '<div class="hlCmPicSt" data-h="' + i + '" style="font-size:11.5px; min-height:14px; margin-top:4px;"></div>'
+              + '<img class="hlCmPrev" data-h="' + i + '" alt="" style="display:none; max-width:100%; max-height:150px; margin-top:6px; border-radius:8px; border:1px solid var(--line);">';
+          }
+          return lab + (hlCmIsLong_(h, vals[h]) ? '<textarea class="hlCmField" data-h="' + i + '" rows="4" style="' + F + '"></textarea>' : '<input class="hlCmField" data-h="' + i + '" style="' + F + '">');
         }).join('')
       + '<div id="hlCmEdMsg" style="font-size:12px; min-height:16px; margin-top:10px;"></div>'
       + '<div style="display:flex; gap:8px; margin-top:10px;"><button type="button" id="hlCmSave" style="flex:1; margin:0;">' + (isNew ? 'Add' : 'Save') + '</button>'
       + '<button type="button" id="hlCmBack" style="flex:1; margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Back</button></div>';
     modal.querySelectorAll('.hlCmField').forEach(el => { el.value = vals[headers[parseInt(el.dataset.h, 10)]] || ''; }); // plain text
-    modal.querySelector('#hlCmClose').onclick = close;
-    modal.querySelector('#hlCmBack').onclick = () => showList();
     const msg = modal.querySelector('#hlCmEdMsg');
     const save = modal.querySelector('#hlCmSave');
+    const snap = () => Array.from(modal.querySelectorAll('.hlCmField')).map(e => e.value).join('\u0001'), start = snap();
+    const guard = (fn) => async () => { if(snap() !== start && !(await customConfirm('You have changes that are not saved. Leave without saving?'))) return; fn(); };
+    modal.querySelector('#hlCmClose').onclick = guard(close);
+    modal.querySelector('#hlCmBack').onclick = guard(() => showList());
+    let uploading = 0;
+    const fieldOf = (i) => modal.querySelector('.hlCmField[data-h="' + i + '"]');
+    const showPrev = (i) => { const f = fieldOf(i), im = modal.querySelector('.hlCmPrev[data-h="' + i + '"]'); if(!f || !im) return; const u = f.value.trim(); if(/^https:\/\//i.test(u)){ im.src = u; im.style.display = 'block'; } else { im.removeAttribute('src'); im.style.display = 'none'; } };
+    modal.querySelectorAll('.hlCmPrev').forEach(im => { showPrev(im.dataset.h); const f = fieldOf(im.dataset.h); if(f) f.addEventListener('change', () => showPrev(im.dataset.h)); });
+    modal.querySelectorAll('.hlCmPicRm').forEach(b => b.onclick = () => { const f = fieldOf(b.dataset.h); if(f){ f.value = ''; showPrev(b.dataset.h); } });
+    modal.querySelectorAll('.hlCmPic').forEach(b => b.onclick = () => {
+      const i = b.dataset.h, st = modal.querySelector('.hlCmPicSt[data-h="' + i + '"]'), inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp,image/gif';
+      inp.onchange = async () => {
+        const file = inp.files && inp.files[0]; if(!file) return;
+        uploading++; save.disabled = true; st.textContent = 'Uploading the picture…';
+        try{ const u = await hlUploadPicture_(file); fieldOf(i).value = u; showPrev(i); st.textContent = 'Picture ready ✓ Now press ' + (isNew ? 'Add' : 'Save') + '.'; }
+        catch(e){ st.textContent = hlPicErr_(e) || 'The picture could not be uploaded.'; }
+        uploading--; if(!uploading) save.disabled = false;
+      };
+      inp.click();
+    });
     save.onclick = async () => {
       const values = {};
       modal.querySelectorAll('.hlCmField').forEach(el => { values[headers[parseInt(el.dataset.h, 10)]] = el.value.trim(); });
@@ -34353,11 +34395,12 @@ function hlOpenStudyLibrary_(){
   const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%;';
   modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:600px; max-height:88vh; overflow-y:auto;">'
     + '<div style="font-size:14px; font-weight:800; ' + T + '">Study Library</div>'
-    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Pick a tab, then Show or Hide items for students. To change the words, use <b>All content</b>.</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Pick a tab, then Show, Hide, Edit or Delete an item, or add a new one.</div>'
     + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><select id="slTab" style="' + F + ' flex:1; min-width:150px;">' + HL_LIB_TABS_.map(t => '<option>' + hlEsc(t) + '</option>').join('') + '</select>'
     + '<select id="slPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
     + '<button type="button" id="slLoad" style="margin:0; padding:8px 12px;">Open</button></div>'
     + '<input id="slFind" type="search" placeholder="Search this list..." style="' + F + ' width:100%; box-sizing:border-box; margin-top:8px; display:none;">'
+    + '<button type="button" id="slAdd" style="margin:8px 0 0; padding:8px 12px; display:none;">Add new item to this tab</button>'
     + '<div id="slSum" style="margin-top:8px; font-size:12px; font-weight:700; ' + T + '"></div>'
     + '<div id="slList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
     + '<div style="margin-top:10px;"><button type="button" id="slClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
@@ -34376,9 +34419,15 @@ function hlOpenStudyLibrary_(){
       return '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px; ' + (hid ? 'opacity:.7;' : '') + '">'
         + '<div style="font-size:10.5px; font-weight:800; ' + S + '">' + (canHide ? (hid ? 'HIDDEN' : 'SHOWN') : '') + (meta ? (canHide ? ' · ' : '') + meta : '') + '</div>'
         + '<div style="margin:3px 0 ' + (canHide ? '6' : '0') + 'px;">' + hlEsc(String(hlCmRowLabel_(v, data.headers)).slice(0, 160)) + '</div>'
-        + (canHide ? '<button type="button" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px;">' + (hid ? 'Show to students' : 'Hide from students') + '</button>' : '') + '</div>';
+        + '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
+        + (canHide ? '<button type="button" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px;">' + (hid ? 'Show to students' : 'Hide from students') + '</button>' : '')
+        + '<button type="button" class="slEd" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Edit</button>'
+        + '<button type="button" class="slDel" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--wrong-on-light); border:1.5px solid var(--line);">Delete</button></div></div>';
     }).join('') + (data.rows.length > 150 && !q ? '<div style="' + S + '">Showing the first 150. Use the search box.</div>' : '');
-    list.querySelectorAll('button[data-i]').forEach(b => b.onclick = async () => {
+    const goCm = (extra) => { const tabs = hlAdminScreenTabs_('__cmall'), ti = tabs.indexOf(data.tab); if(ti < 0){ $('#slSum').textContent = 'This tab cannot be edited from here. Use All content.'; return; } modal.remove(); hlOpenContentManager_('__cmall', ti, extra); };
+    list.querySelectorAll('.slEd').forEach(b => b.onclick = () => goCm({ row: data.rows[parseInt(b.dataset.i, 10)].row }));
+    list.querySelectorAll('.slDel').forEach(b => b.onclick = () => goCm({ row: data.rows[parseInt(b.dataset.i, 10)].row, del: true }));
+    list.querySelectorAll('button[data-i]:not(.slEd):not(.slDel)').forEach(b => b.onclick = async () => {
       const row = data.rows[parseInt(b.dataset.i, 10)], hid = hlLibHidden_(row.values.Visible); b.disabled = true; b.textContent = 'Saving…';
       try{
         const res = await hlCmPost_({ action: 'adminContentSave', tab: data.tab, post: $('#slPost').value, row: row.row, original: row.values, values: { Visible: hid ? 'Yes' : 'No' } });
@@ -34393,10 +34442,11 @@ function hlOpenStudyLibrary_(){
     try{
       const d = await hlCmPost_({ action: 'adminContentRead', tab: $('#slTab').value, post: $('#slPost').value });
       if(!d || !d.ok){ $('#slSum').textContent = hlCmErrorText_(d); return; }
-      data = d; $('#slFind').style.display = ''; draw();
+      data = d; $('#slFind').style.display = ''; $('#slAdd').style.display = ''; draw();
     }catch(e){ $('#slSum').textContent = 'Could not reach the server.'; }
   }
   $('#slLoad').onclick = load; $('#slFind').oninput = () => { if(data) draw(); };
+  $('#slAdd').onclick = () => { const tabs = hlAdminScreenTabs_('__cmall'), ti = tabs.indexOf(data.tab); if(ti < 0){ $('#slSum').textContent = 'This tab cannot be edited from here. Use All content.'; return; } modal.remove(); hlOpenContentManager_('__cmall', ti, { add: true }); };
 }
 // v694: Home layout. App Settings keys home_order (group and button order) and home_hide (buttons hidden from Home). Empty = the built-in layout.
 // A hidden button only disappears from Home: the feature itself still works (use Features on/off to switch a feature off).
@@ -34463,15 +34513,20 @@ function hlOpenHomeLayout_(){
   modal.querySelector('#hlLayClose').onclick = () => modal.remove();
   async function put(order, hide){
     msg.textContent = 'Saving…';
+    const before = hlAppSettings_, saveBtn = modal.querySelector('#hlLaySave'); if(saveBtn) saveBtn.disabled = true;
+    // v702: the Home screen changes at once on this phone; the two server saves run together (not one after the other). If the server says no, the old layout comes back.
+    hlAppSettings_ = Object.assign({}, hlAppSettings_ || {}, { home_order: String(order || ''), home_hide: String(hide || '') }); try{ hlApplyHomeLayout_(); }catch(e){}
+    const undo = () => { hlAppSettings_ = before; try{ hlApplyHomeLayout_(); }catch(e){} };
     try{
-      const a = await hlCmPost_({ action: 'adminSetAppSetting', key: 'home_order', value: order });
-      if(!a || !a.ok){ msg.textContent = hlAdminErrorText_(a); return; }
-      const b = await hlCmPost_({ action: 'adminSetAppSetting', key: 'home_hide', value: hide });
-      if(!b || !b.ok){ msg.textContent = hlAdminErrorText_(b); return; }
+      const rs = await Promise.all([hlCmPost_({ action: 'adminSetAppSetting', key: 'home_order', value: order }), hlCmPost_({ action: 'adminSetAppSetting', key: 'home_hide', value: hide })]);
+      const a = rs[0], b = rs[1];
+      if(!a || !a.ok){ undo(); msg.textContent = hlAdminErrorText_(a); return; }
+      if(!b || !b.ok){ undo(); msg.textContent = hlAdminErrorText_(b); return; }
       hlAppSettings_ = Object.assign({}, hlAppSettings_ || {}, { home_order: String(a.value || ''), home_hide: String(b.value || '') }); hlAppSettingsAt_ = Date.now();
       try{ localStorage.setItem('hl_app_settings_cache', JSON.stringify(hlAppSettings_)); }catch(e){}
       hlApplyHomeLayout_(); msg.textContent = 'Saved. Students see it the next time they open the app (within about 5 minutes).';
-    }catch(e){ msg.textContent = 'Could not reach the server. Nothing was changed.'; }
+    }catch(e){ undo(); msg.textContent = 'Could not reach the server. Nothing was changed.'; }
+    finally{ if(saveBtn) saveBtn.disabled = false; }
   }
   modal.querySelector('#hlLaySave').onclick = () => put(groups.map(g => g.key).concat(...groups.map(g => g.chips.map(c => c.key))).join(','), [].concat(...groups.map(g => g.chips.filter(c => c.hidden).map(c => c.key))).join(','));
   modal.querySelector('#hlLayReset').onclick = async () => { if(await customConfirm('Put the Home buttons back to the built-in order, with none hidden?')) put('', ''); };
