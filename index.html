@@ -2770,17 +2770,23 @@ button,input,select,textarea{font-family:var(--hl-font)}
   #hlAdminEditModal textarea{ min-height:0 !important; height:84px; max-height:40vh; resize:vertical; }
 
   /* v689: spreadsheet-style grid for "Add many questions" */
-  .hl-bk-wrap{ overflow:auto; max-height:52vh; border:1.5px solid var(--line); border-radius:10px; background:var(--panel); }
+  .hl-bk-wrap{ overflow:auto; max-height:calc(100vh - 300px); max-height:calc(100dvh - 300px); min-height:260px; border:1.5px solid var(--line); border-radius:10px; background:var(--panel); }
   .hl-bk-grid{ border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-size:12.5px; }
   .hl-bk-grid th{ position:sticky; top:0; z-index:2; background:var(--panel-elevated); color:var(--ink-on-elevated); font-size:11px; font-weight:800; text-align:left; padding:6px 8px; border-bottom:1.5px solid var(--line); border-right:1px solid var(--line); white-space:nowrap; }
   .hl-bk-grid td{ padding:0; border-bottom:1px solid var(--line); border-right:1px solid var(--line); background:var(--panel); }
   .hl-bk-grid .hl-bk-n{ min-width:30px; text-align:center; font-size:11px; color:var(--ink-soft); padding:0 6px; position:sticky; left:0; z-index:1; background:var(--panel-elevated); }
   .hl-bk-grid input.hl-bk-c, .hl-bk-grid select{ width:100%; box-sizing:border-box; min-width:110px; border:none; border-radius:0; background:transparent; color:var(--ink); font-size:12.5px; padding:8px; margin:0; outline:none; }
   .hl-bk-grid input.hl-bk-q{ min-width:240px; }
-  .hl-bk-grid td:nth-child(8) input, .hl-bk-grid td:nth-child(9) input{ min-width:170px; }
-  .hl-bk-grid select.hl-bk-tab{ min-width:140px; }
+  /* v703: spreadsheet look: fixed column widths (# | Tab | Question | A | B | C | D | Answer | Explanation | Chapter), grid lines, striped rows */
+  .hl-bk-grid td:nth-child(3) input{ min-width:340px; } .hl-bk-grid td:nth-child(n+4):nth-child(-n+7) input{ min-width:200px; } .hl-bk-grid td:nth-child(8) select{ min-width:78px; }
+  .hl-bk-grid td:nth-child(9) input{ min-width:340px; } .hl-bk-grid td:nth-child(10) input{ min-width:180px; }
+  .hl-bk-grid select.hl-bk-tab{ min-width:220px; }
+  .hl-bk-grid tbody tr:nth-child(even) td:not(.hl-bk-n){ background:rgba(127,127,127,.07); }
+  .hl-bk-grid td, .hl-bk-grid th{ border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
   .hl-bk-grid input:focus, .hl-bk-grid select:focus{ box-shadow:inset 0 0 0 2px #14B8A6; background:rgba(20,184,166,.10); }
   .hl-bk-grid tr.hl-bk-bad td{ background:rgba(220,38,38,.18); }
+  .hl-bk-grid tr.hl-bk-warn td{ background:rgba(245,158,11,.18); }
+  .hl-bk-grid .hl-bk-badc{ box-shadow:inset 0 0 0 2px #dc2626 !important; }
   .hl-bk-x{ width:auto !important; margin:0 !important; padding:4px 8px !important; font-size:12px; background:none !important; color:var(--ink-soft) !important; border:none !important; box-shadow:none !important; }
   .hl-bk-mini{ width:auto !important; margin:0 !important; padding:6px 12px !important; font-size:12px !important; background:var(--panel) !important; color:var(--ink) !important; border:1.5px solid var(--line) !important; border-radius:8px; box-shadow:none !important; }
 
@@ -7750,6 +7756,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <button type="button" class="hl-ac-card" data-acfn="search" style="width:100%; min-height:0; flex-direction:row; align-items:center; gap:10px; margin:0 0 14px; --acc:#14B8A6;"><span class="hl-ac-ic"><i class="bi bi-search"></i></span><span style="display:flex; flex-direction:column; gap:2px;"><span class="hl-ac-t">Search everything</span><span class="hl-ac-s">Find a word in questions, notes and guides (e.g. malaria)</span></span></button>
       <input type="search" id="hlAcSearch" class="hl-ac-search" placeholder="Find a tool..." aria-label="Find an admin tool" autocomplete="off">
       <div class="hl-ac-sec" style="--acc:#14B8A6"><div class="hl-ac-h">Overview</div><div class="hl-ac-grid">
+        <button type="button" class="hl-ac-card" data-acfn="studentpreview"><span class="hl-ac-ic"><i class="bi bi-eye"></i></span><span class="hl-ac-t">Student preview</span><span class="hl-ac-s">See the app exactly like a free student</span></button>
         <button type="button" class="hl-ac-card" data-acfn="stats"><span class="hl-ac-ic"><i class="bi bi-graph-down-arrow"></i></span><span class="hl-ac-t">Student results</span><span class="hl-ac-s">Hardest questions and weakest chapters</span></button>
         <button type="button" class="hl-ac-card" data-acfn="report"><span class="hl-ac-ic"><i class="bi bi-clipboard2-pulse"></i></span><span class="hl-ac-t">Question health</span><span class="hl-ac-s">Missing explanations, repeats, broken questions</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminDashboard"><span class="hl-ac-ic"><i class="bi bi-speedometer2"></i></span><span class="hl-ac-t">Dashboard</span><span class="hl-ac-s">Counts of students, questions and activity</span></button>
@@ -7758,6 +7765,10 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <div class="hl-ac-sec" style="--acc:#0EA5E9"><div class="hl-ac-h">Questions and content</div><div class="hl-ac-grid">
         <button type="button" class="hl-ac-card" data-acgo="menuAdminContent"><span class="hl-ac-ic"><i class="bi bi-collection"></i></span><span class="hl-ac-t">All content</span><span class="hl-ac-s">Edit Sheet tabs: questions, notes, guides</span></button>
         <button type="button" class="hl-ac-card" data-acgo="menuAdminExams"><span class="hl-ac-ic"><i class="bi bi-mortarboard"></i></span><span class="hl-ac-t">Exams setup</span><span class="hl-ac-s">New exams and subjects</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="pictures"><span class="hl-ac-ic"><i class="bi bi-images"></i></span><span class="hl-ac-t">Picture library</span><span class="hl-ac-s">Search pictures, add alt text, reuse</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="freelimits"><span class="hl-ac-ic"><i class="bi bi-unlock"></i></span><span class="hl-ac-t">Free plan limits</span><span class="hl-ac-s">Free Mock Tests and Past Question papers</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="examrules"><span class="hl-ac-ic"><i class="bi bi-sliders"></i></span><span class="hl-ac-t">Exam rules</span><span class="hl-ac-s">Negative marking and pass mark per exam</span></button>
+        <button type="button" class="hl-ac-card" data-acfn="subjects"><span class="hl-ac-ic"><i class="bi bi-diagram-3"></i></span><span class="hl-ac-t">Subjects</span><span class="hl-ac-s">New subject tabs: add, show, hide, order</span></button>
         <button type="button" class="hl-ac-card" data-acfn="library"><span class="hl-ac-ic"><i class="bi bi-journal-bookmark"></i></span><span class="hl-ac-t">Study Library</span><span class="hl-ac-s">Notes, guides, PDFs: search, show or hide</span></button>
         <button type="button" class="hl-ac-card" data-acfn="homelayout"><span class="hl-ac-ic"><i class="bi bi-layout-text-window"></i></span><span class="hl-ac-t">Home layout</span><span class="hl-ac-s">Order and hide the Home buttons</span></button>
         <button type="button" class="hl-ac-card" data-acfn="slides"><span class="hl-ac-ic"><i class="bi bi-images"></i></span><span class="hl-ac-t">Home slides</span><span class="hl-ac-s">Banner slides: add, edit, Free or Premium</span></button>
@@ -7904,6 +7915,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <div class="score-card">
         <div class="score-big" id="finalScore">0.0</div>
         <div class="score-label">Final Score (with negative marking)</div>
+        <div id="hlPassLine" style="display:none; margin-top:6px; font-size:13px; font-weight:800;"></div>
       </div>
       <div id="resultTrendIndicator" style="display:none; text-align:center; font-size:12.5px; font-weight:700; margin:-8px 0 14px;"></div>
       <div class="stat-row">
@@ -20126,7 +20138,7 @@ function hlSnBlock_(b){
   if(b.type === 'ol') return '<ol start="' + (parseInt(b.start, 10) || 1) + '">' + b.items.map(i => '<li>' + hlSnInline_(i) + '</li>').join('') + '</ol>';
   if(b.type === 'key') return '<div class="sn-key">' + hlSnInline_(b.text) + '</div>';
   if(b.type === 'table') return hlSnTable_(b);
-  if(b.type === 'img') return '<img class="hl-qimg" src="' + hlEsc(b.url) + '" alt="Picture" loading="lazy" referrerpolicy="no-referrer">';
+  if(b.type === 'img') return '<img class="hl-qimg" src="' + hlEsc(b.url) + '" alt="' + hlEsc(hlImgAlt_(b.url)) + '" loading="lazy" referrerpolicy="no-referrer">';
   return '';
 }
 function hlSnNorm_(d){
@@ -21869,16 +21881,18 @@ safeOn('scanExtractTextBtn', 'click', async () => {
 let scanExtractedText = '';
 // ---------- v672: pictures. The owner uploads a picture from inside the app (it is kept in a Google Drive folder by the backend); the picture is written into a question,
 // an explanation or a Study Note as the short code [img:https://...]. Students see the picture. A student's own profile photo stays on their own phone only. ----------
+// v709: a picture code may end with #alt=<text> (the description for screen readers). Old app versions ignore it, so it is safe to use.
+function hlImgAlt_(u){ try{ const m = /#alt=([^\s]*)$/.exec(String(u || '')); if(!m) return 'Picture'; const t = decodeURIComponent(m[1]).replace(/[\u0000-\u001F<>]/g, ' ').trim().slice(0, 200); return t || 'Picture'; }catch(e){ return 'Picture'; } }
 function hlQStrip_(s){ return String(s == null ? '' : s).replace(/\s*\[img:https:\/\/[^\s\]]+\]/gi, '').trim(); }
 function hlQImgUrl_(s){ const m = String(s == null ? '' : s).match(/\[img:(https:\/\/[^\s\]<>"']+)\]/i); return m ? m[1] : ''; }
 function hlQImgPaint_(textElId, raw){
   try{ const t = document.getElementById(textElId); if(!t) return; const old = document.getElementById(textElId + 'Img'); if(old) old.remove();
-    const u = hlQImgUrl_(raw); if(!u) return; const im = document.createElement('img'); im.id = textElId + 'Img'; im.className = 'hl-qimg'; im.alt = 'Picture'; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.src = u; t.insertAdjacentElement('afterend', im); }catch(e){}
+    const u = hlQImgUrl_(raw); if(!u) return; const im = document.createElement('img'); im.id = textElId + 'Img'; im.className = 'hl-qimg'; im.alt = hlImgAlt_(u); im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.src = u; t.insertAdjacentElement('afterend', im); }catch(e){}
 }
 document.addEventListener('click', (e) => {
   const im = e.target && e.target.closest ? e.target.closest('img.hl-qimg') : null; if(!im) return;
   const ov = document.createElement('div'); ov.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:100000; display:flex; align-items:center; justify-content:center; padding:10px;';
-  const big = document.createElement('img'); big.src = im.src; big.alt = 'Picture'; big.style.cssText = 'max-width:100%; max-height:100%; object-fit:contain; background:#fff; border-radius:8px;'; ov.appendChild(big); ov.onclick = () => ov.remove(); document.body.appendChild(ov);
+  const big = document.createElement('img'); big.src = im.src; big.alt = im.alt || 'Picture'; big.style.cssText = 'max-width:100%; max-height:100%; object-fit:contain; background:#fff; border-radius:8px;'; ov.appendChild(big); ov.onclick = () => ov.remove(); document.body.appendChild(ov);
 });
 async function hlShrinkPicture_(file, maxSide, limitChars){
   const bmp = await createImageBitmap(file); let side = maxSide, q = 0.84, out = '';
@@ -21889,21 +21903,33 @@ async function hlShrinkPicture_(file, maxSide, limitChars){
   }
   throw new Error('big');
 }
-async function hlUploadPicture_(file){
+async function hlUploadPicture_(file, meta){
   if(!file) throw new Error('none'); if(!navigator.onLine) throw new Error('offline');
   if(!/^image\/(jpeg|png|webp|gif)$/i.test(file.type || '')) throw new Error('Use a JPG, PNG, WEBP or GIF picture.');
   if(file.size > 12 * 1024 * 1024) throw new Error('This picture is bigger than 12 MB. Please choose a smaller one.');
   const dataUrl = await hlShrinkPicture_(file, 1400, 560000);
-  const res = await postJsonWithTimeout({ action: 'adminUploadImage', idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''), dataUrl, name: String(file.name || '').slice(0, 60) }, 60000), data = await res.json();
+  const res = await postJsonWithTimeout({ action: 'adminUploadImage', idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''), dataUrl, name: String(file.name || '').slice(0, 60), title: String(meta && meta.title || '').slice(0, 120), alt: String(meta && meta.alt || '').slice(0, 200) }, 60000), data = await res.json();
   if(data && data.ok && /^https:\/\//.test(data.url || '')) return data.url;
   throw new Error(data && data.message ? data.message : (data && data.error === 'notAdmin' ? 'This account is not an owner.' : 'The picture could not be saved.'));
+}
+async function hlUploadFile_(file){
+  if(!file) throw new Error('none'); if(!navigator.onLine) throw new Error('offline');
+  if(!/\.(pdf|docx?|pptx?|xlsx?|txt)$/i.test(file.name || '')) throw new Error('Use a PDF, Word, Excel, PowerPoint or text file.');
+  if(file.size > 6 * 1024 * 1024) throw new Error('The file is bigger than 6 MB. Please choose a smaller file.');
+  const dataUrl = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result || '')); r.onerror = () => no(new Error('The file could not be read.')); r.readAsDataURL(file); });
+  const ext = (String(file.name).match(/\.([A-Za-z0-9]+)$/) || [])[1] || '', mimes = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', txt: 'text/plain' };
+  const fixed = dataUrl.replace(/^data:[^;,]*;base64,/, 'data:' + (mimes[ext.toLowerCase()] || 'application/octet-stream') + ';base64,');
+  const res = await postJsonWithTimeout({ action: 'adminUploadFile', idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''), dataUrl: fixed, name: String(file.name || '').slice(0, 80) }, 120000), data = await res.json();
+  if(data && data.ok && /^https:\/\//.test(data.url || '')) return data.url;
+  throw new Error(data && data.message ? data.message : (data && data.error === 'notAdmin' ? 'This account is not an owner.' : 'The file could not be saved.'));
 }
 function hlPicErr_(e){ const m = String(e && e.message || ''); return m === 'offline' ? 'No internet.' : m === 'big' ? 'This picture is too big. Please choose a smaller one.' : m === 'none' ? '' : /Failed to fetch|NetworkError|aborted/i.test(m) ? 'Could not reach the server. Please try again.' : m || 'The picture could not be saved.'; }
 function hlAddPicBtn_(ta){
   if(!ta || ta.dataset.picBtn) return; ta.dataset.picBtn = '1'; const w = document.createElement('div'); w.style.cssText = 'display:flex; align-items:center; gap:8px; margin-top:4px;';
-  w.innerHTML = '<button type="button" style="margin:0; width:auto; padding:5px 10px; font-size:11.5px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">📷 Add picture</button><span style="font-size:11px; color:var(--ink-soft-on-elevated);"></span><input type="file" accept="image/*" style="display:none;">';
+  w.innerHTML = '<button type="button" style="margin:0; width:auto; padding:5px 10px; font-size:11.5px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">📷 Add picture</button><button type="button" class="hlFromLib" style="margin:0; width:auto; padding:5px 10px; font-size:11.5px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">🖼 From library</button><span style="font-size:11px; color:var(--ink-soft-on-elevated);"></span><input type="file" accept="image/*" style="display:none;">';
   ta.insertAdjacentElement('afterend', w); const b = w.querySelector('button'), st = w.querySelector('span'), fi = w.querySelector('input');
   b.onclick = () => fi.click();
+  w.querySelector('.hlFromLib').onclick = () => hlPicturePick_(p => { ta.value = (ta.value.replace(/\s+$/, '') + '\n' + hlPicCode_(p)).replace(/^\n/, ''); st.textContent = 'Picture added ✓'; });
   fi.onchange = async () => { const f = fi.files && fi.files[0]; fi.value = ''; if(!f) return; b.disabled = true; st.textContent = 'Saving the picture…';
     try{ const u = await hlUploadPicture_(f); ta.value = (ta.value.replace(/\s+$/, '') + '\n[img:' + u + ']').replace(/^\n/, ''); st.textContent = 'Picture added ✓'; }catch(e){ st.textContent = hlPicErr_(e); }
     b.disabled = false; };
@@ -26762,14 +26788,18 @@ function hlDashAnalytics_(box, a, mk){
   const nice = (id) => String(id || '').replace(/Screen$/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
   const u = a.usage || {}, e = a.errors || {};
   line('📱 Phones that opened the app today: ' + hlDashNum_(u.todayDevices));
-  const days = Array.isArray(u.days) ? u.days.slice(-7) : [];
-  if(days.length){ const row = mk('div', 'display:flex; gap:6px; margin-top:6px;'); const top = Math.max(1, ...days.map((d) => Number(d && d.devices) || 0));
-    days.forEach((d) => { const c = mk('div', 'flex:1; text-align:center; font-size:10.5px;'); const n = Number(d && d.devices) || 0; c.appendChild(mk('div', 'font-weight:800;', String(n))); c.appendChild(mk('div', 'height:' + Math.max(2, Math.round(26 * n / top)) + 'px; background:var(--navy); border-radius:3px; margin:2px 0;')); c.appendChild(mk('div', 'color:var(--ink-soft-on-elevated);', String(d && d.date || '').slice(8))); row.appendChild(c); });
-    box.appendChild(row); }
+  const days = Array.isArray(u.days) ? u.days.slice(-90) : [];
+  if(days.length){ const row = mk('div', 'display:flex; gap:' + (days.length > 14 ? '1' : '6') + 'px; margin-top:6px; align-items:flex-end;'); const top = Math.max(1, ...days.map((d) => Number(d && d.devices) || 0));
+    days.forEach((d, di) => { const dense = days.length > 14; const c = mk('div', 'flex:1; min-width:0; text-align:center; font-size:' + (dense ? '8' : '10.5') + 'px;'); c.title = String(d && d.date || '') + ': ' + (Number(d && d.devices) || 0) + ' phones'; const n = Number(d && d.devices) || 0; if(!dense) c.appendChild(mk('div', 'font-weight:800;', String(n))); c.appendChild(mk('div', 'height:' + Math.max(2, Math.round(26 * n / top)) + 'px; background:var(--navy); border-radius:3px; margin:2px 0;')); c.appendChild(mk('div', 'color:var(--ink-soft-on-elevated);', (!dense || di % 7 === 0 || di === days.length - 1) ? String(d && d.date || '').slice(dense ? 5 : 8) : '')); row.appendChild(c); });
+    box.appendChild(mk('div', 'font-size:11px; margin-top:8px; color:var(--ink-soft-on-elevated);', 'Phones that opened the app, each day (last ' + days.length + ' days)')); box.appendChild(row);
+    const ed = (e.days && e.days.length) ? e.days.slice(-90) : []; if(ed.length){ const et = Math.max(1, ...ed.map((d) => Number(d && d.errors) || 0)); const er = mk('div', 'display:flex; gap:' + (ed.length > 14 ? '1' : '6') + 'px; margin-top:10px; align-items:flex-end;');
+      ed.forEach((d, di) => { const n = Number(d && d.errors) || 0, dense = ed.length > 14; const c = mk('div', 'flex:1; min-width:0; text-align:center; font-size:' + (dense ? '8' : '10.5') + 'px;'); c.title = String(d && d.date || '') + ': ' + n + ' errors'; if(!dense) c.appendChild(mk('div', 'font-weight:800;', String(n))); c.appendChild(mk('div', 'height:' + Math.max(2, Math.round(26 * n / et)) + 'px; background:' + (n ? 'var(--wrong)' : 'var(--line)') + '; border-radius:3px; margin:2px 0;')); c.appendChild(mk('div', 'color:var(--ink-soft-on-elevated);', (!dense || di % 7 === 0 || di === ed.length - 1) ? String(d && d.date || '').slice(dense ? 5 : 8) : '')); er.appendChild(c); });
+      box.appendChild(mk('div', 'font-size:11px; margin-top:10px; color:var(--ink-soft-on-elevated);', 'Errors on students\' phones, each day')); box.appendChild(er); }
+    if(u.partial) box.appendChild(mk('div', 'font-size:11px; margin-top:6px; color:var(--ink-soft-on-elevated);', 'Note: the oldest days may be incomplete (only the newest 60,000 records are read).')); }
   const vs = Array.isArray(u.versions) ? u.versions : []; if(vs.length) line('App versions today: ' + vs.map((x) => String(x.v).slice(0, 8) + ' × ' + hlDashNum_(x.devices)).join(', '));
   const ts = Array.isArray(u.topScreens) ? u.topScreens : []; if(ts.length) line('Most opened screens (last days): ' + ts.map((x) => nice(x.screen).slice(0, 30) + ' ' + hlDashNum_(x.views)).join(' · '));
   else line('Screen counts arrive the day after students update to this version.', ' color:var(--ink-soft-on-elevated);');
-  line('🐞 Errors on students\' phones: today ' + hlDashNum_(e.today) + ' · last 7 days ' + hlDashNum_(e.last7), ' margin-top:8px; font-weight:800;');
+  line('🐞 Errors on students\' phones: today ' + hlDashNum_(e.today) + ' · last 7 days ' + hlDashNum_(e.last7) + (a.range && a.range !== 7 ? ' · last ' + a.range + ' days ' + hlDashNum_(e.inRange) : ''), ' margin-top:8px; font-weight:800;');
   (Array.isArray(e.top) ? e.top : []).forEach((x) => line('× ' + hlDashNum_(x.count) + ' · ' + String(x.msg || '').slice(0, 120) + ' (' + String(x.v || '').slice(0, 8) + (x.screen ? ', ' + nice(x.screen).slice(0, 30) : '') + ')'));
   if(!(Array.isArray(e.top) && e.top.length)) line('No errors reported. 🎉', ' color:var(--ink-soft-on-elevated);');
 }
@@ -28586,7 +28616,7 @@ function renderMockPosts(){
     <button class="dash-card ${hlEsc(post.css)} mock-post-btn" data-key="${hlEsc(post.key)}">
       <div class="dc-icon" style="font-size:16px; letter-spacing:1px;">${hlEsc(post.icon)}</div>
       <div class="dc-label" style="font-size:14px;">${hlEsc(post.label)}</div>
-      <div class="dc-sub">${post.questionCount} Qs · ${post.minutes} min · ${post.marksEach} mark${post.marksEach>1?'s':''} each</div>
+      <div class="dc-sub">${post.questionCount} Qs · ${post.minutes} min · ${post.marksEach} mark${post.marksEach>1?'s':''} each${hlMockRuleText_(post.key)}</div>
     </button>
   `).join('') + hlSpecialSetsCardHtml_();
 
@@ -28792,6 +28822,7 @@ async function startMockTest(post){
     answers = new Array(quizQuestions.length).fill(null);
     secondsLeft = post.minutes * 60; // per-post official exam timing, not a fixed value
     currentMarksPerQuestion = post.marksEach;
+    hlMockKey_ = post.key;
 
     buildOmrStrip();
     hideQuizLoading();
@@ -29270,7 +29301,7 @@ function launchQuiz(pool, subject, setNumber, totalSets){
   quizQuestions = pool;
   currentIndex = 0;
   answers = new Array(quizQuestions.length).fill(null);
-  secondsLeft = quizQuestions.length * (RAPID_FIRE_PACE_SEC[currentMcqPost] || 45);
+  secondsLeft = quizQuestions.length * hlRapidPace_(currentMcqPost);
   currentSetInfo = { subject, setNumber, totalSets };
 
   buildOmrStrip();
@@ -30726,7 +30757,7 @@ function updateRapidFirePreview(){
     document.getElementById('rapidFirePreviewPace').textContent = `${streak}-day streak`;
     return;
   }
-  const pace = RAPID_FIRE_PACE_SEC[rapidFireDefaultPost()] || 45;
+  const pace = hlRapidPace_(rapidFireDefaultPost());
   const count = Math.max(1, Math.round((rapidFireSelectedMinutes * 60) / pace));
   previewCard.style.display = 'block';
   document.getElementById('rapidFirePreviewLabel').textContent = `${rapidFireSelectedMinutes} minute${rapidFireSelectedMinutes !== 1 ? 's' : ''}`;
@@ -30738,7 +30769,7 @@ function updateRapidFirePreview(){
 async function startRapidFire(){
   const mode = rapidFireSelectedMode;
   const post = rapidFireDefaultPost();
-  const pace = RAPID_FIRE_PACE_SEC[post] || 45;
+  const pace = hlRapidPace_(post);
   const questionCount = mode === 'daily' ? 10 : Math.max(1, Math.round((rapidFireSelectedMinutes * 60) / pace));
 
   showQuizLoading('Preparing your Rapid Fire…');
@@ -31886,7 +31917,7 @@ function hlRich_(v){
   t = t.replace(/&lt;(\/?)(b|strong|i|em|u|sub|sup|p|ul|ol|li|br)\s*\/?&gt;/gi, (m, slash, tag) => '<' + slash + tag.toLowerCase() + '>');
   t = t.replace(/&lt;a\s+href=(?:&quot;|&#39;)(https?:\/\/[^&"'<>\s]+(?:&amp;[^&"'<>\s]*)*)(?:&quot;|&#39;)\s*&gt;([\s\S]*?)&lt;\/a&gt;/gi, (m, href, txt) => '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>');
   t = t.replace(/&amp;(#\d{1,6}|#x[0-9a-fA-F]{1,6}|[a-zA-Z]{2,10});/g, '&$1;');
-  t = t.replace(/\[img:(https:\/\/[^\s\]<>"']+)\]/gi, (m, u) => '<img class="hl-qimg" src="' + u + '" alt="Picture" loading="lazy" referrerpolicy="no-referrer">');
+  t = t.replace(/\[img:(https:\/\/[^\s\]<>"']+)\]/gi, (m, u) => '<img class="hl-qimg" src="' + u + '" alt="' + hlEsc(hlImgAlt_(u)) + '" loading="lazy" referrerpolicy="no-referrer">');
   return t;
 }
 function hlSafeCss_(v){
@@ -32142,7 +32173,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v702'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v712'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 57, features: {
   'client-error-log': "Error log from students' phones", 'usage-numbers': 'Usage numbers (anonymous)',
   'my-payments': 'My payments',
@@ -32500,8 +32531,8 @@ safeOn('menuAdminTexts', 'click', () => { hlOpenAdminTexts_(); });
 safeOn('menuAdminWebTexts', 'click', () => { try{ hlOpenWebTexts_(); }catch(err){} });
 safeOn('menuAdminFeatures', 'click', () => { hlOpenAdminFeatures_(); });
 // v690: Admin Control Center. The entry opens the page; each card presses the existing owner button (only if it is there).
-safeOn('menuAdminCenter', 'click', () => { showScreen(adminCenterScreen); try{ const s = document.getElementById('hlAcSearch'); if(s){ s.value = ''; s.dispatchEvent(new Event('input')); } }catch(e){} });
-document.querySelectorAll('#adminCenterScreen [data-acgo], #adminCenterScreen [data-acfn]').forEach(c => c.addEventListener('click', () => { if(c.dataset.acfn === 'hidden'){ hlOpenHiddenQuestions_(); return; } if(c.dataset.acfn === 'library'){ hlOpenStudyLibrary_(); return; } if(c.dataset.acfn === 'search'){ hlOpenAdminSearch_(); return; } if(c.dataset.acfn === 'backup'){ hlOpenBackup_(); return; } if(c.dataset.acfn === 'report'){ hlOpenContentReport_(); return; } if(c.dataset.acfn === 'stats'){ hlOpenQuestionStats_(); return; } if(c.dataset.acfn === 'homelayout'){ hlOpenHomeLayout_(); return; } if(c.dataset.acfn === 'slides'){ hlOpenContentManager_('__cmall', Math.max(0, HL_ALL_CONTENT_TABS_.indexOf('Home Carousel'))); return; } window.hlNavFromProfile_ = true; const b = document.getElementById(c.dataset.acgo); if(b) b.click(); }));
+safeOn('menuAdminCenter', 'click', () => { try{ hlLoadAdminSubjects_((typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho'); }catch(e){} showScreen(adminCenterScreen); try{ const s = document.getElementById('hlAcSearch'); if(s){ s.value = ''; s.dispatchEvent(new Event('input')); } }catch(e){} });
+document.querySelectorAll('#adminCenterScreen [data-acgo], #adminCenterScreen [data-acfn]').forEach(c => c.addEventListener('click', () => { if(c.dataset.acfn === 'hidden'){ hlOpenHiddenQuestions_(); return; } if(c.dataset.acfn === 'library'){ hlOpenStudyLibrary_(); return; } if(c.dataset.acfn === 'subjects'){ hlOpenSubjects_(); return; } if(c.dataset.acfn === 'examrules'){ hlOpenExamRules_(); return; } if(c.dataset.acfn === 'pictures'){ hlOpenPictures_(); return; } if(c.dataset.acfn === 'freelimits'){ hlOpenFreeLimits_(); return; } if(c.dataset.acfn === 'studentpreview'){ (async () => { if(await customConfirm('Start Student preview? The app will look exactly like it does for a free student: no admin buttons, Premium locks and free limits. Press Exit at the top to come back.')) hlSetStudentPreview_(true); })(); return; } if(c.dataset.acfn === 'search'){ hlOpenAdminSearch_(); return; } if(c.dataset.acfn === 'backup'){ hlOpenBackup_(); return; } if(c.dataset.acfn === 'report'){ hlOpenContentReport_(); return; } if(c.dataset.acfn === 'stats'){ hlOpenQuestionStats_(); return; } if(c.dataset.acfn === 'homelayout'){ hlOpenHomeLayout_(); return; } if(c.dataset.acfn === 'slides'){ hlOpenContentManager_('__cmall', Math.max(0, HL_ALL_CONTENT_TABS_.indexOf('Home Carousel'))); return; } window.hlNavFromProfile_ = true; const b = document.getElementById(c.dataset.acgo); if(b) b.click(); }));
 safeOn('hlAcSearch', 'input', () => {
   const q = String(document.getElementById('hlAcSearch').value || '').trim().toLowerCase(); let any = false;
   document.querySelectorAll('#adminCenterScreen .hl-ac-sec .hl-ac-card').forEach(c => { const hit = !q || c.textContent.toLowerCase().indexOf(q) >= 0; c.style.display = hit ? '' : 'none'; if(hit) any = true; });
@@ -32517,12 +32548,16 @@ safeOn('menuAdminDashboard', 'click', () => { hlOpenAdminDashboard_(); });
 // ==========================================================================================
 let hlExamSettings_ = (function(){ try{ const c = JSON.parse(localStorage.getItem('hl_cache_examsettings') || 'null'); return Array.isArray(c) ? c : null; }catch(e){ return null; } })();
 let hlExamSettingsAt_ = 0;
+function hlRapidPace_(post){ const ru = window.hlExamRules_ && window.hlExamRules_[post]; return (ru && ru.pace) ? ru.pace : (RAPID_FIRE_PACE_SEC[post] || 45); }   // v711
 function hlMockPosts_(){
   const s = Array.isArray(hlExamSettings_) ? hlExamSettings_ : [];
   const num = (v, lo, hi) => { const x = parseFloat(v); return (isFinite(x) && x >= lo && x <= hi) ? x : null; };
   return MOCK_POSTS.map(p => {
-    const r = s.find(x => x && x.Post === p.key); if(!r) return p;
-    const q = num(r.Questions, 5, 200), m = num(r.Minutes, 1, 300), e = num(r.MarksEach, 0.25, 10);
+    const ru = (window.hlExamRules_ && window.hlExamRules_[p.key]) || null;   // v711: the owner's Exam rules win over the Exam Settings tab
+    const r0 = s.find(x => x && x.Post === p.key);
+    if(!r0 && !(ru && (ru.q !== null || ru.marks !== null || ru.minutes !== null))) return p;
+    const r = r0 || {};
+    const q = (ru && ru.q !== null) ? ru.q : num(r.Questions, 5, 200), m = (ru && ru.minutes !== null) ? ru.minutes : num(r.Minutes, 1, 300), e = (ru && ru.marks !== null) ? ru.marks : num(r.MarksEach, 0.25, 10);
     const label = (typeof r.Label === 'string' && r.Label.trim() && r.Label.trim().length <= 40) ? r.Label.trim() : null;
     return Object.assign({}, p, { label: label || p.label, questionCount: q ? Math.round(q) : p.questionCount, minutes: m || p.minutes, marksEach: e || p.marksEach });
   });
@@ -32882,8 +32917,29 @@ function hlExamsUndo_(){
   for(let i = SYLLABUS_POSTS.length - 1; i >= 0; i--) if(SYLLABUS_POSTS[i] && SYLLABUS_POSTS[i].fromExams) SYLLABUS_POSTS.splice(i, 1);
   hlExamsApplied_ = { keys: [], subjects: {}, syllabus: [] };
 }
+// v706: per-exam Mock Test rules from the Exams tab: neg = marks lost for a wrong answer as a percent of one mark (0 to 100), pass = pass mark. null = not set (the usual 20% and no pass mark).
+window.hlExamRules_ = {}; let hlMockKey_ = null;
+function hlSetExamRules_(raw){
+  const out = {};
+  if(raw && typeof raw === 'object' && !Array.isArray(raw)) Object.keys(raw).slice(0, 40).forEach(k => {
+    if(!/^[a-z][a-z0-9_]{1,19}$/.test(k) || k === 'constructor' || k === 'prototype') return;
+    const r = raw[k]; if(!r || typeof r !== 'object') return;
+    const ok = (v, lo, hi) => (typeof v === 'number' && isFinite(v) && v >= lo && v <= hi) ? v : null;
+    const o = { neg: ok(r.neg, 0, 100), pass: ok(r.pass, 0, 1000), q: ok(r.q, 1, 300), marks: ok(r.marks, 0.25, 10), minutes: ok(r.minutes, 1, 300), pace: ok(r.pace, 10, 300) };
+    if(o.q !== null) o.q = Math.round(o.q); if(o.minutes !== null) o.minutes = Math.round(o.minutes); if(o.pace !== null) o.pace = Math.round(o.pace);
+    if(Object.keys(o).some(x => o[x] !== null)) out[k] = o;
+  });
+  window.hlExamRules_ = out;
+}
+function hlMockNegFraction_(key){ const r = key && window.hlExamRules_ ? window.hlExamRules_[key] : null; return (r && r.neg !== null && r.neg !== undefined) ? r.neg / 100 : 0.2; }
+function hlMockRuleText_(key){
+  const r = key && window.hlExamRules_ ? window.hlExamRules_[key] : null; if(!r) return '';
+  const bits = []; if(r.neg !== null && r.neg !== undefined) bits.push(r.neg === 0 ? 'no negative marking' : '−' + (Math.round(r.neg * 100) / 100) + '% for a wrong answer'); if(r.pass !== null && r.pass !== undefined) bits.push('pass mark ' + r.pass);
+  return bits.length ? ' · ' + bits.join(' · ') : '';
+}
 function hlApplyExams_(data){
   if(!data || typeof data !== 'object' || !Array.isArray(data.exams)) return -1;   // not a real answer (an older backend, an error): keep what we have
+  hlSetExamRules_(data.rules);
   hlExamsUndo_();
   const done = [];
   data.exams.slice(0, 60).forEach(raw => {
@@ -33231,6 +33287,19 @@ document.addEventListener('click', function(e){
 }, true);
 // ---- OWNER DASHBOARD (Oct 2026): one read-only screen: students, Premium students, open reports, your own changes, backend version, payments TEST/LIVE and the last 5 admin changes. ----
 function hlDashNum_(n){ return (typeof n === 'number' && isFinite(n) && n >= 0) ? n.toLocaleString('en-US') : '—'; }
+// v707: downloadable report. One row per day: Date, Phones, Opens, Errors. Numbers only (no student, no device code). Cells starting with = + - @ cannot occur (all numbers / dates).
+function hlDashCsv_(a, info){
+  try{
+    const u = a && a.usage, e = a && a.errors; if(!a || !u || !Array.isArray(u.days) || !u.days.length){ if(info) info.textContent = 'Nothing to download yet. Wait for the numbers to load.'; return; }
+    const errBy = {}; ((e && e.days) || []).forEach(x => { if(x && x.date) errBy[String(x.date)] = Number(x.errors) || 0; });
+    const rows = [['Date', 'Phones that opened the app', 'App opens', 'Errors']];
+    u.days.forEach(d => { const dt = String(d.date || '').replace(/[^0-9-]/g, ''); rows.push([dt, Number(d.devices) || 0, Number(d.opens) || 0, errBy[dt] || 0]); });
+    const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\r\n') + '\r\n';
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), el = document.createElement('a');
+    el.href = url; el.download = 'health-loksewa-report-' + u.days[0].date + '-to-' + u.days[u.days.length - 1].date + '.csv'; document.body.appendChild(el); el.click(); setTimeout(() => { el.remove(); URL.revokeObjectURL(url); }, 1500);
+    if(info) info.textContent = 'Report downloaded (' + (rows.length - 1) + ' days). Open it in Excel or Google Sheets.';
+  }catch(err){ if(info) info.textContent = 'The report could not be made. Please try again.'; }
+}
 function hlOpenAdminDashboard_(){
   if(!hlAdminModeOn_()) return;
   const ov = hlMakeOverlay_('hlDashOverlay', 'flex-start'); ov.textContent = ''; ov.setAttribute('data-hl-notext', '1');
@@ -33241,17 +33310,24 @@ function hlOpenAdminDashboard_(){
   const grid = mk('div', 'display:grid; grid-template-columns:1fr 1fr; gap:8px;', '', 'hlDashGrid'); card.appendChild(grid);
   const status = mk('div', 'margin-top:12px; font-size:12.5px; line-height:1.55;', '', 'hlDashStatus'), recent = mk('div', 'margin-top:12px;', '', 'hlDashRecent'), info = mk('div', 'font-size:12.5px; margin-top:10px; min-height:18px;', '', 'hlDashInfo');
   const ana = mk('div', 'margin-top:12px;', '', 'hlDashAna');
-  [status, ana, recent, info].forEach(x => card.appendChild(x));
+  let rangeDays = 7, lastAna = null;
+  const rangeRow = mk('div', 'display:flex; gap:6px; margin-top:12px; align-items:center; flex-wrap:wrap;', '', 'hlDashRange'); rangeRow.appendChild(mk('span', 'font-size:12px; font-weight:800;', 'Show:'));
+  [7, 14, 30, 90].forEach(n => { const b = mk('button', 'margin:0; padding:6px 10px; font-size:12px; width:auto; border:1.5px solid var(--line); background:transparent; color:var(--ink-on-elevated);', n + ' days'); b.type = 'button'; b.dataset.n = String(n); b.className = 'hl-dash-range'; rangeRow.appendChild(b); });
+  [status, rangeRow, ana, recent, info].forEach(x => card.appendChild(x));
   const btn = (id, label, ghost) => { const b = mk('button', 'width:100%; margin:8px 0 0;' + (ghost ? ' background:transparent; color:var(--ink-on-elevated); border:1.5px solid var(--line);' : ''), label, id); b.type = 'button'; b.className = 'calc-btn'; return b; };
+  const csvB = btn('hlDashCsv', 'Download report (CSV)', true);
   const refresh = btn('hlDashRefresh', 'Refresh', false), logB = btn('hlDashLog', 'Open the Admin log', true), chk = btn('hlDashCheck', 'Backend check', true), close = btn('hlDashClose', 'Close', true);
-  [refresh, logB, chk, close].forEach(b => card.appendChild(b)); ov.appendChild(card);
+  [refresh, csvB, logB, chk, close].forEach(b => card.appendChild(b)); ov.appendChild(card);
+  const markRange = () => rangeRow.querySelectorAll('.hl-dash-range').forEach(b => { const on = b.dataset.n === String(rangeDays); b.style.background = on ? 'var(--navy)' : 'transparent'; b.style.color = on ? '#fff' : 'var(--ink-on-elevated)'; });
+  rangeRow.querySelectorAll('.hl-dash-range').forEach(b => b.onclick = () => { const n = parseInt(b.dataset.n, 10); if(n === rangeDays || busy) return; rangeDays = n; markRange(); load(); });
+  csvB.onclick = () => hlDashCsv_(lastAna, info);
   close.onclick = () => ov.remove(); logB.onclick = () => { ov.remove(); hlOpenAdminLog_(); }; chk.onclick = () => { ov.remove(); hlOpenAdminCheck_(); };
   const tile = (label, value, onTap) => { const t = mk(onTap ? 'button' : 'div', 'text-align:left; border:1px solid var(--line); border-radius:10px; padding:10px; background:transparent; color:inherit; font-family:inherit;'); if(onTap){ t.type = 'button'; t.onclick = onTap; }
     t.appendChild(mk('div', 'font-size:20px; font-weight:800;', hlDashNum_(value))); t.appendChild(mk('div', 'font-size:11.5px; color:var(--ink-soft-on-elevated);', label)); return t; };
   let busy = false;
   const load = async () => {
     if(busy) return; busy = true; refresh.disabled = true; info.textContent = 'Loading…';
-    let d = null; try{ d = await hlCmPost_({ action: 'adminDashboard' }); }catch(e){ d = null; }
+    let d = null; try{ d = await hlCmPost_({ action: 'adminDashboard', days: rangeDays }); }catch(e){ d = null; }
     busy = false; refresh.disabled = false;
     if(!d || !d.ok){ info.textContent = !d ? 'The server did not answer. Check the internet and try again.' : ((d.error === 'auth' || d.error === 'notAdmin') ? 'The server did not recognise you as the owner. Close the app completely and open it again.' : 'Could not load the dashboard. Please try again.'); return; }
     info.textContent = ''; when.textContent = 'Counted ' + hlLogTimeText_(d.countedAt) + '. Counts are remembered for 1 minute.';
@@ -33263,6 +33339,7 @@ function hlOpenAdminDashboard_(){
     const m = /^v(\d+)/.exec(String(d.version || '')), have = m ? parseInt(m[1], 10) : 0, need = HL_EXPECTED_BACKEND_.version;
     const lines = [{ level: have >= need ? 'ok' : 'warn', text: have >= need ? 'Backend ' + String(d.version).slice(0, 30) + ' (this app needs v' + need + ' or newer)' : 'Backend ' + String(d.version).slice(0, 30) + ' is OLDER than this app needs (v' + need + '). Upload the new backend.' }].concat(hlPaymentsStatus_(d.payments));
     lines.forEach(x => { const l = document.createElement('div'); l.style.cssText = 'margin-top:4px;' + (x.level === 'danger' ? ' font-weight:800; color:var(--wrong);' : ''); l.textContent = (x.level === 'ok' ? '✅ ' : x.level === 'danger' ? '🚨 ' : x.level === 'warn' ? '⚠️ ' : 'ℹ️ ') + x.text; status.appendChild(l); });
+    lastAna = d.analytics || null; markRange();
     try{ hlDashAnalytics_(ana, d.analytics, mk); }catch(eAn){ ana.textContent = ''; }
   recent.textContent = ''; recent.appendChild(mk('div', 'font-size:12px; font-weight:800; margin-bottom:4px;', 'Your last changes'));
     const rows = Array.isArray(d.recent) ? d.recent.slice(0, 5) : [];
@@ -33617,15 +33694,44 @@ function hlRoleLoad_(uid){
   }catch(e){}
   return null;
 }
-function hlIsAdminUser_(){
+// v710: STUDENT PREVIEW. While it is on, the owner is treated exactly like a free student everywhere (no admin buttons, no unlimited Premium, no free-limit exemption).
+// It lasts only for this open app (sessionStorage), and only an owner can switch it on. The bar at the top always has an Exit button.
+function hlIsOwnerRaw_(){
   const u = window.currentUser;
   if(!u || !u.uid) return false;
   let r = window.__hlRole;
   if(!r || r.uid !== u.uid){ r = hlRoleLoad_(u.uid); window.__hlRole = r; }
   return !!(r && r.uid === u.uid && r.owner === true);
 }
+var hlPreviewMem_ = false;   // var (not let): this can be asked before the line runs
+function hlStudentPreviewOn_(){
+  let on = hlPreviewMem_; try{ on = on || sessionStorage.getItem('hl_student_preview') === '1'; }catch(e){}
+  return on && hlIsOwnerRaw_();
+}
+function hlIsAdminUser_(){ return hlIsOwnerRaw_() && !hlStudentPreviewOn_(); }
+function hlRenderPreviewBar_(){
+  let bar = document.getElementById('hlPreviewBar');
+  if(!hlStudentPreviewOn_()){ if(bar) bar.remove(); return; }
+  if(bar) return;
+  bar = document.createElement('div'); bar.id = 'hlPreviewBar';
+  bar.style.cssText = 'position:fixed; top:6px; left:50%; transform:translateX(-50%); z-index:10050; max-width:92%; display:flex; align-items:center; gap:8px; background:#111827; color:#fff; border:1.5px solid #F59E0B; border-radius:20px; padding:5px 6px 5px 12px; font-size:12px; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.35);';
+  bar.innerHTML = '<span>👁 Student preview: you see the app like a free student</span><button type="button" style="margin:0; width:auto; padding:5px 12px; font-size:12px; border-radius:14px; background:#F59E0B; color:#111827; border:0; font-weight:800;">Exit</button>';
+  bar.querySelector('button').onclick = () => hlSetStudentPreview_(false);
+  document.body.appendChild(bar);
+}
+function hlSetStudentPreview_(on){
+  if(on && !hlIsOwnerRaw_()) return;
+  hlPreviewMem_ = !!on; try{ if(on) sessionStorage.setItem('hl_student_preview', '1'); else sessionStorage.removeItem('hl_student_preview'); }catch(e){}
+  try{ if(window.hlInvalidateAccessStatus_) window.hlInvalidateAccessStatus_(); }catch(e){}
+  try{ localStorage.removeItem(uk('hl_premium_status')); }catch(e){}
+  try{ hlRenderPreviewBar_(); }catch(e){}
+  try{ hlRoleChanged_(); }catch(e){}
+  try{ if(typeof refreshPremiumStatus === 'function') refreshPremiumStatus(); }catch(e){}
+  try{ showScreen(homeScreen); }catch(e){}
+}
 // Re-draw everything that depends on owner status (called only when the answer actually changed)
 function hlRoleChanged_(){
+  try{ hlRenderPreviewBar_(); }catch(e){}
   try{ hlRenderAdminBar_(); }catch(e){}
   try{ if(typeof renderHomePremiumBanner === 'function') renderHomePremiumBanner(); }catch(e){}
   try{ if(typeof renderPremiumStatus === 'function') renderPremiumStatus(); }catch(e){}
@@ -33719,6 +33825,7 @@ function hlEnsureAdminStyle_(){
 }
 // Small pill shown on EVERY screen, admins only: shows the current mode and switches it in one tap.
 function hlRenderAdminBar_(activeScreen){
+  try{ hlRenderPreviewBar_(); }catch(e){}
   try{ const hl = document.getElementById('healthConsentStatusLabel'); if(hl) hl.textContent = hlHasHealthConsent_() ? 'On' : 'Off'; }catch(e){}
   let pill = document.getElementById('hlAdminPill');
   const scr = activeScreen || document.querySelector('.screen.active');
@@ -33797,6 +33904,7 @@ function hlOpenAdminAddModal_(currentQ){
   let tabs = [];
   try{ tabs = (post === 'pho' ? KNOWN_SUBJECTS : (KNOWN_SUBJECTS_BY_POST[post] || KNOWN_SUBJECTS)).slice(); }catch(e){}
   try{ (PAST_QUESTIONS_BY_POST[post] || []).forEach(n => { if(n && !tabs.includes(n)) tabs.push(n); }); }catch(e){}
+  try{ (hlAdminSubjCache_[post] || []).forEach(n => { if(n && !tabs.includes(n)) tabs.push(n); }); }catch(e){}
   const hint = (currentQ && currentQ.PastPaper) || (currentSetInfo && currentSetInfo.subject) || '';
   if(hint && !tabs.includes(hint)) tabs.unshift(hint);
   modal = document.createElement('div');
@@ -33825,7 +33933,15 @@ function hlOpenAdminAddModal_(currentQ){
   try{ hlAddPicBtn_(modal.querySelector('#hlAaQuestion')); hlAddPicBtn_(modal.querySelector('#hlAaExplanation')); }catch(e){}
   const sel = modal.querySelector('#hlAaTab');
   tabs.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); }); // plain text, never HTML
+  { const o = document.createElement('option'); o.value = '__new__'; o.textContent = '+ New subject tab…'; sel.appendChild(o); }
   if(hint) sel.value = hint;
+  { let prevTab = sel.value; sel.addEventListener('change', async () => {
+      if(sel.value !== '__new__'){ prevTab = sel.value; return; }
+      const n = await hlNewSubjectTabFlow_(post);
+      if(!n){ sel.value = prevTab; return; }
+      if(!tabs.includes(n)) tabs.push(n);
+      const o = document.createElement('option'); o.value = n; o.textContent = n; sel.insertBefore(o, sel.querySelector('option[value="__new__"]')); sel.value = n; prevTab = n;
+    }); }
   modal.querySelector('#hlAaCancel').onclick = () => modal.remove();
   modal.querySelector('#hlAaBulk').onclick = () => hlOpenAdminBulkModal_(sel.value, tabs, post);
   const status = modal.querySelector('#hlAaStatus');
@@ -34007,6 +34123,7 @@ async function hlOpenContentManager_(screenId, tabIndex, opts){
     try{ data = await hlCmPost_({ action: 'adminContentRead', tab, post }); }
     catch(e){ msgEl.textContent = 'Could not reach the server.'; return; }
     if(!data || !data.ok){ msgEl.textContent = hlCmErrorText_(data); return; }
+    cmRows = data.rows;
     if(!message) msgEl.textContent = data.rows.length + ' item' + (data.rows.length === 1 ? '' : 's') + ' in the "' + data.tab + '" tab.';
     modal.querySelector('#hlCmAdd').onclick = () => showEditor(data.headers, null);
     const list = modal.querySelector('#hlCmList');
@@ -34035,7 +34152,7 @@ async function hlOpenContentManager_(screenId, tabIndex, opts){
     // v702: opened from the Study Library: go straight to Add, Edit or Delete of one item
     if(opts && !opts.done){
       opts.done = true;
-      if(opts.add){ showEditor(data.headers, null); }
+      if(opts.add){ showEditor(data.headers, null, opts.prefill); }
       else if(opts.row){
         const k = data.rows.findIndex(r => r.row === opts.row);
         if(k >= 0){ if(opts.del){ const db = list.querySelector('.hlCmDel[data-i="' + k + '"]'); if(db) db.click(); } else showEditor(data.headers, data.rows[k]); }
@@ -34044,9 +34161,11 @@ async function hlOpenContentManager_(screenId, tabIndex, opts){
     }
   }
 
-  function showEditor(headers, rowObj){
+  let cmRows = [];
+  function showEditor(headers, rowObj, prefill){
     const isNew = !rowObj;
-    const vals = rowObj ? rowObj.values : {};
+    const vals = rowObj ? rowObj.values : (prefill || {});
+    const dlVals = (h) => { const s = new Set(); cmRows.forEach(r => { const v = String((r.values || {})[h] || '').trim(); if(v && v.length < 80) s.add(v); }); return [...s].slice(0, 100); };
     modal.innerHTML = head((isNew ? 'Add to: ' : 'Edit: ') + tab) + noteHtml
       + headers.map((h, i) => {
           const F = 'width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px;';
@@ -34061,6 +34180,15 @@ async function hlOpenContentManager_(screenId, tabIndex, opts){
               + '<div style="display:flex; gap:8px; margin-top:6px;"><button type="button" class="hlCmPic" data-h="' + i + '" style="' + B + '">Choose picture</button><button type="button" class="hlCmPicRm" data-h="' + i + '" style="' + B + '">Remove picture</button></div>'
               + '<div class="hlCmPicSt" data-h="' + i + '" style="font-size:11.5px; min-height:14px; margin-top:4px;"></div>'
               + '<img class="hlCmPrev" data-h="' + i + '" alt="" style="display:none; max-width:100%; max-height:150px; margin-top:6px; border-radius:8px; border:1px solid var(--line);">';
+          }
+          if(/^(link|url|pdf|file|fileurl|pdfurl|pdflink|document|documenturl)$/i.test(h)){
+            return lab + '<input class="hlCmField" data-h="' + i + '" placeholder="https://… or press Upload file" style="' + F + '">'
+              + '<div style="display:flex; gap:8px; margin-top:6px;"><button type="button" class="hlCmFile" data-h="' + i + '" style="' + B + '">Upload file (PDF, Word, Excel…)</button></div>'
+              + '<div class="hlCmFileSt" data-h="' + i + '" style="font-size:11.5px; min-height:14px; margin-top:4px;"></div>';
+          }
+          if(/^(category|section|exam|subject|chapter|type|folder)$/i.test(h) && !hlCmIsLong_(h, vals[h])){
+            const dv = dlVals(h);
+            return lab + '<input class="hlCmField" data-h="' + i + '" list="hlCmDl' + i + '" placeholder="Pick one, or type a new one" style="' + F + '"><datalist id="hlCmDl' + i + '">' + dv.map(x => '<option value="' + hlEsc(x) + '"></option>').join('') + '</datalist>';
           }
           return lab + (hlCmIsLong_(h, vals[h]) ? '<textarea class="hlCmField" data-h="' + i + '" rows="4" style="' + F + '"></textarea>' : '<input class="hlCmField" data-h="' + i + '" style="' + F + '">');
         }).join('')
@@ -34078,6 +34206,19 @@ async function hlOpenContentManager_(screenId, tabIndex, opts){
     const fieldOf = (i) => modal.querySelector('.hlCmField[data-h="' + i + '"]');
     const showPrev = (i) => { const f = fieldOf(i), im = modal.querySelector('.hlCmPrev[data-h="' + i + '"]'); if(!f || !im) return; const u = f.value.trim(); if(/^https:\/\//i.test(u)){ im.src = u; im.style.display = 'block'; } else { im.removeAttribute('src'); im.style.display = 'none'; } };
     modal.querySelectorAll('.hlCmPrev').forEach(im => { showPrev(im.dataset.h); const f = fieldOf(im.dataset.h); if(f) f.addEventListener('change', () => showPrev(im.dataset.h)); });
+    modal.querySelectorAll('.hlCmFile').forEach(b => b.onclick = () => {
+      const i = b.dataset.h, st = modal.querySelector('.hlCmFileSt[data-h="' + i + '"]'), inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt';
+      inp.onchange = async () => {
+        const file = inp.files && inp.files[0]; if(!file) return;
+        uploading++; save.disabled = true; st.textContent = 'Uploading the file…';
+        try{ const u = await hlUploadFile_(file); fieldOf(i).value = u; st.textContent = 'File ready ✓ Now press ' + (isNew ? 'Add' : 'Save') + '. Anyone with this address can open the file.'; }
+        catch(e){ st.textContent = hlPicErr_(e) || 'The file could not be uploaded.'; }
+        uploading--; if(!uploading) save.disabled = false;
+      };
+      inp.click();
+    });
+    modal.querySelectorAll('.hlCmPic').forEach(b => { if(b.dataset.lib) return; b.dataset.lib = '1'; const lb = document.createElement('button'); lb.type = 'button'; lb.className = b.className.replace('hlCmPic', 'hlCmPicLib'); lb.style.cssText = b.style.cssText; lb.textContent = 'From library'; lb.dataset.h = b.dataset.h; b.insertAdjacentElement('afterend', lb);
+      lb.onclick = () => hlPicturePick_(p => { const i = lb.dataset.h; fieldOf(i).value = p.url; showPrev(i); const st = modal.querySelector('.hlCmPicSt[data-h="' + i + '"]'); if(st) st.textContent = 'Picture chosen ✓ Now press ' + (isNew ? 'Add' : 'Save') + '.'; }); });
     modal.querySelectorAll('.hlCmPicRm').forEach(b => b.onclick = () => { const f = fieldOf(b.dataset.h); if(f){ f.value = ''; showPrev(b.dataset.h); } });
     modal.querySelectorAll('.hlCmPic').forEach(b => b.onclick = () => {
       const i = b.dataset.h, st = modal.querySelector('.hlCmPicSt[data-h="' + i + '"]'), inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp,image/gif';
@@ -34093,7 +34234,7 @@ async function hlOpenContentManager_(screenId, tabIndex, opts){
     save.onclick = async () => {
       const values = {};
       modal.querySelectorAll('.hlCmField').forEach(el => { values[headers[parseInt(el.dataset.h, 10)]] = el.value.trim(); });
-      if(isNew && !Object.values(values).some(v => v)){ msg.textContent = 'Please fill at least one field.'; return; }
+      if(isNew && !Object.keys(values).some(k => values[k] && !(prefill && prefill[k] === values[k]))){ msg.textContent = 'Please fill at least one field.'; return; }
       if(!isNew && headers.every(h => (values[h] || '') === (vals[h] || '').trim())){ msg.textContent = 'Nothing changed.'; return; }
       save.disabled = true; msg.textContent = 'Saving…';
       let res;
@@ -34195,15 +34336,16 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
   const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
   const tabList = (tabs && tabs.length ? tabs : [tab]).filter(Boolean);
   const COLS = ['Question', 'A', 'B', 'C', 'D', 'Answer', 'Explanation', 'Chapter'];
-  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:1100px; max-height:92vh; overflow-y:auto;">'
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:1500px; max-height:96vh; max-height:96dvh; overflow-y:auto;">'
     + '<div style="font-size:14px; font-weight:800; ' + T + '">Add many questions</div>'
     + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Type in the sheet below, or copy rows from Excel / Google Sheets (columns: <b>Question | A | B | C | D | Answer | Explanation | Chapter</b>) and paste into the first Question cell. Each row has its own <b>Tab</b>, so you can fill different subjects in one go. Up to 200 rows.</div>'
     + '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 8px;"><label style="font-size:11px; font-weight:700; ' + S + '">Tab for all rows</label><select id="hlBkTab" style="' + F + ' width:auto; min-width:160px; max-width:100%;"></select>'
     + '<button type="button" id="hlBkApplyAll" class="hl-bk-mini">Apply to all rows</button>'
     + '<label style="font-size:11px; font-weight:700; margin-left:10px; ' + S + '">Save as</label><select id="hlBkMode" style="' + F + ' width:auto;"><option value="">Published</option><option value="Draft">Draft (hidden)</option><option value="Review">Review (hidden)</option></select>'
     + '<label style="font-size:11px; font-weight:700; margin-left:10px; ' + S + '">Publish on</label><input id="hlBkDate" type="date" style="' + F + ' width:auto;"></div>'
+    + '<div id="hlBkDraft" style="display:none; font-size:12px; margin:0 0 8px; padding:8px; border:1.5px solid var(--gold); border-radius:8px; ' + T + '"></div>'
     + '<div class="hl-bk-wrap"><table class="hl-bk-grid" id="hlBkGrid"><thead><tr><th>#</th><th>Tab</th>' + COLS.map(c => '<th>' + c + '</th>').join('') + '<th></th></tr></thead><tbody></tbody></table></div>'
-    + '<div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0;"><button type="button" id="hlBkRow" class="hl-bk-mini">+ Row</button><button type="button" id="hlBkRow5" class="hl-bk-mini">+ 5 rows</button><button type="button" id="hlBkClear" class="hl-bk-mini">Clear all</button></div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0;"><button type="button" id="hlBkRow" class="hl-bk-mini">+ Row</button><button type="button" id="hlBkRow5" class="hl-bk-mini">+ 5 rows</button><button type="button" id="hlBkRow20" class="hl-bk-mini">+ 20 rows</button><button type="button" id="hlBkTpl" class="hl-bk-mini">Download template</button><button type="button" id="hlBkClear" class="hl-bk-mini">Clear all</button></div>'
     + '<div id="hlBkPreview" style="font-size:12px; margin-top:10px; ' + T + '"></div>'
     + '<div style="display:flex; gap:8px; margin-top:10px;"><button type="button" id="hlBkCheck" style="flex:1; margin:0;">Check</button>'
     + '<button type="button" id="hlBkAdd" style="flex:1; margin:0;" disabled>Add all</button>'
@@ -34212,12 +34354,30 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
   document.body.appendChild(modal);
   const sel = modal.querySelector('#hlBkTab');
   tabList.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); });
+  const mkNewOpt = () => { const o = document.createElement('option'); o.value = '__new__'; o.textContent = '+ New subject tab…'; return o; };
+  sel.appendChild(mkNewOpt());
   if(tab) sel.value = tab;
   const body = modal.querySelector('#hlBkGrid tbody');
+  async function wireNew(s){   // the last choice of every Tab list makes a new subject tab and puts it in all the lists
+    s.dataset.prev = s.value;
+    s.addEventListener('change', async () => {
+      if(s.value !== '__new__'){ s.dataset.prev = s.value; return; }
+      const n = await hlNewSubjectTabFlow_(post || 'pho');
+      if(!n){ s.value = s.dataset.prev || tabList[0] || ''; return; }
+      if(!tabList.includes(n)) tabList.push(n);
+      modal.querySelectorAll('select.hl-bk-tab, #hlBkTab').forEach(x => { if(![...x.options].some(o => o.value === n)){ const o = document.createElement('option'); o.value = n; o.textContent = n; x.insertBefore(o, x.querySelector('option[value="__new__"]')); } });
+      s.value = n; s.dataset.prev = n; if(typeof touch === 'function') touch();
+    });
+  }
+  wireNew(sel);
   const prev = modal.querySelector('#hlBkPreview');
   const addBtn = modal.querySelector('#hlBkAdd');
   let ready = null;   // result of the last Check
-  const touch = () => { ready = null; addBtn.disabled = true; };
+  const DKEY = 'hl_bulk_draft_' + (post || 'pho');
+  let saveT = null;
+  const rowsData = () => [...body.children].map(tr => ({ tab: tr.querySelector('.hl-bk-tab').value, c: [...tr.querySelectorAll('[data-col]')].map(e => String(e.value || '')) })).filter(r => r.c.some(x => x.trim()));
+  const saveDraft = () => { try{ const rd = rowsData(); if(!rd.length){ localStorage.removeItem(DKEY); return; } localStorage.setItem(DKEY, JSON.stringify({ at: Date.now(), mode: modal.querySelector('#hlBkMode').value, date: modal.querySelector('#hlBkDate').value, rows: rd.slice(0, 200) })); }catch(e){} };
+  const touch = () => { ready = null; addBtn.disabled = true; clearTimeout(saveT); saveT = setTimeout(saveDraft, 700); };
   function renum(){ [...body.children].forEach((tr, i) => { tr.firstChild.textContent = i + 1; }); }
   function addRow(vals, tabVal){
     if(body.children.length >= 200) return null;
@@ -34225,7 +34385,8 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
     const n = document.createElement('td'); n.className = 'hl-bk-n'; tr.appendChild(n);
     const tdT = document.createElement('td'); const st = document.createElement('select'); st.className = 'hl-bk-tab';
     tabList.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; st.appendChild(o); });
-    st.value = tabVal || sel.value; st.onchange = touch; tdT.appendChild(st); tr.appendChild(tdT);
+    st.appendChild(mkNewOpt());
+    st.value = (tabVal && tabVal !== '__new__') ? tabVal : (sel.value !== '__new__' ? sel.value : (tabList[0] || '')); st.addEventListener('change', touch); wireNew(st); tdT.appendChild(st); tr.appendChild(tdT);
     COLS.forEach((c, ci) => {
       const td = document.createElement('td'); let el;
       if(c === 'Answer'){ el = document.createElement('select'); ['', 'A', 'B', 'C', 'D'].forEach(x => { const o = document.createElement('option'); o.value = x; o.textContent = x || '-'; el.appendChild(o); }); el.onchange = touch; }
@@ -34238,7 +34399,21 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
     x.onclick = () => { tr.remove(); renum(); touch(); }; tdX.appendChild(x); tr.appendChild(tdX);
     body.appendChild(tr); renum(); return tr;
   }
-  for(let i = 0; i < 6; i++) addRow();
+  for(let i = 0; i < 20; i++) addRow();
+  (function draftBanner(){
+    let d = null; try{ d = JSON.parse(localStorage.getItem(DKEY) || 'null'); }catch(e){}
+    const box = modal.querySelector('#hlBkDraft'); if(!d || !Array.isArray(d.rows) || !d.rows.length) return;
+    const mins = Math.max(1, Math.round((Date.now() - (d.at || Date.now())) / 60000)), ago = mins < 90 ? mins + ' minute(s)' : (mins < 2880 ? Math.round(mins / 60) + ' hour(s)' : Math.round(mins / 1440) + ' day(s)');
+    box.style.display = ''; box.innerHTML = '<div style="font-weight:800;">Unsaved rows found: ' + d.rows.length + ' (saved on this phone ' + hlEsc(ago) + ' ago).</div><div style="display:flex; gap:8px; margin-top:6px;"><button type="button" id="hlBkDrRestore" class="hl-bk-mini">Restore them</button><button type="button" id="hlBkDrDiscard" class="hl-bk-mini">Discard</button></div>';
+    box.querySelector('#hlBkDrDiscard').onclick = () => { try{ localStorage.removeItem(DKEY); }catch(e){} box.style.display = 'none'; };
+    box.querySelector('#hlBkDrRestore').onclick = () => {
+      body.innerHTML = '';
+      d.rows.slice(0, 200).forEach(r => { const tr = addRow(r.c, tabList.includes(r.tab) ? r.tab : null); if(tr && !tabList.includes(r.tab)) tr.classList.add('hl-bk-warn'); });
+      while(body.children.length < 20) addRow();
+      try{ modal.querySelector('#hlBkMode').value = d.mode || ''; modal.querySelector('#hlBkDate').value = d.date || ''; }catch(e){}
+      touch(); box.style.display = 'none'; prev.textContent = 'Restored ' + d.rows.length + ' row(s). A row shown in yellow had a subject tab that is no longer available: choose its Tab again. Then tap Check.';
+    };
+  })();
   // Excel-like paste: a block of cells fills this cell and the ones to the right / below (new rows are added as needed)
   body.addEventListener('paste', ev => {
     const el = ev.target; if(!el || !el.dataset || el.dataset.col == null) return;
@@ -34266,7 +34441,10 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
   });
   modal.querySelector('#hlBkRow').onclick = () => { addRow(); };
   modal.querySelector('#hlBkRow5').onclick = () => { for(let i = 0; i < 5; i++) addRow(); };
-  modal.querySelector('#hlBkClear').onclick = () => { body.innerHTML = ''; for(let i = 0; i < 6; i++) addRow(); touch(); prev.textContent = ''; };
+  modal.querySelector('#hlBkClear').onclick = async () => { if(rowsData().length && !(await customConfirm('Clear all rows? Everything typed here will be removed.'))) return; body.innerHTML = ''; for(let i = 0; i < 20; i++) addRow(); touch(); prev.textContent = ''; try{ localStorage.removeItem(DKEY); }catch(e){} };
+  modal.querySelector('#hlBkTpl').onclick = () => { try{ const csv = '\uFEFFQuestion,A,B,C,D,Answer,Explanation,Chapter\r\n"Which vitamin deficiency causes night blindness?",Vitamin A,Vitamin B,Vitamin C,Vitamin D,A,"Vitamin A is needed for the rod cells of the eye.",Nutrition\r\n'; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'health-loksewa-questions-template.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }catch(e){ prev.textContent = 'Could not make the template file.'; } };
+  modal.querySelector('#hlBkRow20').onclick = () => { for(let i = 0; i < 20; i++) addRow(); };
+  body.addEventListener('keydown', ev => { if((ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') || !ev.target || ev.target.tagName !== 'INPUT') return; ev.preventDefault(); const tr = ev.target.closest('tr'); const nx = ev.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling; if(!nx) return; const t = nx.querySelector('[data-col="' + ev.target.dataset.col + '"]'); if(t) t.focus(); });
   modal.querySelector('#hlBkApplyAll').onclick = () => { body.querySelectorAll('.hl-bk-tab').forEach(s => { s.value = sel.value; }); touch(); };
   modal.querySelector('#hlBkCancel').onclick = () => modal.remove();
   const q = c => /["\t\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c;
@@ -34280,18 +34458,33 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
     return { text: lines.join('\n'), map };
   }
   modal.querySelector('#hlBkCheck').onclick = () => {
-    body.querySelectorAll('tr').forEach(t => t.classList.remove('hl-bk-bad'));
+    body.querySelectorAll('tr').forEach(t => t.classList.remove('hl-bk-bad', 'hl-bk-warn'));
+    body.querySelectorAll('.hl-bk-badc').forEach(e => e.classList.remove('hl-bk-badc'));
     const c = collect(); const parsed = hlParsePastedQuestions_(c.text);
     // the checker numbers only the non-empty lines; line N = c.map[N-1]
     const items = parsed.items.map(it => ({ fields: it.fields, row: c.map[it.line - 1].row, tab: c.map[it.line - 1].tab, tr: c.map[it.line - 1].tr }));
     const problems = parsed.problems.map(p => ({ row: c.map[p.line - 1].row, reason: p.reason, tr: c.map[p.line - 1].tr }));
-    problems.forEach(p => p.tr.classList.add('hl-bk-bad'));
+    problems.forEach(p => {
+      p.tr.classList.add('hl-bk-bad');
+      const r = String(p.reason || ''); let cols = [];
+      if(/empty question/.test(r)) cols = [0];
+      else if(/A and B/.test(r)) cols = [1, 2];
+      else if(/answer must/.test(r)) cols = [5];
+      else if(/empty option/.test(r)){ const ans = p.tr.querySelector('[data-col="5"]'), k = ['A', 'B', 'C', 'D'].indexOf(String(ans && ans.value || '').trim().toUpperCase().charAt(0)); cols = k >= 0 ? [k + 1, 5] : [5]; }
+      [].concat(cols).forEach(ci => { const el = p.tr.querySelector('[data-col="' + ci + '"]'); if(el) el.classList.add('hl-bk-badc'); });
+    });
+    const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').replace(/[\s?.!\u0964:;,]+$/g, '').trim();
+    const seenQ = new Map(), dups = [];
+    items.forEach(it => { const k = it.tab + '|' + norm(it.fields.Question); if(seenQ.has(k)){ dups.push({ row: it.row, same: seenQ.get(k) }); it.tr.classList.add('hl-bk-warn'); } else seenQ.set(k, it.row); });
+    const noExpl = items.filter(it => !String(it.fields.Explanation || '').trim()).length, noChap = items.filter(it => !String(it.fields.Chapter || '').trim()).length;
     const n = items.length;
     let html = '<div style="font-weight:800;">' + n + ' ready to add' + (problems.length ? ', ' + problems.length + ' with problems (will be skipped, shown in red)' : '') + '</div>';
     if(n > 200) html += '<div>Too many - at most 200 at a time.</div>';
     html += problems.slice(0, 12).map(p => '<div style="' + S + '">Row ' + p.row + ': ' + hlEsc(p.reason) + '</div>').join('');
     const byTab = {}; items.forEach(it => { byTab[it.tab] = (byTab[it.tab] || 0) + 1; });
     html += Object.keys(byTab).map(t => '<div style="' + S + '">' + hlEsc(t) + ': ' + byTab[t] + '</div>').join('');
+    html += '<div style="margin-top:6px; ' + S + '">Rows typed: ' + c.map.length + ' · ready: ' + n + ' · with problems: ' + problems.length + ' · repeated inside this list: ' + dups.length + ' · without explanation: ' + noExpl + ' · without chapter: ' + noChap + '</div>';
+    if(dups.length) html += dups.slice(0, 8).map(d => '<div style="' + S + '">Row ' + d.row + ' repeats row ' + d.same + ' (shown in yellow). The server skips a question that is already in the tab.</div>').join('');
     prev.innerHTML = html; ready = { items, problems }; addBtn.disabled = !(n > 0 && n <= 200);
   };
   addBtn.onclick = async () => {
@@ -34317,16 +34510,20 @@ function hlOpenAdminBulkModal_(tab, tabs, post){
         } else { notes.push(t + ': ' + hlAdminErrorText_(data)); }
       }catch(err){ notes.push(t + ': could not reach the server. Nothing was changed for this tab.'); }
     }
-    done.forEach(tr => tr.remove()); if(!body.children.length) for(let i = 0; i < 6; i++) addRow(); renum();
+    done.forEach(tr => tr.remove()); if(!body.children.length) for(let i = 0; i < 6; i++) addRow(); renum(); saveDraft();
     prev.innerHTML = '<div style="font-weight:800;">Added ' + addedTotal + ' of ' + items.length + (modal.querySelector('#hlBkMode').value ? '. Saved as ' + modal.querySelector('#hlBkMode').value.toUpperCase() + ': students do not see them yet.' : '. Students see them now.') + '</div>' + notes.slice(0, 12).map(x => '<div style="' + S + '">' + hlEsc(x) + '</div>').join('') + (notes.length ? '<div style="' + S + ' margin-top:4px;">Rows that were not added are still in the sheet above, so you can fix them and try again.</div>' : '');
     ready = null; addBtn.disabled = true;
   };
 }
 // v692: question actions (Duplicate / Move / Archive) and the Draft & archived manager. Backend action 'adminQuestionAction'; nothing here deletes a question.
+let hlAdminSubjCache_ = (() => { try{ const o = JSON.parse(localStorage.getItem('hl_admin_subj') || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
+function hlAdminSubjSet_(post, items){ try{ hlAdminSubjCache_[post] = (items || []).filter(i => i && i.exists).map(i => String(i.name)); localStorage.setItem('hl_admin_subj', JSON.stringify(hlAdminSubjCache_)); }catch(e){} }
+async function hlLoadAdminSubjects_(post){ try{ const d = await hlCmPost_({ action: 'adminSubjects', op: 'list', post }); if(d && d.ok) hlAdminSubjSet_(post, d.items); }catch(e){} }
 function hlAdminTabsForPost_(post, extra){
   let tabs = [];
   try{ tabs = (post === 'pho' ? KNOWN_SUBJECTS : (KNOWN_SUBJECTS_BY_POST[post] || KNOWN_SUBJECTS)).slice(); }catch(e){}
   try{ (PAST_QUESTIONS_BY_POST[post] || []).forEach(n => { if(n && !tabs.includes(n)) tabs.push(n); }); }catch(e){}
+  try{ (hlAdminSubjCache_[post] || []).forEach(n => { if(n && !tabs.includes(n)) tabs.push(n); }); }catch(e){}
   if(extra && !tabs.includes(extra)) tabs.unshift(extra);
   return tabs.filter(t => !/^all subjects/i.test(String(t)));   // "All Subjects (Mixed)" is not a real tab
 }
@@ -34385,6 +34582,315 @@ async function hlAdminQAction_(q, what){
 // v693: Study Library manager. One list of the study tabs with a search box, counts, and a Show/Hide switch per item (uses the existing 'adminContentRead' / 'adminContentSave': no backend change).
 const HL_LIB_TABS_ = ['Study Notes', 'Health Guide', 'Quick References', 'Mnemonics', 'Formulas', 'Resources', 'Video Lessons', 'Syllabus', 'Second Paper Notes', 'Second Paper PDFs', 'Second Paper Syllabus', 'Special Sets', 'Past Questions List', 'Guidelines', 'Constitution Documents', 'Health Acts and Regulations', 'Other Acts and Regulations', 'Samsamayik Documents', 'Dictionary', 'FAQs'];
 function hlLibHidden_(v){ return /^(no|false|0|hide|hidden)$/i.test(String(v == null ? '' : v).trim()); }
+// v703: Subjects. Owner-made subject tabs (backend action 'adminSubjects'). A new tab is hidden from students. "Show to students" adds its name to the Subjects column of this exam's row in the Exams tab; "Hide" removes it again.
+async function hlSubjExamsEdit_(post, fn){
+  const d = await hlCmPost_({ action: 'adminContentRead', tab: 'Exams', post: '' });
+  if(!d || !d.ok) return { ok: false, error: d && d.error, message: hlCmErrorText_(d) };
+  const row = (d.rows || []).find(r => String(r.values.Key || '').trim().toLowerCase() === post);
+  const cur = row ? String(row.values.Subjects || '').split(/[\n;]+/).map(s => s.trim()).filter(Boolean) : [];
+  const next = fn(cur.slice()); if(next == null) return { ok: true, same: true, list: cur };
+  const text = next.join('\n');
+  const res = row ? await hlCmPost_({ action: 'adminContentSave', tab: 'Exams', post: '', row: row.row, original: row.values, values: { Subjects: text } })
+                  : await hlCmPost_({ action: 'adminContentSave', tab: 'Exams', post: '', values: { Key: post, Subjects: text } });
+  if(res && res.ok) return { ok: true, list: next };
+  return { ok: false, error: res && res.error, message: hlCmErrorText_(res) };
+}
+function hlOpenSubjects_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  const posts = ['pho']; try{ Object.keys(KNOWN_SUBJECTS_BY_POST).forEach(k => { if(!posts.includes(k)) posts.push(k); }); }catch(e){}
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; max-width:100%; box-sizing:border-box;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:600px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Subjects</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Make a new subject tab. It stays <b>hidden from students</b> until you press Show to students. Chapters are the Chapter column of its questions.</div>'
+    + '<select id="sjPost" style="' + F + ' width:100%; margin-bottom:8px;">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
+    + '<div style="display:flex; gap:8px;"><input id="sjName" maxlength="60" placeholder="New subject name, e.g. Programs" style="' + F + ' flex:1; min-width:0;"><button type="button" id="sjAdd" style="margin:0; padding:8px 12px;">Create</button></div>'
+    + '<input id="sjFind" type="search" placeholder="Search my subjects..." style="' + F + ' width:100%; margin-top:8px;">'
+    + '<div id="sjMsg" style="margin-top:8px; font-size:12px; min-height:16px; font-weight:700; ' + T + '"></div>'
+    + '<div id="sjList" style="margin-top:6px; font-size:12px; ' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="sjClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); let items = [], shownOrder = [], busy = false;
+  $('#sjClose').onclick = () => modal.remove();
+  const post = () => $('#sjPost').value;
+  const say = t => { $('#sjMsg').textContent = t; };
+  const errText = d => (d && d.message) ? d.message : (d && d.error === 'exists' ? 'A tab or subject with this name already exists.' : (d && d.error === 'notFound' ? 'Not found.' : hlCmErrorText_(d)));
+  function draw(){
+    const q = String($('#sjFind').value || '').trim().toLowerCase(), list = $('#sjList');
+    const rows = items.map((it, i) => ({ it, i })).filter(x => !q || x.it.name.toLowerCase().indexOf(q) >= 0);
+    if(!rows.length){ list.textContent = items.length ? 'Nothing found.' : 'No subject tabs of your own yet. Type a name above and press Create.'; return; }
+    const B = 'margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);';
+    list.innerHTML = rows.map(x => { const it = x.it, vis = it.listed;
+      const pos = shownOrder.indexOf(it.name);
+      return '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px;">'
+        + '<div style="font-size:10.5px; font-weight:800; ' + S + '">' + (vis ? 'STUDENTS SEE IT' : 'HIDDEN FROM STUDENTS') + ' · ' + it.rows + ' question' + (it.rows === 1 ? '' : 's') + (it.exists ? '' : ' · TAB MISSING IN THE SHEET') + '</div>'
+        + '<div style="margin:3px 0 6px; font-weight:700;">' + hlEsc(it.name) + '</div>'
+        + '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
+        + (it.exists ? '<button type="button" class="sjShow" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px;">' + (vis ? 'Hide from students' : 'Show to students') + '</button>' : '')
+        + (vis && pos > 0 ? '<button type="button" class="sjUp" data-i="' + x.i + '" style="' + B + '">▲ Up</button>' : '')
+        + (vis && pos >= 0 && pos < shownOrder.length - 1 ? '<button type="button" class="sjDown" data-i="' + x.i + '" style="' + B + '">▼ Down</button>' : '')
+        + (it.exists ? '<button type="button" class="sjAddQ" data-i="' + x.i + '" style="' + B + '">Add questions</button>' : '')
+        + (!vis ? '<button type="button" class="sjRen" data-i="' + x.i + '" style="' + B + '">Rename</button><button type="button" class="sjDel" data-i="' + x.i + '" style="' + B + ' color:var(--wrong-on-light);">Delete</button>' : '') + '</div></div>';
+    }).join('');
+    const it = b => items[parseInt(b.dataset.i, 10)];
+    list.querySelectorAll('.sjShow').forEach(b => b.onclick = () => toggle(it(b)));
+    list.querySelectorAll('.sjUp').forEach(b => b.onclick = () => move(it(b), -1));
+    list.querySelectorAll('.sjDown').forEach(b => b.onclick = () => move(it(b), 1));
+    list.querySelectorAll('.sjAddQ').forEach(b => b.onclick = () => { const n = it(b).name; modal.remove(); hlOpenAdminAddModal_({ PastPaper: n }); });
+    list.querySelectorAll('.sjRen').forEach(b => b.onclick = () => rename(it(b)));
+    list.querySelectorAll('.sjDel').forEach(b => b.onclick = () => del(it(b)));
+  }
+  async function load(msg){
+    say('Loading…'); $('#sjList').textContent = '';
+    try{
+      const d = await hlCmPost_({ action: 'adminSubjects', op: 'list', post: post() });
+      if(!d || !d.ok){ say(errText(d)); return; }
+      items = d.items; hlAdminSubjSet_(post(), items);
+      // the order students see = the order of the Subjects column of the Exams row
+      try{ const e = await hlSubjExamsEdit_(post(), l => null); shownOrder = (e && e.list) ? e.list.filter(n => items.some(i => i.name === n && i.listed)) : []; }catch(e2){ shownOrder = []; }
+      say(msg || (items.length + ' subject tab' + (items.length === 1 ? '' : 's') + ' of your own.')); draw();
+    }catch(e){ say('Could not reach the server.'); }
+  }
+  const sync = async (res, okMsg) => { if(res && res.ok){ try{ hlCmRefreshScreen_('__cmall'); }catch(e){} await load(okMsg); } else say(errText(res)); };
+  async function run(fn){ if(busy) return; busy = true; say('Saving…'); try{ await fn(); }catch(e){ say('Could not reach the server. Nothing was changed.'); } busy = false; }
+  async function toggle(item){ await run(async () => {
+    const show = !item.listed;
+    if(show && !(await customConfirm('Show "' + item.name + '" to ALL students of this exam now?\n\nStudents will see this subject in their subject lists.'))) { say(''); return; }
+    const r = await hlSubjExamsEdit_(post(), l => { const k = l.findIndex(n => n.toLowerCase() === item.name.toLowerCase()); if(show){ if(k >= 0) return null; l.push(item.name); return l; } if(k < 0) return null; l.splice(k, 1); return l; });
+    await sync(r, show ? 'Students can now see "' + item.name + '".' : '"' + item.name + '" is hidden from students.');
+  }); }
+  async function move(item, dir){ await run(async () => {
+    const r = await hlSubjExamsEdit_(post(), l => { const k = l.findIndex(n => n.toLowerCase() === item.name.toLowerCase()); if(k < 0) return null; let j = k + dir; while(j >= 0 && j < l.length && !items.some(i => i.name === l[j] && i.listed)) j += dir; if(j < 0 || j >= l.length) return null; const t = l[k]; l[k] = l[j]; l[j] = t; return l; });
+    await sync(r, 'Order saved.');
+  }); }
+  async function rename(item){ const nn = prompt ? null : null; await run(async () => {
+    const v = await hlSubjAsk_('Rename subject tab', item.name); if(v == null || v.trim() === '' || v.trim() === item.name){ say(''); return; }
+    const res = await hlCmPost_({ action: 'adminSubjects', op: 'rename', post: post(), name: item.name, newName: v.trim() }); await sync(res, 'Renamed.');
+  }); }
+  async function del(item){ await run(async () => {
+    if(!(await customConfirm('Delete the empty subject tab "' + item.name + '"?\n\nA copy of this action is saved in the Admin Edit Log.'))){ say(''); return; }
+    const res = await hlCmPost_({ action: 'adminSubjects', op: 'delete', post: post(), name: item.name }); await sync(res, 'Deleted.');
+  }); }
+  $('#sjAdd').onclick = () => run(async () => {
+    const n = $('#sjName').value.trim(); if(n.length < 2){ say('Type a subject name of at least 2 letters.'); return; }
+    $('#sjAdd').disabled = true;
+    try{ const res = await hlCmPost_({ action: 'adminSubjects', op: 'create', post: post(), name: n }); if(res && res.ok) $('#sjName').value = ''; await sync(res, 'Created "' + n + '". It is hidden from students.'); }
+    finally{ $('#sjAdd').disabled = false; }
+  });
+  $('#sjPost').onchange = () => load(); $('#sjFind').oninput = () => draw();
+  load();
+}
+async function hlNewSubjectTabFlow_(post){
+  const v = await hlSubjAsk_('New subject tab name', ''); if(v == null) return null;
+  const n = v.trim(); if(n.length < 2){ alert('Type a name of at least 2 letters.'); return null; }
+  let res; try{ res = await hlCmPost_({ action: 'adminSubjects', op: 'create', post: post || 'pho', name: n }); }catch(e){ alert('Could not reach the server. Nothing was created.'); return null; }
+  if(res && res.ok){ hlAdminSubjSet_(post || 'pho', res.items); try{ hlCmRefreshScreen_('__cmall'); }catch(e){} return n; }
+  alert(res && res.error === 'exists' ? 'A tab or subject with this name already exists.' : ((res && res.message) || hlCmErrorText_(res))); return null;
+}
+function hlSubjAsk_(title, value){
+  return new Promise(res => {
+    const ov = document.createElement('div'); ov.id = 'hlAdminEditModal2'; ov.setAttribute('data-hl-notext', '1');
+    ov.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:10001; display:flex; align-items:center; justify-content:center; padding:16px;';
+    ov.innerHTML = '<div style="background:var(--panel-elevated); color:var(--ink-on-elevated); border-radius:14px; padding:14px; width:100%; max-width:420px;"><div style="font-weight:800; font-size:14px; margin-bottom:8px;"></div><input maxlength="60" style="width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px;"><div style="display:flex; gap:8px; margin-top:10px;"><button type="button" class="ok" style="flex:1; margin:0;">Save</button><button type="button" class="no" style="flex:1; margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Cancel</button></div></div>';
+    ov.querySelector('div > div').textContent = title; const inp = ov.querySelector('input'); inp.value = value || '';
+    document.body.appendChild(ov); try{ inp.focus(); inp.select(); }catch(e){}
+    const done = v => { ov.remove(); res(v); };
+    ov.querySelector('.ok').onclick = () => done(inp.value); ov.querySelector('.no').onclick = () => done(null);
+  });
+}
+function hlFolderPick_(rows, cur){
+  return new Promise(res => {
+    const cats = [...new Set(rows.map(r => String(r.values.Category || '').trim()).filter(Boolean))];
+    const secsOf = c => [...new Set(rows.filter(r => String(r.values.Category || '').trim() === c).map(r => String(r.values.Section || '').trim()).filter(Boolean))];
+    const ov = document.createElement('div'); ov.id = 'hlAdminEditModal2'; ov.setAttribute('data-hl-notext', '1');
+    ov.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:10001; display:flex; align-items:center; justify-content:center; padding:16px;';
+    const F = 'width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; margin-top:4px;';
+    ov.innerHTML = '<div style="background:var(--panel-elevated); color:var(--ink-on-elevated); border-radius:14px; padding:14px; width:100%; max-width:420px;"><div style="font-weight:800; font-size:14px;">Move to folder</div>'
+      + '<label style="display:block; font-size:11px; font-weight:700; margin-top:10px;">Folder</label><select id="fpC" style="' + F + '"></select><input id="fpCN" maxlength="60" placeholder="New folder name" style="' + F + ' display:none;">'
+      + '<label style="display:block; font-size:11px; font-weight:700; margin-top:10px;">Subfolder</label><select id="fpS" style="' + F + '"></select><input id="fpSN" maxlength="60" placeholder="New subfolder name" style="' + F + ' display:none;">'
+      + '<div style="display:flex; gap:8px; margin-top:12px;"><button type="button" class="ok" style="flex:1; margin:0;">Move</button><button type="button" class="no" style="flex:1; margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Cancel</button></div></div>';
+    document.body.appendChild(ov);
+    const $ = s => ov.querySelector(s), opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
+    const fillC = () => { const c = $('#fpC'); c.innerHTML = ''; c.appendChild(opt('', '(no folder)')); cats.forEach(x => c.appendChild(opt(x, x))); c.appendChild(opt('__new__', '+ New folder…')); c.value = cats.includes(String(cur.Category || '').trim()) ? String(cur.Category).trim() : ''; };
+    const fillS = () => { const c = $('#fpC').value, s = $('#fpS'); s.innerHTML = ''; s.appendChild(opt('', '(no subfolder)')); (c && c !== '__new__' ? secsOf(c) : []).forEach(x => s.appendChild(opt(x, x))); s.appendChild(opt('__new__', '+ New subfolder…')); const cs = String(cur.Section || '').trim(); s.value = [...s.options].some(o => o.value === cs) ? cs : ''; };
+    fillC(); fillS();
+    $('#fpC').onchange = () => { $('#fpCN').style.display = $('#fpC').value === '__new__' ? '' : 'none'; fillS(); $('#fpSN').style.display = 'none'; };
+    $('#fpS').onchange = () => { $('#fpSN').style.display = $('#fpS').value === '__new__' ? '' : 'none'; };
+    const done = v => { ov.remove(); res(v); };
+    ov.querySelector('.no').onclick = () => done(null);
+    ov.querySelector('.ok').onclick = () => {
+      let c = $('#fpC').value, s = $('#fpS').value;
+      if(c === '__new__') c = $('#fpCN').value.trim(); if(s === '__new__') s = $('#fpSN').value.trim();
+      done({ Category: c, Section: s });
+    };
+  });
+}
+// v706: Exam rules (owner). Backend action 'adminExamRules'. Negative marking % and pass mark per exam; empty = the usual 20% and no pass mark. Only the Mock Test uses these.
+function hlOpenExamRules_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; box-sizing:border-box; width:100%;';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:600px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Exam rules</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">For each exam, set the <b>Mock Test</b> (questions, marks, minutes, <b>wrong-answer cost</b> and <b>pass mark</b>) and the <b>Rapid Fire</b> seconds. Leave a box empty to keep the usual value. Practice sets and quizzes always stay at 20%. Weekly and monthly tournaments keep their fixed size.</div>'
+    + '<div id="exMsg" style="font-size:12px; min-height:16px; margin-bottom:8px; font-weight:700; ' + T + '">Loading…</div><div id="exList" style="' + T + '"></div>'
+    + '<div style="margin-top:10px;"><button type="button" id="exClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); $('#exClose').onclick = () => modal.remove();
+  const exams = MOCK_POSTS.filter(p => p && /^[a-z][a-z0-9_]{1,19}$/.test(String(p.key)));
+  (async () => {
+    let d = null; try{ d = await hlCmPost_({ action: 'adminExamRules', op: 'get' }); }catch(e){}
+    if(!d || !d.ok){ $('#exMsg').textContent = d ? hlCmErrorText_(d) : 'Could not reach the server.'; return; }
+    $('#exMsg').textContent = 'Type a number and press Save for that exam.';
+    const show = (v, d0) => (v === '' || v === undefined || v === null) ? d0 : String(v);
+    const fld = (cls, i, label, val, ph) => '<div style="flex:1; min-width:120px;"><label style="font-size:11px; font-weight:700;">' + label + '</label><input class="' + cls + '" data-i="' + i + '" inputmode="decimal" placeholder="' + ph + '" value="' + hlEsc(String(val === undefined || val === null ? '' : val)) + '" style="' + F + '"></div>';
+    $('#exList').innerHTML = exams.map((p, i) => { const r = d.rules[p.key] || {};
+      return '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px;"><div style="font-weight:800;">' + hlEsc(p.label || p.key) + '</div>'
+        + '<div style="font-size:11px; ' + S + '">Now: wrong answer −' + (show(r.neg, '20') + '%') + (show(r.neg, '') === '' ? ' (usual)' : '') + ' · pass mark ' + show(r.pass, 'none') + ' · ' + show(r.q, hlEsc(String(p.questionCount))) + ' questions × ' + show(r.marks, hlEsc(String(p.marksEach))) + ' mark · ' + show(r.minutes, hlEsc(String(p.minutes))) + ' minutes · Rapid Fire ' + show(r.pace, hlEsc(String(RAPID_FIRE_PACE_SEC[p.key] || 45))) + ' s per question</div>'
+        + '<div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">' + fld('exNeg', i, 'Wrong answer costs (% of 1 mark)', r.neg, '20 (usual)') + fld('exPass', i, 'Pass mark', r.pass, 'none') + '</div>'
+        + '<div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">' + fld('exQ', i, 'Mock Test: number of questions', r.q, String(p.questionCount) + ' (usual)') + fld('exMarks', i, 'Marks for each question', r.marks, String(p.marksEach) + ' (usual)') + fld('exMin', i, 'Mock Test: minutes', r.minutes, String(p.minutes) + ' (usual)') + fld('exPace', i, 'Rapid Fire: seconds per question', r.pace, String(RAPID_FIRE_PACE_SEC[p.key] || 45) + ' (usual)') + '</div>'
+        + '<button type="button" class="exSave" data-i="' + i + '" style="margin:8px 0 0; padding:7px 12px; font-size:12px;">Save</button></div>'; }).join('');
+    modal.querySelectorAll('.exSave').forEach(b => b.onclick = async () => {
+      const i = b.dataset.i, p = exams[parseInt(i, 10)], g = c => modal.querySelector('.' + c + '[data-i="' + i + '"]').value.trim();
+      const vals = { negativePct: g('exNeg'), passMarks: g('exPass'), mockQuestions: g('exQ'), mockMarksEach: g('exMarks'), mockMinutes: g('exMin'), rapidSeconds: g('exPace') };
+      const chk = [['negativePct', 0, 100, 'Negative marking'], ['passMarks', 0, 1000, 'Pass mark'], ['mockQuestions', 1, 300, 'Number of questions'], ['mockMarksEach', 0.25, 10, 'Marks for each question'], ['mockMinutes', 1, 300, 'Minutes'], ['rapidSeconds', 10, 300, 'Rapid Fire seconds']];
+      for(const [k, lo, hi, nm] of chk){ const v = vals[k]; if(v !== '' && !(isFinite(Number(v)) && Number(v) >= lo && Number(v) <= hi)){ $('#exMsg').textContent = nm + ' must be a number from ' + lo + ' to ' + hi + ', or empty.'; return; } }
+      b.disabled = true; $('#exMsg').textContent = 'Saving…';
+      try{
+        const res = await hlCmPost_(Object.assign({ action: 'adminExamRules', op: 'set', key: p.key }, vals));
+        if(res && res.ok){ try{ hlCmRefreshScreen_('__cmall'); await hlLoadExams_(true); }catch(e){} $('#exMsg').textContent = 'Saved for ' + (p.label || p.key) + '. Students get it the next time the app loads the exam list. Tournaments keep their fixed size.'; }
+        else $('#exMsg').textContent = (res && res.message) ? res.message : hlCmErrorText_(res);
+      }catch(e){ $('#exMsg').textContent = 'Could not reach the server. Nothing was changed.'; }
+      b.disabled = false;
+    });
+  })();
+}
+// v709: PICTURE LIBRARY (owner). Backend action 'adminPictures' (list / update / delete / scan) + 'adminUploadImage' (now also lists the picture). A picture's code is [img:URL#alt=text].
+function hlPicCode_(p){ return '[img:' + String(p.url) + (p.alt ? '#alt=' + encodeURIComponent(p.alt).replace(/'/g, '%27') : '') + ']'; }
+function hlPicThumb_(u){ return String(u).replace(/=w\d+$/, '') + '=w240'; }
+// opts.pick = function(pic) -> choose mode (a second box on top; the editor underneath stays open)
+function hlOpenPictures_(opts){
+  opts = opts || {}; const pick = typeof opts.pick === 'function' ? opts.pick : null, mid = pick ? 'hlPicPickModal' : 'hlAdminEditModal';
+  let modal = document.getElementById(mid); if(modal) modal.remove();
+  modal = document.createElement('div'); modal.id = mid;
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:' + (pick ? 10002 : 9999) + '; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px; box-sizing:border-box; width:100%;';
+  const B = 'margin:0; width:auto; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);';
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:620px; max-height:90vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">' + (pick ? 'Choose a picture' : 'Picture library') + '</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Every picture you upload is listed here. Give it a short <b>alt text</b> (what the picture shows) so blind students and screen readers can understand it.</div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"><input id="plQ" type="search" placeholder="Search by title, alt text or tag…" autocomplete="off" style="' + F + ' flex:1; min-width:150px;">'
+    + '<label style="font-size:12px; display:flex; gap:5px; align-items:center; ' + T + '"><input type="checkbox" id="plNoAlt"> Without alt text</label></div>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"><button type="button" id="plAdd" style="margin:0; width:auto; padding:6px 10px; font-size:12px;">+ Add picture</button>' + (pick ? '' : '<button type="button" id="plScan" style="' + B + '">Find older pictures</button>') + '</div>'
+    + '<div id="plForm" style="display:none; border:1.5px solid var(--navy); border-radius:10px; padding:8px; margin-top:8px;"></div>'
+    + '<div id="plMsg" style="font-size:12px; min-height:16px; margin:8px 0; font-weight:700; ' + T + '"></div><div id="plList" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px;"></div>'
+    + '<div style="display:flex; gap:8px; margin-top:10px;"><button type="button" id="plMore" style="' + B + ' display:none;">Show more</button><button type="button" id="plClose" style="' + B + '">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s); $('#plClose').onclick = () => modal.remove();
+  let pics = [], total = 0, listed = 0, gen = 0, timer = null;
+  const msg = t => { $('#plMsg').textContent = t; };
+  function render(){
+    const noAlt = $('#plNoAlt').checked, shown = pics.filter(p => !noAlt || !p.alt);
+    $('#plList').innerHTML = shown.map((p, i) => '<div style="border:1px solid var(--line); border-radius:10px; padding:6px; ' + T + '"><div style="height:96px; background:#fff; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden;"><img src="' + hlEsc(hlPicThumb_(p.url)) + '" alt="' + hlEsc(p.alt || p.title || 'Picture') + '" loading="lazy" referrerpolicy="no-referrer" data-raw="' + hlEsc(p.url) + '" style="max-width:100%; max-height:96px;"></div>'
+      + '<div style="font-size:12px; font-weight:700; margin-top:4px; word-break:break-word;">' + hlEsc(p.title || '(no title)') + '</div>'
+      + '<div style="font-size:11px; word-break:break-word; ' + (p.alt ? S : 'color:var(--wrong); font-weight:700;') + '">' + (p.alt ? hlEsc(p.alt) : '⚠ no alt text') + '</div>'
+      + (p.tags ? '<div style="font-size:10.5px; ' + S + '">' + hlEsc(p.tags) + '</div>' : '')
+      + '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">' + (pick ? '<button type="button" class="plUse" data-i="' + pics.indexOf(p) + '" style="' + B + '">Use</button>' : '<button type="button" class="plCopy" data-i="' + pics.indexOf(p) + '" style="' + B + '">Copy code</button>') + '<button type="button" class="plEdit" data-i="' + pics.indexOf(p) + '" style="' + B + '">Edit</button>' + (pick ? '' : '<button type="button" class="plDel" data-i="' + pics.indexOf(p) + '" style="' + B + '">Remove</button>') + '</div></div>').join('');
+    modal.querySelectorAll('#plList img').forEach(im => im.onerror = () => { if(im.dataset.raw && im.src !== im.dataset.raw){ im.src = im.dataset.raw; } });
+    $('#plMore').style.display = pics.length < total ? 'inline-block' : 'none';
+    if(!shown.length) $('#plList').innerHTML = '<div style="grid-column:1/-1; font-size:12px; ' + S + '">' + (listed ? 'No picture matches.' : 'No pictures listed yet. Press “+ Add picture”, or “Find older pictures” to list the ones already in your Drive folder.') + '</div>';
+    modal.querySelectorAll('.plUse').forEach(b => b.onclick = () => { const p = pics[parseInt(b.dataset.i, 10)]; if(p){ modal.remove(); opts.pick(p); } });
+    modal.querySelectorAll('.plCopy').forEach(b => b.onclick = async () => { const p = pics[parseInt(b.dataset.i, 10)]; if(!p) return; const code = hlPicCode_(p); try{ await navigator.clipboard.writeText(code); msg('Code copied ✓ Paste it into a question, explanation or note.'); }catch(e){ window.prompt('Copy this code:', code); } });
+    modal.querySelectorAll('.plEdit').forEach(b => b.onclick = () => editForm(pics[parseInt(b.dataset.i, 10)]));
+    modal.querySelectorAll('.plDel').forEach(b => b.onclick = async () => { const p = pics[parseInt(b.dataset.i, 10)]; if(!p) return;
+      if(!(await customConfirm('Remove this picture from the list? The picture file stays in your Drive, so places that already show it keep working.'))) return;
+      msg('Removing…'); let r = null; try{ r = await hlCmPost_({ action: 'adminPictures', op: 'delete', id: p.id }); }catch(e){}
+      if(r && r.ok){ pics = pics.filter(x => x.id !== p.id); total = Math.max(0, total - 1); listed = Math.max(0, listed - 1); render(); msg('Removed from the list.'); } else msg(r ? (r.message || hlAdminErrorText_(r)) : 'Could not reach the server. Nothing was changed.'); });
+  }
+  function form(title, p, withFile, onSave){
+    const f = $('#plForm'); f.style.display = 'block';
+    f.innerHTML = '<div style="font-weight:800; font-size:13px; ' + T + '">' + title + '</div>' + (withFile ? '<input type="file" id="pfFile" accept="image/jpeg,image/png,image/webp,image/gif" style="margin-top:6px; font-size:12px; ' + T + '">' : '')
+      + '<label style="font-size:11px; font-weight:700; display:block; margin-top:6px; ' + T + '">Title</label><input id="pfTitle" maxlength="120" style="' + F + '" value="' + hlEsc(p.title || '') + '">'
+      + '<label style="font-size:11px; font-weight:700; display:block; margin-top:6px; ' + T + '">Alt text — what does the picture show? (up to 200 letters)</label><input id="pfAlt" maxlength="200" style="' + F + '" value="' + hlEsc(p.alt || '') + '" placeholder="Example: Life cycle of the malaria parasite">'
+      + '<label style="font-size:11px; font-weight:700; display:block; margin-top:6px; ' + T + '">Tags (words to search by, optional)</label><input id="pfTags" maxlength="120" style="' + F + '" value="' + hlEsc(p.tags || '') + '">'
+      + '<div style="display:flex; gap:8px; margin-top:8px;"><button type="button" id="pfSave" style="margin:0; width:auto; padding:6px 12px; font-size:12px;">Save</button><button type="button" id="pfCancel" style="' + B + '">Cancel</button></div><div id="pfMsg" style="font-size:12px; min-height:16px; margin-top:6px; ' + T + '"></div>';
+    f.querySelector('#pfCancel').onclick = () => { f.style.display = 'none'; f.innerHTML = ''; };
+    f.querySelector('#pfSave').onclick = async () => { const sb = f.querySelector('#pfSave'); sb.disabled = true; try{ await onSave({ title: f.querySelector('#pfTitle').value.trim(), alt: f.querySelector('#pfAlt').value.trim(), tags: f.querySelector('#pfTags').value.trim(), file: (f.querySelector('#pfFile') || {}).files && f.querySelector('#pfFile').files[0] }, f.querySelector('#pfMsg')); }catch(e){ f.querySelector('#pfMsg').textContent = 'Something went wrong. Please try again.'; } sb.disabled = false; };
+    f.scrollIntoView && f.scrollIntoView({ block: 'nearest' });
+  }
+  function editForm(p){ if(!p) return; form('Edit picture', p, false, async (v, m) => {
+    m.textContent = 'Saving…'; let r = null; try{ r = await hlCmPost_({ action: 'adminPictures', op: 'update', id: p.id, title: v.title, alt: v.alt, tags: v.tags }); }catch(e){}
+    if(r && r.ok){ p.title = r.title; p.alt = r.alt; p.tags = r.tags; $('#plForm').style.display = 'none'; render(); msg('Saved ✓ Pictures already placed in a question keep their old alt text; copy the code again to use the new one.'); } else m.textContent = r ? (r.message || hlAdminErrorText_(r)) : 'Could not reach the server. Nothing was changed.'; }); }
+  $('#plAdd').onclick = () => form('Add a picture', {}, true, async (v, m) => {
+    if(!v.file){ m.textContent = 'Please choose a picture first.'; return; }
+    if(!v.alt && !(await customConfirm('No alt text. Blind students will only hear “Picture”. Add it anyway?'))) return;
+    m.textContent = 'Uploading…'; let url = '';
+    try{ url = await hlUploadPicture_(v.file, { title: v.title || String(v.file.name || '').replace(/\.[A-Za-z0-9]+$/, ''), alt: v.alt }); }catch(e){ m.textContent = hlPicErr_(e) || 'The picture could not be uploaded.'; return; }
+    const id = (/\/d\/([A-Za-z0-9_-]+)/.exec(url) || [])[1];
+    if(id && v.tags){ try{ await hlCmPost_({ action: 'adminPictures', op: 'update', id, title: v.title || String(v.file.name || '').replace(/\.[A-Za-z0-9]+$/, ''), alt: v.alt, tags: v.tags }); }catch(e){} }
+    $('#plForm').style.display = 'none'; msg('Picture added ✓'); await load(true); });
+  const scanB = $('#plScan'); if(scanB) scanB.onclick = async () => { scanB.disabled = true; msg('Looking in your Drive folder…'); let r = null; try{ r = await hlCmPost_({ action: 'adminPictures', op: 'scan' }); }catch(e){}
+    scanB.disabled = false; if(r && r.ok){ msg(r.added ? r.added + ' older picture(s) added to the list. They have no alt text yet — add it with Edit.' + (r.more ? ' Press again to add more.' : '') : 'No new pictures found.'); await load(true); } else msg(r ? (r.message || hlAdminErrorText_(r)) : 'Could not reach the server.'); };
+  async function load(reset){
+    const my = ++gen; if(reset) pics = []; msg('Loading…'); let r = null;
+    try{ r = await hlCmPost_({ action: 'adminPictures', op: 'list', q: $('#plQ').value.trim(), offset: pics.length }); }catch(e){}
+    if(my !== gen) return;
+    if(!r || !r.ok){ msg(r ? (r.message || hlAdminErrorText_(r)) : 'Could not reach the server.'); return; }
+    pics = pics.concat(Array.isArray(r.pictures) ? r.pictures : []); total = r.total || 0; listed = r.listed || 0; render(); msg(total + ' picture' + (total === 1 ? '' : 's') + (pics.length < total ? ' (showing ' + pics.length + ')' : ''));
+  }
+  $('#plQ').oninput = () => { clearTimeout(timer); timer = setTimeout(() => load(true), 350); };
+  $('#plNoAlt').onchange = render; $('#plMore').onclick = () => load(false);
+  load(true);
+}
+function hlPicturePick_(cb){ hlOpenPictures_({ pick: cb }); }
+// v712: Free plan limits (owner). Backend action 'adminFreeLimits' (read / save / reset). What a FREE student gets before Premium is asked for.
+function hlOpenFreeLimits_(){
+  let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
+  modal = document.createElement('div'); modal.id = 'hlAdminEditModal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const T = 'color:var(--ink-on-elevated);', S = 'color:var(--ink-soft-on-elevated);';
+  const F = 'padding:8px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:14px; box-sizing:border-box; width:90px;';
+  const rows = [
+    ['mockFree', 'Free Mock Tests (first ones)', 'How many Mock Tests a new free student can take in total before the weekly rule starts.'],
+    ['mockWeekly', 'Free Mock Tests each week (after that)', 'After the first ones, how many a free student can take each week. 0 = none.'],
+    ['pastFree', 'Free Past Question papers', 'How many different past papers a free student can open. Opening the same paper again is always free.']
+  ];
+  modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:520px; max-height:88vh; overflow-y:auto;">'
+    + '<div style="font-size:14px; font-weight:800; ' + T + '">Free plan limits</div>'
+    + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">What a student without Premium can use. Premium students and owners are never limited. Changes work for everybody at once; nothing already used is taken back. Other free limits: AI limits have their own tool.</div>'
+    + '<div id="flMsg" style="font-size:12px; min-height:16px; margin-bottom:8px; font-weight:700; ' + T + '">Loading…</div>'
+    + rows.map(r => '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px; ' + T + '"><div style="font-weight:800; font-size:13px;">' + r[1] + '</div><div style="font-size:11px; margin:2px 0 6px; ' + S + '">' + r[2] + '</div><input class="flIn" data-k="' + r[0] + '" inputmode="numeric" style="' + F + '" disabled> <span class="flDef" data-k="' + r[0] + '" style="font-size:11px; ' + S + '"></span></div>').join('')
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button type="button" id="flSave" style="margin:0; width:auto; padding:7px 14px; font-size:12px;" disabled>Save</button><button type="button" id="flReset" style="margin:0; width:auto; padding:7px 14px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);" disabled>Back to usual (2 / 1 / 2)</button><button type="button" id="flClose" style="margin:0; width:auto; padding:7px 14px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s), ins = () => modal.querySelectorAll('.flIn');
+  $('#flClose').onclick = () => modal.remove();
+  const fill = d => { ins().forEach(i => { i.value = String(d.limits[i.dataset.k]); i.disabled = false; const df = modal.querySelector('.flDef[data-k="' + i.dataset.k + '"]'); if(df) df.textContent = 'usual: ' + d.defaults[i.dataset.k] + ' · most: ' + d.max[i.dataset.k]; }); $('#flSave').disabled = false; $('#flReset').disabled = false; };
+  (async () => {
+    let d = null; try{ d = await hlCmPost_({ action: 'adminFreeLimits', mode: 'read' }); }catch(e){}
+    if(d && d.ok){ fill(d); $('#flMsg').textContent = 'Change a number and press Save.'; } else $('#flMsg').textContent = d ? hlCmErrorText_(d) : 'Could not reach the server.';
+  })();
+  const send = async (mode, limits) => {
+    $('#flSave').disabled = true; $('#flReset').disabled = true; $('#flMsg').textContent = 'Saving…'; let r = null;
+    try{ r = await hlCmPost_(mode === 'save' ? { action: 'adminFreeLimits', mode, limits } : { action: 'adminFreeLimits', mode }); }catch(e){}
+    $('#flSave').disabled = false; $('#flReset').disabled = false;
+    if(r && r.ok){ fill(r); $('#flMsg').textContent = 'Saved ✓ Free students get the new numbers right away.'; } else $('#flMsg').textContent = r ? (r.message || hlCmErrorText_(r)) : 'Could not reach the server. Nothing was changed.';
+  };
+  $('#flSave').onclick = async () => {
+    const limits = {}; let bad = '';
+    ins().forEach(i => { const v = i.value.trim(), mx = i.dataset.k === 'mockWeekly' ? 20 : 50; if(!/^\d{1,3}$/.test(v) || Number(v) > mx) bad = 'Each number must be a whole number from 0 to ' + mx + '.'; limits[i.dataset.k] = v; });
+    if(bad){ $('#flMsg').textContent = bad; return; }
+    const lo = Number(limits.mockFree) === 0 && Number(limits.mockWeekly) === 0 && Number(limits.pastFree) === 0;
+    if(lo && !(await customConfirm('This gives free students NO Mock Test and NO Past Question paper. Continue?'))) return;
+    send('save', limits);
+  };
+  $('#flReset').onclick = async () => { if(await customConfirm('Put the free limits back to the usual 2 free Mock Tests, 1 a week, and 2 Past Question papers?')) send('reset'); };
+}
 function hlOpenStudyLibrary_(){
   let modal = document.getElementById('hlAdminEditModal'); if(modal) modal.remove();
   const cur = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
@@ -34400,7 +34906,7 @@ function hlOpenStudyLibrary_(){
     + '<select id="slPost" style="' + F + '">' + posts.map(p => '<option value="' + hlEsc(p) + '"' + (p === cur ? ' selected' : '') + '>' + hlEsc(p) + '</option>').join('') + '</select>'
     + '<button type="button" id="slLoad" style="margin:0; padding:8px 12px;">Open</button></div>'
     + '<input id="slFind" type="search" placeholder="Search this list..." style="' + F + ' width:100%; box-sizing:border-box; margin-top:8px; display:none;">'
-    + '<button type="button" id="slAdd" style="margin:8px 0 0; padding:8px 12px; display:none;">Add new item to this tab</button>'
+    + '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"><button type="button" id="slAdd" style="margin:0; padding:8px 12px; display:none;">Add new item to this tab</button><button type="button" id="slNewF" style="margin:0; padding:8px 12px; display:none; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">+ New folder</button></div>'
     + '<div id="slSum" style="margin-top:8px; font-size:12px; font-weight:700; ' + T + '"></div>'
     + '<div id="slList" style="margin-top:8px; font-size:12px; ' + T + '"></div>'
     + '<div style="margin-top:10px;"><button type="button" id="slClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
@@ -34414,7 +34920,8 @@ function hlOpenStudyLibrary_(){
     $('#slSum').textContent = data.rows.length + ' items' + (canHide ? ' · ' + (data.rows.length - hidden) + ' shown · ' + hidden + ' hidden' : ' · this tab has no Visible column, so items cannot be hidden here');
     const shown = data.rows.map((r, i) => ({ r, i })).filter(x => !q || Object.keys(x.r.values).some(k => String(x.r.values[k]).toLowerCase().indexOf(q) >= 0)).slice(0, 150);
     if(!shown.length){ list.textContent = 'Nothing found.'; return; }
-    list.innerHTML = shown.map(x => {
+    const hasCat = data.headers.indexOf('Category') !== -1 || data.headers.indexOf('Section') !== -1;
+    const cardHtml = x => {
       const v = x.r.values, hid = hlLibHidden_(v.Visible), meta = ['Exam', 'Category', 'Section', 'Subject', 'Access'].map(k => v[k] ? hlEsc(String(v[k])) : '').filter(Boolean).join(' · ');
       return '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 8px; ' + (hid ? 'opacity:.7;' : '') + '">'
         + '<div style="font-size:10.5px; font-weight:800; ' + S + '">' + (canHide ? (hid ? 'HIDDEN' : 'SHOWN') : '') + (meta ? (canHide ? ' · ' : '') + meta : '') + '</div>'
@@ -34422,12 +34929,56 @@ function hlOpenStudyLibrary_(){
         + '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
         + (canHide ? '<button type="button" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px;">' + (hid ? 'Show to students' : 'Hide from students') + '</button>' : '')
         + '<button type="button" class="slEd" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Edit</button>'
+        + (hasCat ? '<button type="button" class="slMv" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Move to folder</button>' : '')
         + '<button type="button" class="slDel" data-i="' + x.i + '" style="margin:0; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--wrong-on-light); border:1.5px solid var(--line);">Delete</button></div></div>';
-    }).join('') + (data.rows.length > 150 && !q ? '<div style="' + S + '">Showing the first 150. Use the search box.</div>' : '');
+    };
+    const more = (data.rows.length > 150 && !q ? '<div style="' + S + '">Showing the first 150. Use the search box.</div>' : '');
+    const groups = [];
+    if(!hasCat){ list.innerHTML = shown.map(cardHtml).join('') + more; }
+    else {
+      const byCat = new Map();
+      shown.forEach(x => { const c = String(x.r.values.Category || '').trim(), s = String(x.r.values.Section || '').trim(); if(!byCat.has(c)) byCat.set(c, new Map()); const m2 = byCat.get(c); if(!m2.has(s)) m2.set(s, []); m2.get(s).push(x); });
+      const BT = 'margin:0; padding:5px 9px; font-size:11.5px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);';
+      list.innerHTML = [...byCat.entries()].map(([c, secs]) => {
+        const n = [...secs.values()].reduce((t, a) => t + a.length, 0), gi = groups.push({ c, s: null }) - 1;
+        return '<details' + (q || byCat.size === 1 ? ' open' : '') + ' style="margin:0 0 10px; border:1px solid var(--line); border-radius:10px; padding:6px 8px;"><summary style="cursor:pointer; font-weight:800;">📁 ' + hlEsc(c || '(no folder)') + ' · ' + n + '</summary>'
+          + '<div style="display:flex; gap:6px; flex-wrap:wrap; margin:6px 0;"><button type="button" class="slFAdd" data-g="' + gi + '" style="' + BT + '">Add item here</button>' + (c ? '<button type="button" class="slFRen" data-g="' + gi + '" style="' + BT + '">Rename folder</button>' : '') + '</div>'
+          + [...secs.entries()].map(([s, arr]) => { const sg = s ? groups.push({ c, s }) - 1 : -1;
+              return (s ? '<div style="font-weight:700; margin:8px 0 4px;">📂 ' + hlEsc(s) + ' · ' + arr.length + ' <button type="button" class="slFAdd" data-g="' + sg + '" style="' + BT + '">Add here</button> <button type="button" class="slFRen" data-g="' + sg + '" style="' + BT + '">Rename</button></div>' : '') + arr.map(cardHtml).join(''); }).join('')
+          + '</details>';
+      }).join('') + more;
+    }
     const goCm = (extra) => { const tabs = hlAdminScreenTabs_('__cmall'), ti = tabs.indexOf(data.tab); if(ti < 0){ $('#slSum').textContent = 'This tab cannot be edited from here. Use All content.'; return; } modal.remove(); hlOpenContentManager_('__cmall', ti, extra); };
+    list.querySelectorAll('.slFAdd').forEach(b => b.onclick = () => { const g = groups[parseInt(b.dataset.g, 10)]; const pf = {}; if(g.c) pf.Category = g.c; if(g.s) pf.Section = g.s; goCm({ add: true, prefill: pf }); });
+    list.querySelectorAll('.slFRen').forEach(b => b.onclick = async () => {
+      const g = groups[parseInt(b.dataset.g, 10)], key = g.s ? 'Section' : 'Category', oldName = g.s || g.c;
+      const nn = await hlSubjAsk_('Rename folder "' + oldName + '"', oldName); if(nn == null || !nn.trim() || nn.trim() === oldName) return;
+      const rowsIn = data.rows.filter(r => String(r.values.Category || '').trim() === g.c && (!g.s || String(r.values.Section || '').trim() === g.s));
+      if(rowsIn.length > 80){ $('#slSum').textContent = 'This folder has more than 80 items. Rename it in the Sheet.'; return; }
+      if(!(await customConfirm('Rename "' + oldName + '" to "' + nn.trim() + '" for ' + rowsIn.length + ' item(s)? Students see the new name.'))) return;
+      let done = 0;
+      for(const r of rowsIn){
+        $('#slSum').textContent = 'Renaming ' + (done + 1) + ' of ' + rowsIn.length + '…';
+        try{ const res = await hlCmPost_({ action: 'adminContentSave', tab: data.tab, post: $('#slPost').value, row: r.row, original: r.values, values: { [key]: nn.trim() } });
+          if(!(res && res.ok)){ $('#slSum').textContent = 'Stopped after ' + done + ' of ' + rowsIn.length + ': ' + hlCmErrorText_(res); load(); return; }
+          r.values = Object.assign({}, r.values, { [key]: nn.trim() }); done++;
+        }catch(e){ $('#slSum').textContent = 'Could not reach the server. Stopped after ' + done + ' of ' + rowsIn.length + '.'; load(); return; }
+      }
+      try{ hlCmRefreshScreen_('__cmall'); }catch(e){} draw(); $('#slSum').textContent = 'Renamed ' + done + ' item(s).';
+    });
+    list.querySelectorAll('.slMv').forEach(b => b.onclick = async () => {
+      const r = data.rows[parseInt(b.dataset.i, 10)], pick = await hlFolderPick_(data.rows, r.values); if(!pick) return;
+      const vals = {}; if(data.headers.indexOf('Category') !== -1) vals.Category = pick.Category; if(data.headers.indexOf('Section') !== -1) vals.Section = pick.Section;
+      b.disabled = true; b.textContent = 'Moving…';
+      try{ const res = await hlCmPost_({ action: 'adminContentSave', tab: data.tab, post: $('#slPost').value, row: r.row, original: r.values, values: vals });
+        if(res && res.ok){ r.values = Object.assign({}, r.values, vals); try{ hlCmRefreshScreen_('__cmall'); }catch(e){} draw(); return; }
+        $('#slSum').textContent = hlCmErrorText_(res); if(res && res.error === 'changed') load();
+      }catch(e){ $('#slSum').textContent = 'Could not reach the server. Nothing was changed.'; }
+      draw();
+    });
     list.querySelectorAll('.slEd').forEach(b => b.onclick = () => goCm({ row: data.rows[parseInt(b.dataset.i, 10)].row }));
     list.querySelectorAll('.slDel').forEach(b => b.onclick = () => goCm({ row: data.rows[parseInt(b.dataset.i, 10)].row, del: true }));
-    list.querySelectorAll('button[data-i]:not(.slEd):not(.slDel)').forEach(b => b.onclick = async () => {
+    list.querySelectorAll('button[data-i]:not(.slEd):not(.slDel):not(.slMv)').forEach(b => b.onclick = async () => {
       const row = data.rows[parseInt(b.dataset.i, 10)], hid = hlLibHidden_(row.values.Visible); b.disabled = true; b.textContent = 'Saving…';
       try{
         const res = await hlCmPost_({ action: 'adminContentSave', tab: data.tab, post: $('#slPost').value, row: row.row, original: row.values, values: { Visible: hid ? 'Yes' : 'No' } });
@@ -34442,10 +34993,15 @@ function hlOpenStudyLibrary_(){
     try{
       const d = await hlCmPost_({ action: 'adminContentRead', tab: $('#slTab').value, post: $('#slPost').value });
       if(!d || !d.ok){ $('#slSum').textContent = hlCmErrorText_(d); return; }
-      data = d; $('#slFind').style.display = ''; $('#slAdd').style.display = ''; draw();
+      data = d; $('#slFind').style.display = ''; $('#slAdd').style.display = ''; $('#slNewF').style.display = (d.headers.indexOf('Category') !== -1 || d.headers.indexOf('Section') !== -1) ? '' : 'none'; draw();
     }catch(e){ $('#slSum').textContent = 'Could not reach the server.'; }
   }
   $('#slLoad').onclick = load; $('#slFind').oninput = () => { if(data) draw(); };
+  $('#slNewF').onclick = async () => {
+    const n = await hlSubjAsk_('New folder name (a folder exists once it has an item)', ''); if(n == null || n.trim().length < 2) return;
+    const tabs = hlAdminScreenTabs_('__cmall'), ti = tabs.indexOf(data.tab); if(ti < 0) return; modal.remove();
+    hlOpenContentManager_('__cmall', ti, { add: true, prefill: data.headers.indexOf('Category') !== -1 ? { Category: n.trim() } : { Section: n.trim() } });
+  };
   $('#slAdd').onclick = () => { const tabs = hlAdminScreenTabs_('__cmall'), ti = tabs.indexOf(data.tab); if(ti < 0){ $('#slSum').textContent = 'This tab cannot be edited from here. Use All content.'; return; } modal.remove(); hlOpenContentManager_('__cmall', ti, { add: true }); };
 }
 // v694: Home layout. App Settings keys home_order (group and button order) and home_hide (buttons hidden from Home). Empty = the built-in layout.
@@ -34490,12 +35046,47 @@ function hlOpenHomeLayout_(){
   modal.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:14px; width:100%; max-width:460px; max-height:88vh; overflow-y:auto;">'
     + '<div style="font-size:14px; font-weight:800; ' + T + '">Home layout</div>'
     + '<div style="font-size:11.5px; margin:4px 0 8px; ' + S + '">Move groups and buttons up or down, or hide a button from Home. A hidden button only leaves Home: the feature still works from its own screen.</div>'
+    + '<div id="hlLayDraft" style="display:none; border:1.5px solid var(--navy); border-radius:10px; padding:8px; margin:0 0 8px; font-size:12px; ' + T + '"></div>'
+    + '<div style="display:flex; gap:8px; margin:0 0 8px;"><button type="button" id="hlLayPrevB" style="margin:0; padding:6px 10px; font-size:12px; width:auto; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Preview Home</button><button type="button" id="hlLayHistB" style="margin:0; padding:6px 10px; font-size:12px; width:auto; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Earlier layouts</button></div>'
+    + '<div id="hlLayPrev" style="display:none; border:1px dashed var(--line); border-radius:10px; padding:8px; margin:0 0 8px; ' + T + '"></div><div id="hlLayHist" style="display:none; border:1px dashed var(--line); border-radius:10px; padding:8px; margin:0 0 8px; font-size:12px; ' + T + '"></div>'
     + '<div id="hlLayBody"></div><div id="hlLayMsg" style="font-size:12px; min-height:16px; margin-top:8px; ' + T + '"></div>'
     + '<div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;"><button type="button" id="hlLaySave" style="margin:0;">Save</button><button type="button" id="hlLayReset" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Back to default</button><button type="button" id="hlLayClose" style="margin:0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div></div>';
   document.body.appendChild(modal);
   const body = modal.querySelector('#hlLayBody'), msg = modal.querySelector('#hlLayMsg');
   const mini = 'margin:0; padding:4px 9px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line); width:auto;';
+  // v708: draft (kept on this phone until you Save or Discard), a live preview, and earlier layouts (the last 8 saved from this phone).
+  const DK = 'hl_layout_draft', HK = 'hl_layout_hist';
+  const curState = () => ({ order: groups.map(g => g.key).concat(...groups.map(g => g.chips.map(c => c.key))).join(','), hide: [].concat(...groups.map(g => g.chips.filter(c => c.hidden).map(c => c.key))).join(',') });
+  const rd = k => { try{ const v = JSON.parse(localStorage.getItem(k) || 'null'); return v; }catch(e){ return null; } };
+  const wr = (k, v) => { try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  const baseState = JSON.stringify(curState());
+  const applyKeys = (order, hide) => {
+    const o = String(order || '').split(',').map(s => s.trim()).filter(Boolean), hd = String(hide || '').split(',').map(s => s.trim()).filter(Boolean), rank = k => { const i = o.indexOf(k); return i < 0 ? 9999 : i; };
+    groups.forEach(g => g.chips.forEach(c => { c.hidden = hd.indexOf(c.key) !== -1; }));
+    if(o.length){ groups.sort((a, b) => rank(a.key) - rank(b.key)); groups.forEach(g => g.chips.sort((a, b) => rank(a.key) - rank(b.key))); }
+    else { groups.forEach(g => g.chips.forEach(c => { c.hidden = false; })); }
+  };
+  const when = t => { try{ return new Date(t).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }catch(e){ return ''; } };
+  function drawPreview(){
+    const box = modal.querySelector('#hlLayPrev'); if(!box || box.style.display === 'none') return;
+    box.innerHTML = '<div style="font-size:11px; margin-bottom:6px; ' + S + '">This is how Home will look in this order (not saved yet).</div>' + groups.map(g => { const vis = g.chips.filter(c => !c.hidden), hid = g.chips.length - vis.length;
+      return '<div style="margin:0 0 8px;"><b style="font-size:12px;">' + hlEsc(g.name) + '</b><div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">' + vis.map(c => '<span style="border:1px solid var(--line); border-radius:14px; padding:3px 9px; font-size:11.5px;">' + hlEsc(c.name) + '</span>').join('') + (hid ? '<span style="font-size:11px; ' + S + '">+ ' + hid + ' hidden</span>' : '') + '</div></div>'; }).join('');
+  }
+  function drawDraftBanner(){
+    const bx = modal.querySelector('#hlLayDraft'), dr = rd(DK); if(!bx) return;
+    if(!dr || typeof dr.order !== 'string' || dr.order + '|' + dr.hide === curState().order + '|' + curState().hide){ bx.style.display = 'none'; return; }
+    bx.style.display = 'block'; bx.innerHTML = 'You have an unsaved <b>draft</b> from ' + hlEsc(when(dr.t)) + '. <div style="display:flex; gap:8px; margin-top:6px;"><button type="button" id="hlDrUse" style="margin:0; padding:6px 10px; font-size:12px; width:auto;">Open the draft</button><button type="button" id="hlDrDel" style="margin:0; padding:6px 10px; font-size:12px; width:auto; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Discard the draft</button></div>';
+    bx.querySelector('#hlDrUse').onclick = () => { applyKeys(dr.order, dr.hide); bx.style.display = 'none'; draw(); msg.textContent = 'Draft opened. Press Save to publish it, or change it more.'; };
+    bx.querySelector('#hlDrDel').onclick = () => { wr(DK, null); bx.style.display = 'none'; msg.textContent = 'Draft discarded.'; };
+  }
+  function drawHist(){
+    const bx = modal.querySelector('#hlLayHist'); if(!bx || bx.style.display === 'none') return; const hs = rd(HK); const list = Array.isArray(hs) ? hs.filter(x => x && typeof x.order === 'string' && typeof x.hide === 'string').slice(0, 8) : [];
+    bx.innerHTML = list.length ? '<div style="font-size:11px; margin-bottom:6px; ' + S + '">Layouts that were live before each of your last saves, on this phone. Open one, check it, then Save.</div>' + list.map((x, i) => '<div style="display:flex; align-items:center; gap:8px; margin-top:6px;"><span style="flex:1;">' + hlEsc(when(x.t)) + (x.order === '' ? ' — built-in layout' : '') + '</span><button type="button" class="hlHistUse" data-i="' + i + '" style="margin:0; padding:5px 10px; font-size:12px; width:auto; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">' + (x.order === '' ? 'Restore' : 'Open') + '</button></div>').join('') : 'No earlier layouts on this phone yet. They appear after you save a change.';
+    bx.querySelectorAll('.hlHistUse').forEach(b => b.onclick = () => { const x = list[parseInt(b.dataset.i, 10)]; if(!x) return; if(x.order === ''){ (async () => { if(await customConfirm('Put the Home buttons back to the built-in order, with none hidden?')) put('', ''); })(); return; } applyKeys(x.order, x.hide); draw(); msg.textContent = 'Earlier layout opened. Press Save to publish it.'; });
+  }
   function draw(){
+    try{ const st = curState(); if(JSON.stringify(st) !== baseState) wr(DK, { order: st.order, hide: st.hide, t: Date.now() }); }catch(e){}
+    try{ drawPreview(); }catch(e){}
     body.innerHTML = groups.map((g, gi) => '<div style="border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 0 10px;">'
       + '<div style="display:flex; align-items:center; gap:6px;"><b style="flex:1; ' + T + '">' + hlEsc(g.name) + '</b><button type="button" style="' + mini + '" data-g="' + gi + '" data-m="-1">▲</button><button type="button" style="' + mini + '" data-g="' + gi + '" data-m="1">▼</button></div>'
       + g.chips.map((c, ci) => '<div style="display:flex; align-items:center; gap:6px; margin-top:6px; ' + (c.hidden ? 'opacity:.55;' : '') + '"><span style="flex:1; ' + T + '">' + hlEsc(c.name) + (c.hidden ? ' (hidden)' : '') + '</span>'
@@ -34509,7 +35100,9 @@ function hlOpenHomeLayout_(){
       draw();
     });
   }
-  draw();
+  draw(); drawDraftBanner();
+  modal.querySelector('#hlLayPrevB').onclick = () => { const bx = modal.querySelector('#hlLayPrev'); bx.style.display = bx.style.display === 'none' ? 'block' : 'none'; drawPreview(); };
+  modal.querySelector('#hlLayHistB').onclick = () => { const bx = modal.querySelector('#hlLayHist'); bx.style.display = bx.style.display === 'none' ? 'block' : 'none'; drawHist(); };
   modal.querySelector('#hlLayClose').onclick = () => modal.remove();
   async function put(order, hide){
     msg.textContent = 'Saving…';
@@ -34524,7 +35117,13 @@ function hlOpenHomeLayout_(){
       if(!b || !b.ok){ undo(); msg.textContent = hlAdminErrorText_(b); return; }
       hlAppSettings_ = Object.assign({}, hlAppSettings_ || {}, { home_order: String(a.value || ''), home_hide: String(b.value || '') }); hlAppSettingsAt_ = Date.now();
       try{ localStorage.setItem('hl_app_settings_cache', JSON.stringify(hlAppSettings_)); }catch(e){}
+      try{
+        const prev = { order: String((before && before.home_order) || ''), hide: String((before && before.home_hide) || ''), t: Date.now() }, hs = Array.isArray(rd(HK)) ? rd(HK) : [];
+        if(!hs.length || hs[0].order !== prev.order || hs[0].hide !== prev.hide) hs.unshift(prev);
+        wr(HK, hs.slice(0, 8)); wr(DK, null); const dbx = modal.querySelector('#hlLayDraft'); if(dbx) dbx.style.display = 'none';
+      }catch(eH){}
       hlApplyHomeLayout_(); msg.textContent = 'Saved. Students see it the next time they open the app (within about 5 minutes).';
+      if(!order){ hlOpenHomeLayout_(); const nm = document.getElementById('hlLayMsg'); if(nm) nm.textContent = 'Back to the built-in layout. Saved.'; }   // reopen so the list shows the built-in order
     }catch(e){ undo(); msg.textContent = 'Could not reach the server. Nothing was changed.'; }
     finally{ if(saveBtn) saveBtn.disabled = false; }
   }
@@ -35024,6 +35623,7 @@ function finishQuiz(){
   const reviewHtml = [];
   const statuses = []; // 'Correct' | 'Wrong' | 'Skipped' per question, in order — drives the question map + filters
   const marks = currentMarksPerQuestion; // 1 for normal quizzes; PHO Mock=1, other posts' Mock=2
+  const negF = (resultMode === 'mock') ? hlMockNegFraction_(hlMockKey_) : 0.2;   // v706: only a Mock Test can use the owner's rule; every other quiz stays at 20%
 
   quizQuestions.forEach((q, i) => {
     const a = answers[i];
@@ -35048,7 +35648,7 @@ function finishQuiz(){
         awardLearningPoints('correctMcq', 1, q.Subject);
       }
     } else {
-      wrong++; score -= (marks * 0.2);
+      wrong++; score -= (marks * negF);
       statuses.push('Wrong');
       reviewHtml.push(reviewRow(q, i, 'Wrong', a.chosen));
       recordChapterAnswer(q.Subject, q.Chapter, false);
@@ -35059,6 +35659,13 @@ function finishQuiz(){
 
   const totalMarks = quizQuestions.length * marks;
   document.getElementById('finalScore').textContent = score.toFixed(1) + ' / ' + totalMarks;
+  try{
+    const pl = document.getElementById('hlPassLine'), rule = (resultMode === 'mock' && hlMockKey_ && window.hlExamRules_) ? window.hlExamRules_[hlMockKey_] : null;
+    if(pl){
+      if(rule && rule.pass !== null && rule.pass !== undefined){ const ok = score >= rule.pass; pl.style.display = 'block'; pl.textContent = 'Pass mark: ' + rule.pass + ' — ' + (ok ? 'You passed ✓' : 'You did not reach the pass mark'); pl.style.color = ok ? 'var(--correct)' : 'var(--wrong)'; }
+      else { pl.style.display = 'none'; pl.textContent = ''; }
+    }
+  }catch(e){}
   document.getElementById('statCorrect').textContent = correct;
   document.getElementById('statWrong').textContent = wrong;
   document.getElementById('statSkip').textContent = skipped;
