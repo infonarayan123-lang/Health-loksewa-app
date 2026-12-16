@@ -26647,7 +26647,7 @@ async function loadQuestionOfDay(){
     const res = await fetch(`${SHEET_API_URL}?action=questionOfDay&post=${encodeURIComponent(hlPost)}`, { signal: controller.signal });
     clearTimeout(timeoutId);
     const q = await res.json();
-    if(!q || !q.Question){
+    if(!q || !q.Question || !String(q.OptionA == null ? '' : q.OptionA).trim() || !String(q.OptionB == null ? '' : q.OptionB).trim()){   // v728: a question with no answer options is never shown
       document.getElementById('qotdCardContent').innerHTML = 'Updating soon — questions for your exam are being added.';
       return;
     }
@@ -26666,7 +26666,7 @@ function paintQotdQuestion(q, todayKey){
     ${hlTagLbl_ ? '<div class="qotd-post-tag">' + hlEsc(hlTagLbl_) + '</div>' : ''}
     <div class="qotd-q-text">${hlRich_(q.Question)}</div>
     <div id="qotdOptions">
-      ${letters.map(l => `
+      ${letters.filter(l => String(q['Option' + l] == null ? '' : q['Option' + l]).trim()).map(l => `
         <button class="qotd-opt-btn" data-letter="${l}">
           <b>${l}.</b> ${hlRich_(q['Option' + l])}
         </button>
@@ -32298,7 +32298,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v727'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v728'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 93, features: {
   'admin-security': 'Security center (Admin lock, blocked tries)',
   // v714: every owner tool in the Control Center, so the Backend check says exactly which tool is waiting for a newer backend
