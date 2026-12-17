@@ -2666,6 +2666,54 @@ button,input,select,textarea{font-family:var(--hl-font)}
   .hl-gsearch:active{ transform:scale(.975); }
   .hl-gsearch:hover{ border-color:#4285F4; }
   .hl-gsearch .hl-g{ font-weight:900; font-size:15px; background:linear-gradient(90deg,#4285F4,#EA4335 35%,#FBBC05 65%,#34A853); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  /* ---------- Dec 2026 (v733): Users & Premium, redesigned (owner) ---------- */
+  @keyframes hlUsIn{ from{ opacity:0; transform:translateY(10px) scale(.98); } to{ opacity:1; transform:none; } }
+  @keyframes hlUsShim{ 0%{ background-position:-200px 0; } 100%{ background-position:calc(200px + 100%) 0; } }
+  @keyframes hlUsFlash{ 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.55); } 100%{ box-shadow:0 0 0 14px rgba(34,197,94,0); } }
+  .hl-us-wrap{ background:var(--panel-elevated); border-radius:18px; width:100%; max-width:500px; margin:8px 0; color:var(--ink-on-elevated); overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  .hl-us-head{ padding:18px 18px 14px; background:linear-gradient(135deg,#6D28D9,#2563EB 60%,#0F766E); color:#fff; }
+  .hl-us-head h3{ margin:0; font-size:17px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .hl-us-head p{ margin:4px 0 0; font-size:12px; opacity:.88; line-height:1.45; }
+  .hl-us-body{ padding:14px 16px 16px; }
+  .hl-us-search{ display:flex; gap:8px; align-items:center; }
+  .hl-us-inwrap{ position:relative; flex:1; }
+  .hl-us-inwrap input{ width:100%; box-sizing:border-box; padding:11px 34px 11px 36px; border:1.5px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); font-size:14px; transition:border-color .18s, box-shadow .18s; }
+  .hl-us-inwrap input:focus{ outline:none; border-color:#6D28D9; box-shadow:0 0 0 3px rgba(109,40,217,.22); }
+  .hl-us-inwrap .hl-us-mag{ position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:.6; font-size:14px; pointer-events:none; }
+  .hl-us-inwrap .hl-us-clr{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:0; margin:0; padding:0; background:var(--line); color:var(--ink); font-size:12px; line-height:22px; cursor:pointer; display:none; }
+  #hlUsSearch{ width:auto; margin:0; padding:11px 16px; border-radius:12px; font-weight:800; transition:transform .12s; }
+  #hlUsSearch:active{ transform:scale(.96); }
+  .hl-us-recent{ display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 0; }
+  .hl-us-chip{ margin:0; width:auto; padding:5px 11px; font-size:11.5px; border-radius:20px; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; font-weight:600; }
+  .hl-us-chip.on{ background:linear-gradient(90deg,#6D28D9,#2563EB); border-color:transparent; color:#fff; }
+  .hl-us-msg{ font-size:12.5px; margin:12px 0 4px; min-height:18px; font-weight:600; }
+  .hl-us-skel{ height:128px; border-radius:16px; margin:10px 0; background:linear-gradient(90deg,var(--panel) 0,rgba(255,255,255,.08) 50%,var(--panel) 100%); background-size:200px 100%; background-repeat:no-repeat; animation:hlUsShim 1.1s infinite linear; border:1px solid var(--line); }
+  .hl-us-card{ position:relative; margin:10px 0; padding:14px; border-radius:16px; border:1px solid var(--line); background:var(--panel); animation:hlUsIn .35s ease-out backwards; overflow:hidden; }
+  .hl-us-card::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--us-c,#64748B); }
+  .hl-us-card.prem{ --us-c:#22C55E; } .hl-us-card.free{ --us-c:#94A3B8; } .hl-us-card.ended{ --us-c:#F59E0B; }
+  .hl-us-card.flash{ animation:hlUsFlash .9s ease-out; }
+  .hl-us-top{ display:flex; gap:12px; align-items:center; }
+  .hl-us-av{ flex:0 0 auto; width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; color:#fff; background:linear-gradient(135deg,var(--av1,#6D28D9),var(--av2,#2563EB)); box-shadow:0 4px 12px rgba(0,0,0,.3); }
+  .hl-us-who{ min-width:0; flex:1; } .hl-us-name{ font-size:14.5px; font-weight:800; overflow-wrap:anywhere; } .hl-us-sub{ font-size:12px; opacity:.8; overflow-wrap:anywhere; }
+  .hl-us-badge{ flex:0 0 auto; font-size:11px; font-weight:800; padding:4px 9px; border-radius:20px; letter-spacing:.2px; }
+  .hl-us-badge.prem{ background:rgba(34,197,94,.16); color:#4ADE80; border:1px solid rgba(34,197,94,.45); }
+  .hl-us-badge.free{ background:rgba(148,163,184,.16); color:var(--ink-soft-on-elevated); border:1px solid var(--line); }
+  .hl-us-badge.ended{ background:rgba(245,158,11,.15); color:#FBBF24; border:1px solid rgba(245,158,11,.45); }
+  .hl-us-bar{ height:7px; border-radius:6px; background:var(--line); margin:12px 0 4px; overflow:hidden; } .hl-us-bar i{ display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#22C55E,#14B8A6); transition:width .6s cubic-bezier(.2,.8,.2,1); }
+  .hl-us-bar.low i{ background:linear-gradient(90deg,#F59E0B,#EF4444); }
+  .hl-us-line{ font-size:12px; display:flex; justify-content:space-between; gap:8px; opacity:.9; }
+  .hl-us-actions{ display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .hl-us-actions button{ margin:0; width:auto; padding:8px 12px; font-size:12.5px; border-radius:10px; font-weight:700; transition:transform .12s, opacity .18s; }
+  .hl-us-actions button:active:not(:disabled){ transform:scale(.95); } .hl-us-actions button:disabled{ opacity:.55; }
+  .hl-us-actions .sec{ background:var(--panel); color:var(--ink); border:1.5px solid var(--line); }
+  .hl-us-actions .gift{ background:linear-gradient(135deg,#6D28D9,#2563EB); color:#fff; border:0; }
+  .hl-us-actions .danger{ background:transparent; color:#F87171; border:1.5px solid rgba(248,113,113,.5); }
+  .hl-us-giftlbl{ font-size:11px; font-weight:800; letter-spacing:.4px; opacity:.65; margin:12px 0 0; }
+  .hl-us-empty{ text-align:center; padding:22px 10px; opacity:.8; font-size:13px; }
+  .hl-us-toast{ position:sticky; bottom:0; margin:8px 0 0; padding:10px 12px; border-radius:12px; font-size:12.5px; font-weight:700; background:rgba(34,197,94,.16); color:#4ADE80; border:1px solid rgba(34,197,94,.45); display:none; }
+  .hl-us-toast.err{ background:rgba(239,68,68,.14); color:#F87171; border-color:rgba(239,68,68,.45); }
+  .hl-us-toast.show{ display:block; animation:hlUsIn .25s ease-out; }
+  @media (prefers-reduced-motion: reduce){ .hl-us-card, .hl-us-skel, .hl-us-toast.show{ animation:none; } }
   /* ---------- Dec 2026 (v655): Health Guide ---------- */
   #healthGuideContent .faq-item.open .faq-answer{ max-height:none; }
   .hg-chip{ flex:0 0 auto; padding:6px 13px; border-radius:20px; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
@@ -32136,60 +32184,121 @@ function hlOpenStudentDetail_(uid, onUser){
     if(r && r.ok && r.detail){ d = r.detail; paint(); } else { $('#sdBody').textContent = ''; msg(r ? (r.message || (r.error === 'notFound' ? 'That student was not found.' : hlCmErrorText_(r))) : 'Could not reach the server.'); }
   })();
 }
+// v733: Users & Premium, redesigned. Same backend calls as before (adminFindUsers / adminSetPremium), nothing about them changed.
+function hlUsEndMs_(v){   // '2027-01-17 11:33' (Nepal time) or a date or an ISO text -> milliseconds, or null
+  const t = String(v == null ? '' : v).trim(); if(!t) return null;
+  let ms = NaN;
+  if(/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t)) ms = Date.parse(t.replace(' ', 'T') + ':00+05:45');
+  else if(/^\d{4}-\d\d-\d\d$/.test(t)) ms = Date.parse(t + 'T23:59:59+05:45');
+  else ms = Date.parse(t);
+  return isFinite(ms) ? ms : null;
+}
+function hlUsRecentGet_(){ try{ const a = JSON.parse(localStorage.getItem('hl_us_recent') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(0, 5) : []; }catch(e){ return []; } }
+function hlUsRecentAdd_(q){ try{ const a = hlUsRecentGet_().filter(x => x.toLowerCase() !== q.toLowerCase()); a.unshift(q); localStorage.setItem('hl_us_recent', JSON.stringify(a.slice(0, 5))); }catch(e){} }
 function hlOpenAdminUsers_(){
   if(!hlAdminModeOn_()) return;
   const ov = hlMakeOverlay_('hlUsersOverlay', 'flex-start');
-  const S = 'color:var(--ink-soft-on-elevated);';
-  const F = 'box-sizing:border-box; padding:9px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:13px;';
-  let users = [];
-  ov.innerHTML = '<div style="background:var(--panel-elevated); border-radius:14px; padding:16px; width:100%; max-width:480px; margin:8px 0; color:var(--ink-on-elevated);">'
-    + '<div style="font-size:15px; font-weight:800;">Users &amp; Premium</div>'
-    + '<div style="font-size:12px; line-height:1.5; margin:4px 0 10px; ' + S + '">Search a student by email, name or phone (at least 3 letters). Press Details for the full student page (plan, free use, payments, notes), or add or remove Premium months here. Every search and change is saved in the "Admin Edit Log" tab of your Sheet.</div>'
-    + '<div style="display:flex; gap:8px;"><input id="hlUsQuery" type="text" maxlength="80" placeholder="Email, name or phone" style="' + F + ' flex:1; width:auto;"><button type="button" id="hlUsSearch" style="width:auto; margin:0; padding:8px 14px;">Search</button></div>'
-    + '<div id="hlUsMsg" style="font-size:12px; margin:10px 0 0; min-height:16px;"></div><div id="hlUsList"></div>'
-    + '<button type="button" id="hlUsClose" style="width:100%; margin:12px 0 0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Close</button></div>';
-  const msg = ov.querySelector('#hlUsMsg'), list = ov.querySelector('#hlUsList');
+  const AVC = [['#6D28D9', '#2563EB'], ['#0F766E', '#14B8A6'], ['#BE185D', '#EC4899'], ['#B45309', '#F59E0B'], ['#1D4ED8', '#0EA5E9'], ['#15803D', '#22C55E']];
+  let users = [], filter = 'all';
+  ov.innerHTML = '<div class="hl-us-wrap">'
+    + '<div class="hl-us-head"><h3><span aria-hidden="true">👥</span> Users &amp; Premium</h3><p>Find a student, see their plan at a glance, and give or end Premium. Every search and change is saved in your Admin log.</p></div>'
+    + '<div class="hl-us-body">'
+    + '<div class="hl-us-search"><div class="hl-us-inwrap"><span class="hl-us-mag" aria-hidden="true">🔍</span><input id="hlUsQuery" type="text" maxlength="80" placeholder="Email, name or phone (3+ letters)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="hl-us-clr" id="hlUsClr" aria-label="Clear">✕</button></div><button type="button" id="hlUsSearch">Search</button></div>'
+    + '<div class="hl-us-recent" id="hlUsRecent"></div>'
+    + '<div class="hl-us-msg" id="hlUsMsg" aria-live="polite"></div>'
+    + '<div class="hl-us-recent" id="hlUsFilters" style="margin:0 0 4px;"></div>'
+    + '<div id="hlUsList"></div>'
+    + '<div class="hl-us-toast" id="hlUsToast" role="status"></div>'
+    + '<button type="button" id="hlUsClose" style="width:100%; margin:14px 0 0; background:var(--panel); color:var(--ink); border:1.5px solid var(--line); border-radius:12px;">Close</button></div></div>';
+  const msg = ov.querySelector('#hlUsMsg'), list = ov.querySelector('#hlUsList'), qEl = ov.querySelector('#hlUsQuery'), clr = ov.querySelector('#hlUsClr'), toast = ov.querySelector('#hlUsToast');
   const say = (t) => { msg.textContent = t; };
-  const card = (u, i) => '<div class="hl-us-card" data-i="' + i + '" style="border-top:1px solid rgba(255,255,255,0.15); padding:10px 0;">'
-    + '<div style="font-size:14px; font-weight:800;">' + hlEsc(u.name || '(no name)') + '</div>'
-    + '<div style="font-size:12px; word-break:break-all;">' + hlEsc(u.email) + (u.phone ? ' · ' + hlEsc(u.phone) : '') + '</div>'
-    + '<div style="font-size:11.5px; ' + S + '">Joined ' + hlEsc(u.createdAt || '—') + '</div>'
-    + '<div class="hl-us-status" style="font-size:12.5px; font-weight:800; margin:4px 0; color:' + (u.premium ? 'var(--right-on-light, #1b8a5a)' : 'var(--ink-soft-on-elevated)') + ';">'
-      + (u.premium ? 'Premium until ' + hlEsc(u.premiumExpiresAt || 'no end date') : 'Free' + (u.premiumExpiresAt ? ' (Premium ended ' + hlEsc(u.premiumExpiresAt) + ')' : '')) + '</div>'
-    + '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
-    + '<button type="button" class="hl-us-det" data-i="' + i + '" style="margin:0; width:auto; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Details</button>'
-    + [1, 3, 6, 12].map(m => '<button type="button" class="hl-us-btn" data-i="' + i + '" data-m="' + m + '" style="margin:0; width:auto; padding:6px 10px; font-size:12px;">+' + m + ' month' + (m > 1 ? 's' : '') + '</button>').join('')
-    + (u.premium ? '<button type="button" class="hl-us-btn" data-i="' + i + '" data-m="0" style="margin:0; width:auto; padding:6px 10px; font-size:12px; background:var(--panel); color:var(--wrong-on-light, #c0392b); border:1.5px solid var(--line);">Remove Premium</button>' : '')
-    + '</div></div>';
-  const paint = () => { list.innerHTML = users.map(card).join(''); };
+  let toastTm = 0;
+  const tell = (t, bad) => { toast.textContent = t; toast.className = 'hl-us-toast show' + (bad ? ' err' : ''); clearTimeout(toastTm); toastTm = setTimeout(() => { toast.className = 'hl-us-toast'; }, 5000); };
+  const state = (u) => {
+    const end = hlUsEndMs_(u.premiumExpiresAt), now = Date.now();
+    if(u.premium) return { k: 'prem', label: '★ Premium', end: end, left: end ? Math.max(0, Math.ceil((end - now) / 86400000)) : null };
+    if(u.premiumExpiresAt && end && end < now) return { k: 'ended', label: 'Premium ended', end: end, left: 0 };
+    return { k: 'free', label: 'Free', end: null, left: null };
+  };
+  const card = (u, i, idx) => {
+    const st = state(u), col = AVC[(u.email || u.name || '?').length % AVC.length], ini = hlEsc(((u.name || u.email || '?').trim().charAt(0) || '?').toUpperCase());
+    let bar = '', status = '';
+    if(st.k === 'prem'){
+      const pct = st.left === null ? 100 : Math.max(4, Math.min(100, Math.round(st.left / 90 * 100)));
+      bar = '<div class="hl-us-bar' + (st.left !== null && st.left <= 7 ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div>';
+      status = '<div class="hl-us-line"><span><b>' + (st.left === null ? 'No end date' : st.left + ' day' + (st.left === 1 ? '' : 's') + ' left') + '</b></span><span>until ' + hlEsc(u.premiumExpiresAt || '—') + '</span></div>';
+    } else if(st.k === 'ended'){
+      status = '<div class="hl-us-line" style="margin-top:10px;"><span>Premium ended</span><span>' + hlEsc(u.premiumExpiresAt) + '</span></div>';
+    } else {
+      status = '<div class="hl-us-line" style="margin-top:10px;"><span>Free plan</span><span>Joined ' + hlEsc(u.createdAt || '—') + '</span></div>';
+    }
+    return '<div class="hl-us-card ' + st.k + '" data-uid="' + hlEsc(u.uid) + '" style="animation-delay:' + Math.min(idx, 8) * 55 + 'ms">'
+      + '<div class="hl-us-top"><div class="hl-us-av" style="--av1:' + col[0] + '; --av2:' + col[1] + ';">' + ini + '</div>'
+      + '<div class="hl-us-who"><div class="hl-us-name">' + hlEsc(u.name || '(no name)') + '</div><div class="hl-us-sub">' + hlEsc(u.email) + '</div>' + (u.phone ? '<div class="hl-us-sub">' + hlEsc(u.phone) + '</div>' : '') + '</div>'
+      + '<span class="hl-us-badge ' + st.k + '">' + st.label + '</span></div>'
+      + bar + status
+      + '<div class="hl-us-giftlbl">GIVE PREMIUM</div>'
+      + '<div class="hl-us-actions">' + [1, 3, 6, 12].map(m => '<button type="button" class="gift hl-us-btn" data-i="' + i + '" data-m="' + m + '">+' + m + (m === 1 ? ' month' : ' months') + '</button>').join('') + '</div>'
+      + '<div class="hl-us-actions"><button type="button" class="sec hl-us-det" data-i="' + i + '">📋 Details</button><button type="button" class="sec hl-us-copy" data-i="' + i + '">Copy email</button>'
+      + (u.premium ? '<button type="button" class="danger hl-us-btn" data-i="' + i + '" data-m="0">Remove Premium</button>' : '') + '</div></div>';
+  };
+  const paintFilters = () => {
+    const f = ov.querySelector('#hlUsFilters'); if(!users.length){ f.innerHTML = ''; return; }
+    const c = { all: users.length, prem: 0, free: 0 }; users.forEach(u => { if(u.premium) c.prem++; else c.free++; });
+    f.innerHTML = [['all', 'All (' + c.all + ')'], ['prem', 'Premium (' + c.prem + ')'], ['free', 'Free (' + c.free + ')']].map(([k, t]) => '<button type="button" class="hl-us-chip' + (filter === k ? ' on' : '') + '" data-f="' + k + '">' + t + '</button>').join('');
+  };
+  const paint = (flashUid) => {
+    paintFilters();
+    const shown = users.map((u, i) => ({ u, i })).filter(x => filter === 'all' || (filter === 'prem' ? x.u.premium : !x.u.premium));
+    list.innerHTML = shown.length ? shown.map((x, idx) => card(x.u, x.i, idx)).join('') : (users.length ? '<div class="hl-us-empty">No students in this group.</div>' : '');
+    if(flashUid){ const el = list.querySelector('.hl-us-card[data-uid="' + (window.CSS && CSS.escape ? CSS.escape(flashUid) : flashUid) + '"]'); if(el){ el.classList.add('flash'); try{ el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }catch(e){} } }
+  };
+  const paintRecent = () => {
+    const r = hlUsRecentGet_(), box = ov.querySelector('#hlUsRecent');
+    box.innerHTML = r.length ? '<span style="font-size:11px; opacity:.65; align-self:center;">Recent:</span>' + r.map(x => '<button type="button" class="hl-us-chip" data-q="' + hlEsc(x) + '">' + hlEsc(x.length > 22 ? x.slice(0, 21) + '…' : x) + '</button>').join('') : '';
+  };
   const post = async (payload) => { const token = window.getAiAuthToken ? await window.getAiAuthToken() : ''; const res = await postJsonWithTimeout(Object.assign({ idToken: token }, payload)); return res.json(); };
   const errText = (d) => (d && d.error === 'invalid' && d.message) ? d.message : (d && d.error === 'notFound') ? 'That student was not found.' : (d && d.error === 'unavailable') ? 'The database could not be reached. Please try again.' : (d && d.error) ? hlAdminErrorText_(d) : 'Something went wrong. Please try again.';
-  ov.querySelector('#hlUsSearch').onclick = async () => {
-    const q = ov.querySelector('#hlUsQuery').value.trim();
-    if(q.length < 3){ say('Type at least 3 letters.'); return; }
-    say('Searching…'); users = []; paint();
+  const search = async () => {
+    const q = qEl.value.trim();
+    if(q.length < 3){ say('Type at least 3 letters.'); qEl.focus(); return; }
+    say('Searching…'); users = []; filter = 'all'; paintFilters();
+    list.innerHTML = '<div class="hl-us-skel"></div><div class="hl-us-skel" style="animation-delay:.15s"></div>';
     try{
       const d = await post({ action: 'adminFindUsers', query: q });
-      if(d && d.ok){ users = d.users || []; paint(); say(users.length ? users.length + ' found' + (d.more ? ' (showing the first 20; type more letters to narrow it)' : '') : 'No student found.'); }
-      else say(errText(d));
-    }catch(e){ say('Could not reach the server. Please check your connection.'); }
+      if(d && d.ok){
+        users = d.users || []; paint(); hlUsRecentAdd_(q); paintRecent();
+        say(users.length ? users.length + ' student' + (users.length === 1 ? '' : 's') + ' found' + (d.more ? ' (first 20 shown: type more letters to narrow it)' : '') : 'No student found. Check the spelling, or try the phone number.');
+        if(!users.length) list.innerHTML = '<div class="hl-us-empty">🔎<br>No student matches “' + hlEsc(q) + '”.</div>';
+      } else { list.innerHTML = ''; say(errText(d)); }
+    }catch(e){ list.innerHTML = ''; say('Could not reach the server. Please check your connection.'); }
   };
-  ov.querySelector('#hlUsQuery').addEventListener('keydown', (e) => { if(e.key === 'Enter') ov.querySelector('#hlUsSearch').click(); });
+  ov.querySelector('#hlUsSearch').onclick = search;
+  qEl.addEventListener('input', () => { clr.style.display = qEl.value ? 'block' : 'none'; });
+  clr.onclick = () => { qEl.value = ''; clr.style.display = 'none'; qEl.focus(); };
+  qEl.addEventListener('keydown', (e) => { if(e.key === 'Enter') search(); });
+  ov.querySelector('#hlUsRecent').addEventListener('click', (e) => { const c = e.target.closest('[data-q]'); if(c){ qEl.value = c.dataset.q; clr.style.display = 'block'; search(); } });
+  ov.querySelector('#hlUsFilters').addEventListener('click', (e) => { const c = e.target.closest('[data-f]'); if(c){ filter = c.dataset.f; paint(); } });
   list.addEventListener('click', async (e) => {
+    const cp = e.target.closest('button.hl-us-copy');
+    if(cp){ const u1 = users[+cp.dataset.i]; if(u1){ try{ await navigator.clipboard.writeText(u1.email); tell('Email copied: ' + u1.email); }catch(err){ tell('Could not copy. Press and hold the email to copy it.', true); } } return; }
     const db = e.target.closest('button.hl-us-det');
-    if(db){ const u0 = users[+db.dataset.i]; if(u0) hlOpenStudentDetail_(u0.uid, nu => { const k = users.findIndex(x => x.uid === nu.uid); if(k >= 0){ users[k] = Object.assign({}, users[k], nu); paint(); } }); return; }
+    if(db){ const u0 = users[+db.dataset.i]; if(u0) hlOpenStudentDetail_(u0.uid, nu => { const k = users.findIndex(x => x.uid === nu.uid); if(k >= 0){ users[k] = Object.assign({}, users[k], nu); paint(nu.uid); } }); return; }
     const b = e.target.closest('button.hl-us-btn'); if(!b) return;
     const i = +b.dataset.i, u = users[i], m = +b.dataset.m; if(!u) return;
     const revoke = (m === 0), who = (u.name || u.email) + ' (' + u.email + ')';
-    if(!(await customConfirm(revoke ? 'Remove Premium from ' + who + '?' : 'Add ' + m + ' month' + (m > 1 ? 's' : '') + ' of Premium to ' + who + '?'))) return;
-    b.disabled = true; say('Saving…');
+    if(!(await customConfirm(revoke ? 'Remove Premium from ' + who + '?\n\nThey go back to the Free plan right away.' : 'Add ' + m + ' month' + (m > 1 ? 's' : '') + ' of Premium to ' + who + '?\n\nTime already paid for is kept; the new time is added on top.'))) return;
+    const row = b.closest('.hl-us-card'); row.querySelectorAll('button').forEach(x => { x.disabled = true; }); b.textContent = 'Saving…'; say('Saving…');
     try{
       const d = await post({ action: 'adminSetPremium', uid: u.uid, mode: revoke ? 'revoke' : 'extend', months: m });
-      if(d && d.ok && d.user){ users[i] = d.user; paint(); say(revoke ? 'Premium removed.' : 'Done. Premium until ' + (d.user.premiumExpiresAt || '') + '.'); }
-      else { b.disabled = false; say(errText(d)); }
-    }catch(err){ b.disabled = false; say('Could not reach the server. Please check your connection.'); }
+      if(d && d.ok && d.user){ users[i] = d.user; paint(u.uid); say(''); tell(revoke ? '✓ Premium removed from ' + (u.name || u.email) + '.' : '✓ Done. ' + (u.name || u.email) + ' has Premium until ' + (d.user.premiumExpiresAt || '') + '.'); }
+      else { paint(); tell(errText(d), true); }
+    }catch(err){ paint(); tell('Could not reach the server. Nothing was changed. Please check your connection.', true); }
   });
   ov.querySelector('#hlUsClose').onclick = () => ov.remove();
+  ov.addEventListener('click', (e) => { if(e.target === ov) ov.remove(); });
+  paintRecent();
+  setTimeout(() => { try{ qEl.focus(); }catch(e){} }, 120);
 }
 safeOn('menuAdminUsers', 'click', () => { hlOpenAdminUsers_(); });
 // ==========================================================================================
@@ -32519,7 +32628,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v732'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v733'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 93, features: {
   'admin-security': 'Security center (Admin lock, blocked tries)',
   // v714: every owner tool in the Control Center, so the Backend check says exactly which tool is waiting for a newer backend
