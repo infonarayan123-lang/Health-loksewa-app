@@ -2628,6 +2628,44 @@ button,input,select,textarea{font-family:var(--hl-font)}
     #loginScreen.active .login-body > .field, #loginScreen.active .login-body > .start-btn{ animation:hlLoginIn .28s ease-out backwards; }
     #loginScreen.active .login-body > .field:nth-of-type(2){ animation-delay:.05s; } #loginScreen.active .login-body > .field:nth-of-type(3){ animation-delay:.1s; } #loginScreen.active .login-body > .field:nth-of-type(4){ animation-delay:.15s; } #loginScreen.active .login-body > .start-btn{ animation-delay:.2s; }
   }
+  /* ---------- Dec 2026 (v731): login page polish, exam cards, Skip all ---------- */
+  @keyframes hlLgFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+  @keyframes hlLgShake{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-7px); } 40%{ transform:translateX(6px); } 60%{ transform:translateX(-4px); } 80%{ transform:translateX(3px); } }
+  @keyframes hlLgErr{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+  @keyframes hlLgHero{ from{ opacity:0; transform:translateY(-10px) scale(.98); } to{ opacity:1; transform:none; } }
+  @keyframes hlGateIn{ from{ opacity:0; transform:translateY(12px) scale(.97); } to{ opacity:1; transform:none; } }
+  .login-body input{ transition:border-color .18s, box-shadow .18s, background .18s; }
+  .login-body input:focus{ box-shadow:0 0 0 3px rgba(13,148,136,.22); }
+  #loginSubmitBtn, #googleSignInBtn{ transition:transform .12s, box-shadow .18s, opacity .18s; }
+  #loginSubmitBtn:active:not(:disabled), #googleSignInBtn:active{ transform:scale(.975); }
+  #loginSubmitBtn:disabled{ opacity:.85; }
+  .login-error.hl-shake{ animation:hlLgShake .4s ease, hlLgErr .25s ease-out; }
+  .login-body .field.hl-bad input{ border-color:var(--wrong); box-shadow:0 0 0 3px rgba(220,38,38,.15); }
+  .hl-skipall{ display:block; width:100%; margin:16px 0 0; padding:11px; border-radius:12px; border:1.5px solid var(--line); background:transparent; color:var(--ink); font-family:var(--hl-font); font-size:13px; font-weight:700; cursor:pointer; transition:transform .12s, background .18s; }
+  .hl-skipall:active{ transform:scale(.975); }
+  .hl-skipall small{ display:block; font-weight:500; font-size:10.5px; opacity:.7; margin-top:2px; }
+  #postGateRow .exam-type-btn{ padding:14px 12px; border-radius:14px; font-size:13px; transition:transform .14s, border-color .18s, background .18s, box-shadow .18s; }
+  #postGateRow .exam-type-btn:active{ transform:scale(.96); }
+  #postGateRow .exam-type-btn.active{ box-shadow:0 4px 14px rgba(13,148,136,.25); }
+  #postGateContinueBtn.hl-gate-hidden{ display:none; }
+  @media (prefers-reduced-motion: no-preference){
+    #loginScreen.active .login-logo{ animation:hlLgFloat 3.6s ease-in-out infinite; }
+    #loginScreen.active .login-hero{ animation:hlLgHero .45s ease-out; }
+    #postGateScreen.active #postGateRow .exam-type-btn{ animation:hlGateIn .35s ease-out backwards; }
+    #postGateScreen.active #postGateRow .exam-type-btn:nth-child(2){ animation-delay:.04s; } #postGateScreen.active #postGateRow .exam-type-btn:nth-child(3){ animation-delay:.08s; } #postGateScreen.active #postGateRow .exam-type-btn:nth-child(4){ animation-delay:.12s; }
+    #postGateScreen.active #postGateRow .exam-type-btn:nth-child(5){ animation-delay:.16s; } #postGateScreen.active #postGateRow .exam-type-btn:nth-child(6){ animation-delay:.2s; } #postGateScreen.active #postGateRow .exam-type-btn:nth-child(7){ animation-delay:.24s; }
+  }
+  @media (prefers-reduced-motion: reduce){ .login-error.hl-shake{ animation:none; } }
+  /* ---------- Dec 2026 (v732): all sets at once, practice allowance note, Search on Google ---------- */
+  #setSelectList .set-card.hl-noanim{ animation:none; }
+  .hl-pracnote{ display:none; margin:0 0 12px; padding:10px 12px; border-radius:12px; font-size:12.5px; line-height:1.45; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); }
+  .hl-pracnote.show{ display:block; animation:hlGateIn .3s ease-out; }
+  .hl-pracnote.wait{ border-color:#F59E0B; background:rgba(245,158,11,.10); }
+  .hl-pracnote b{ font-weight:800; }
+  .hl-gsearch{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:10px 0 0; padding:10px 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); font-family:var(--hl-font); font-size:13px; font-weight:700; cursor:pointer; transition:transform .12s, border-color .18s; }
+  .hl-gsearch:active{ transform:scale(.975); }
+  .hl-gsearch:hover{ border-color:#4285F4; }
+  .hl-gsearch .hl-g{ font-weight:900; font-size:15px; background:linear-gradient(90deg,#4285F4,#EA4335 35%,#FBBC05 65%,#34A853); -webkit-background-clip:text; background-clip:text; color:transparent; }
   /* ---------- Dec 2026 (v655): Health Guide ---------- */
   #healthGuideContent .faq-item.open .faq-answer{ max-height:none; }
   .hg-chip{ flex:0 0 auto; padding:6px 13px; border-radius:20px; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
@@ -3093,10 +3131,10 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <div style="text-align:center; margin-bottom:22px;">
         <div style="font-size:34px; margin-bottom:8px;">🎯</div>
         <div style="font-family:var(--hl-font); font-size:19px; font-weight:700; color:var(--ink);">Which exam are you preparing for?</div>
-        <div style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">Pick 1 or 2 — you can change this later in Profile</div>
+        <div style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">Tap your exam to start — you can change it later in Profile</div>
       </div>
       <div id="postGateRow"></div>
-      <button class="start-btn" id="postGateContinueBtn" style="margin-top:22px;">Continue to Dashboard</button>
+      <button class="start-btn hl-gate-hidden" id="postGateContinueBtn" style="margin-top:22px;">Continue to Dashboard</button>
     </div>
   </div>
 
@@ -3109,6 +3147,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <div class="content-card" style="padding:6px 16px;" id="moodLevelList"></div>
       <button class="start-btn" id="moodLevelNextBtn" style="margin-top:20px;" disabled>Next</button>
       <div id="moodSkipLink" style="text-align:center; color:var(--ink-soft); font-size:11.5px; margin-top:14px; text-decoration:underline; cursor:pointer;">Skip for today</div>
+      <button type="button" class="hl-skipall" id="moodSkipAllBtn">Skip all<small>No mood or setup questions. Go straight to choosing your exam.</small></button>
     </div>
   </div>
 
@@ -3155,6 +3194,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
 
       <button class="start-btn" id="onboardingNextBtn" style="margin-top:16px;">Next</button>
       <div id="onboardingSkipLink" style="text-align:center; color:var(--ink-soft); font-size:11.5px; margin-top:14px; text-decoration:underline; cursor:pointer;">Skip for now</div>
+      <button type="button" class="hl-skipall" id="onboardingSkipAllBtn">Skip all<small>Skip every setup question and open the app.</small></button>
     </div>
   </div>
 
@@ -7854,6 +7894,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <div class="section-title" id="setSelectTitle">Sets</div>
       <p id="setSelectMarksLine" style="font-size:12.5px; color:var(--gold); font-weight:700; margin-bottom:4px; display:none;"></p>
       <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;">Each set has 50 questions. Complete a set to unlock the next one.</p>
+      <div id="setLimitNote" class="hl-pracnote" aria-live="polite"></div>
       <div id="certificateBanner"></div>
       <div id="setSelectList"></div>
     </div>
@@ -7911,6 +7952,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       </div>
       <div class="q-text" id="qText">Question text here</div>
       <div id="optionsWrap"></div>
+      <button type="button" class="hl-gsearch" id="qGoogleBtn" aria-label="Search this question on Google"><span class="hl-g">G</span> Search this question on Google</button>
       <div id="examModeHint" style="display:none;">Test mode: answers and full explanations are shown at the end.</div>
       <button class="calc-btn" id="idkBtn" style="display:none; margin-top:4px; background:var(--panel); color:var(--ink-soft); border:1.5px dashed var(--line); font-size:12.5px;">I Don't Know</button>
       <div class="feedback" id="feedbackBox"></div>
@@ -8309,28 +8351,44 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
     return { problems };
   };
 
-  function showLoginError(msg){
+  function showLoginError(msg, fieldIds){   // v731: the box slides in and shakes once; the wrong field is outlined and focused
     const errBox = document.getElementById('loginError');
     errBox.textContent = msg;
     errBox.style.display = 'block';
+    errBox.classList.remove('hl-shake'); void errBox.offsetWidth; errBox.classList.add('hl-shake');
+    try{ document.querySelectorAll('#loginScreen .field.hl-bad').forEach(f => f.classList.remove('hl-bad')); }catch(e){}
+    try{
+      (fieldIds || []).forEach((id, i) => { const el = document.getElementById(id); if(!el) return; const f = el.closest('.field'); if(f) f.classList.add('hl-bad'); if(i === 0) el.focus(); });
+    }catch(e){}
   }
   function clearLoginError(){
     document.getElementById('loginError').style.display = 'none';
+    try{ document.querySelectorAll('#loginScreen .field.hl-bad').forEach(f => f.classList.remove('hl-bad')); }catch(e){}
+  }
+  function friendlyErrorFields(err){   // which box to point at
+    const code = err && err.code ? err.code : '';
+    if(code.includes('invalid-email') || code.includes('email-already-in-use')) return ['loginEmail'];
+    if(code.includes('weak-password')) return ['loginPassword'];
+    if(code.includes('user-not-found') || code.includes('wrong-password') || code.includes('invalid-credential')) return ['loginPassword'];
+    return [];
   }
   function friendlyError(err){
     const code = err && err.code ? err.code : '';
-    if(code.includes('email-already-in-use')) return 'An account with this email already exists — try logging in instead.';
-    if(code.includes('invalid-email')) return 'Please enter a valid email address.';
-    if(code.includes('weak-password')) return 'Password should be at least 6 characters.';
-    if(code.includes('user-not-found') || code.includes('wrong-password') || code.includes('invalid-credential')) return 'Incorrect email or password.';
-    if(code.includes('account-exists-with-different-credential')) return 'An account already exists with this email using a different sign-in method — try logging in with your password instead.';
-    if(code.includes('network-request-failed')) return 'No internet. Please check your data or Wi-Fi and try again.';
-    if(code.includes('too-many-requests')) return 'Too many tries. Please wait a few minutes, or use Forgot Password, then try again.';
+    if(code.includes('email-already-in-use')) return 'This email already has an account. Tap "Login" below (or "Forgot Password?" if you do not remember it).';
+    if(code.includes('invalid-email')) return 'This email does not look right. Check it, for example: name@gmail.com';
+    if(code.includes('weak-password')) return 'This password is too short. Use at least 6 letters or numbers.';
+    if(code.includes('missing-password')) return 'Please type your password.';
+    if(code.includes('user-not-found') || code.includes('wrong-password') || code.includes('invalid-credential')) return 'The email or password is not correct. Check both and try again. New here? Tap "Register now". Forgot it? Tap "Forgot Password?".';
+    if(code.includes('account-exists-with-different-credential')) return 'This email already uses another way to sign in. Try "Sign in with Google", or log in with your password.';
+    if(code.includes('network-request-failed')) return 'No internet. Please turn on mobile data or Wi-Fi and try again.';
+    if(code.includes('too-many-requests')) return 'Too many tries. Please wait a few minutes, or tap "Forgot Password?", then try again.';
     if(code.includes('user-disabled')) return 'This account has been blocked. Please contact us from the About page.';
+    if(code.includes('operation-not-allowed')) return 'This sign-in method is not turned on yet. Please use another way or contact us.';
     if(code.includes('popup-blocked')) return 'Your browser blocked the Google window. Allow pop-ups for this site and try again.';
     if(code.includes('popup-closed-by-user')) return '';
     if(code.includes('cancelled-popup-request') || code.includes('redirect-cancelled-by-user')) return ''; // user simply backed out — not a real error, nothing to show
-    return 'Something went wrong. Please try again.';
+    if(code.includes('internal-error') || code.includes('timeout')) return 'The server is slow right now. Please wait a moment and try again.';
+    return 'Something went wrong. Please try again. If it keeps happening, close the app and open it again.';
   }
 
   function paintUserInfo(name, email){
@@ -8390,13 +8448,8 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
 
       // Safety net: if this account has no displayName saved (e.g. registered
       // before the Full Name field existed), check our own Firestore profile record.
-      if(!name){
-        try{
-          const snap = await getDoc(doc(db, 'users', user.uid));
-          if(snap.exists() && snap.data().fullName){
-            name = snap.data().fullName;
-          }
-        }catch(e){}
+      if(!name){   // v731: do not wait for this lookup: show the email now, the saved name replaces it the moment it arrives
+        getDoc(doc(db, 'users', user.uid)).then(snap => { if(snap.exists() && snap.data().fullName && window.currentUser === user) paintUserInfo(snap.data().fullName, user.email); }).catch(() => {});
       }
       if(!name) name = user.email || 'Student';
 
@@ -8418,9 +8471,8 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
         const openDay = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kathmandu' });   // yyyy-MM-dd
         const openKey = (typeof uk === 'function') ? uk('hl_last_open_day') : 'hl_last_open_day';
         let lastOpenDay = ''; try{ lastOpenDay = localStorage.getItem(openKey) || ''; }catch(e2){}
-        if(lastOpenDay !== openDay){
-          await setDoc(doc(db, 'users', user.uid), { lastAppOpenDate: openDay }, { merge: true });
-          try{ localStorage.setItem(openKey, openDay); }catch(e3){}   // only after the write worked, so a failure is tried again at the next open
+        if(lastOpenDay !== openDay){   // v731: saved in the background, the student does not wait for it
+          setDoc(doc(db, 'users', user.uid), { lastAppOpenDate: openDay }, { merge: true }).then(() => { try{ localStorage.setItem(openKey, openDay); }catch(e3){} }).catch(() => {});   // only after the write worked, so a failure is tried again at the next open
         }
       }catch(e){}
       // ---- end last-open-day ----
@@ -8436,6 +8488,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       window.showScreen(window.moodCheckinScreen || window.postGateScreen);
       if(window.initMoodCheckin) window.initMoodCheckin();
       if(window.renderPostPickerInto) window.renderPostPickerInto('postGateRow');
+      try{ if(hlSkipExtras_() && getSelectedPosts().length > 0) hlGoAfterExam_(); }catch(e){}   // v731: Skip all + exam already chosen: no questions at all
       if(window.renderHomePremiumBanner) window.renderHomePremiumBanner();
       if(window.checkForEsewaReturnAndActivate) window.checkForEsewaReturnAndActivate();
       if(window.hlRetryPendingEsewa_) window.hlRetryPendingEsewa_();
@@ -9365,10 +9418,9 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
     const password = document.getElementById('loginPassword').value;
     document.getElementById('loginEmail').value = email;
 
-    if(!email || !password){
-      showLoginError('Please enter both email and password.');
-      return;
-    }
+    if(!email && !password){ showLoginError('Please type your email and password.', ['loginEmail']); return; }
+    if(!email){ showLoginError('Please type your email.', ['loginEmail']); return; }
+    if(!password){ showLoginError('Please type your password.', ['loginPassword']); return; }
 
     let fullName = '', phone = '', confirmPassword = '';
     if(isRegisterMode){
@@ -9377,22 +9429,22 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       confirmPassword = document.getElementById('loginConfirmPassword').value;
 
       if(!fullName){
-        showLoginError('Please enter your full name.');
+        showLoginError('Please type your full name.', ['loginFullName']);
         return;
       }
       const hlTypo = { 'gmial.com':'gmail.com', 'gmai.com':'gmail.com', 'gamil.com':'gmail.com', 'gmail.con':'gmail.com', 'gmail.co':'gmail.com', 'gmail.comm':'gmail.com', 'yahho.com':'yahoo.com', 'yaho.com':'yahoo.com', 'hotmial.com':'hotmail.com', 'outlok.com':'outlook.com' }[email.split('@')[1] || ''];
-      if(hlTypo){ showLoginError('Is your email spelled correctly? Did you mean ' + email.split('@')[0] + '@' + hlTypo + ' ?'); return; }
+      if(hlTypo){ showLoginError('Is your email spelled correctly? Did you mean ' + email.split('@')[0] + '@' + hlTypo + ' ?', ['loginEmail']); return; }
       const phoneMsg = hlPhoneProblem_(phone);   // the phone number is OPTIONAL: empty is fine; if typed it must be 7 to 15 digits
       if(phoneMsg){
-        showLoginError(phoneMsg);
+        showLoginError(phoneMsg, ['loginPhone']);
         return;
       }
       if(password.length < 6){
-        showLoginError('Password should be at least 6 characters.');
+        showLoginError('This password is too short. Use at least 6 letters or numbers.', ['loginPassword']);
         return;
       }
       if(password !== confirmPassword){
-        showLoginError('Passwords do not match.');
+        showLoginError('The two passwords are not the same. Type the same password in both boxes.', ['loginConfirmPassword']);
         return;
       }
     }
@@ -9427,7 +9479,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       }
       try{ localStorage.setItem('hl_last_email', email); }catch(eMem){}
     }catch(err){
-      showLoginError(friendlyError(err));
+      showLoginError(friendlyError(err), friendlyErrorFields(err));
     }finally{
       btn.disabled = false;
       btn.textContent = isRegisterMode ? 'Register' : 'Login';
@@ -10703,6 +10755,7 @@ safeOn('cardCurrent', 'click', () => {
 safeOn('cardRapidFire', 'click', () => {
   showScreen(rapidFireScreen);
   renderRapidFireModes();
+  try{ hlRfPrefetch_(rapidFireDefaultPost()); }catch(e){}   // v730: questions start loading now
 });
 safeOn('cardHandbookHome', 'click', () => {
   showScreen(studyResourcesScreen);
@@ -16933,7 +16986,7 @@ PER_ACCOUNT_STORAGE_KEYS = [
   'hl_water_log','hl_wrong_questions','hl_bp_log','hl_glucose_log','hl_gratitude_log',
   'hl_habit_log','hl_hr_log','hl_sleep_log','hl_spo2_log','hl_last_known_rank_month_overall',
   'hl_last_known_rank_week_overall','hl_selected_posts','hl_exam_type',
-  'hl_onboarding_done','hl_onboarding_answers',
+  'hl_onboarding_done','hl_onboarding_answers','hl_skip_extras','hl_prac_log','hl_prac_block',
 ];
 }catch(err){ PER_ACCOUNT_STORAGE_KEYS = undefined; if(window.showDebugError) showDebugError("A required setting (" + "PER_ACCOUNT_STORAGE_KEYS" + ") failed to initialize.\n\nReal error: " + (err && err.message ? err.message : String(err))); }
 function uk(baseKey){
@@ -17093,6 +17146,106 @@ function mergeGuestDataIntoAccount(){
 // a loading screen stuck forever with no error ever thrown — the exact "nothing happens, nothing
 // shows, can't open" symptom that's much harder to diagnose than an actual error message. This
 // makes a stall fail loudly and clearly after a reasonable wait instead of hanging silently. ----
+// ---------- v732: PRACTICE ALLOWANCE. The SERVER decides (backend v95). This copy only shows the note, saves a wasted request and remembers a "rest" the server asked for. ----------
+// Premium 5 sets then 1 hour; free trial 5 sets then 5 hours; free after the trial 1 set then 24 hours. Rapid Fire: Premium unlimited, trial 5 rounds then 5 hours, free 2 rounds then 24 hours.
+var HL_PRAC_RULES_ = { sets: { trial: { n: 5, hours: 5 }, premium: { n: 5, hours: 1 }, free: { n: 1, hours: 24 } }, rapid: { trial: { n: 5, hours: 5 }, premium: null, free: { n: 2, hours: 24 } } };
+async function hlPracTier_(){
+  try{ if(hlIsOwnerRaw_()) return 'owner'; }catch(e){}
+  let st = null; try{ st = window.getAccessStatus ? await window.getAccessStatus() : null; }catch(e){}
+  if(!st) return 'free';
+  return st.source === 'paid' ? 'premium' : (st.source === 'trial' ? 'trial' : 'free');
+}
+function hlPracLoad_(){
+  const now = Date.now(); let a = [];
+  try{ a = JSON.parse(localStorage.getItem(uk('hl_prac_log')) || '[]'); }catch(e){ a = []; }
+  if(!Array.isArray(a)) a = [];
+  return a.filter(e => e && typeof e.k === 'string' && typeof e.key === 'string' && isFinite(e.t) && now - e.t < 86400000);
+}
+function hlPracRecord_(kind, key){
+  try{ const a = hlPracLoad_(); a.push({ k: kind, key: String(key), t: Date.now() }); localStorage.setItem(uk('hl_prac_log'), JSON.stringify(a.slice(-24))); }catch(e){}
+}
+function hlPracBlockGet_(kind, tier){
+  try{ const b = JSON.parse(localStorage.getItem(uk('hl_prac_block')) || '{}'); const x = b && b[kind]; if(x && x.tier === tier && x.until > Date.now()) return x.until; }catch(e){}
+  return 0;
+}
+function hlPracBlockSet_(kind, tier, waitMs){
+  try{ const b = JSON.parse(localStorage.getItem(uk('hl_prac_block')) || '{}') || {}; b[kind] = { tier: tier, until: Date.now() + Math.max(60000, Number(waitMs) || 0) }; localStorage.setItem(uk('hl_prac_block'), JSON.stringify(b)); }catch(e){}
+}
+// Pure check (saves nothing). kind 'sets' | 'rapid'; returns { allowed, waitMs, used, n, hours, unlimited }
+function hlPracDecide_(kind, key, tier){
+  const rule = (HL_PRAC_RULES_[kind] || {})[tier];
+  if(tier === 'owner' || !rule) return { allowed: true, waitMs: 0, used: 0, n: 0, hours: 0, unlimited: true };
+  const now = Date.now(), win = rule.hours * 3600000, seen = {}, list = [];
+  hlPracLoad_().filter(e => e.k === kind && now - e.t < win).forEach(e => { if(!seen[e.key]){ seen[e.key] = e; list.push(e); } });
+  if(seen[String(key)]) return { allowed: true, waitMs: 0, used: list.length, n: rule.n, hours: rule.hours };
+  const until = hlPracBlockGet_(kind, tier);
+  if(until) return { allowed: false, waitMs: until - now, used: rule.n, n: rule.n, hours: rule.hours };
+  if(list.length >= rule.n){
+    list.sort((a, b) => a.t - b.t);
+    return { allowed: false, waitMs: Math.max(60000, list[list.length - rule.n].t + win - now), used: list.length, n: rule.n, hours: rule.hours };
+  }
+  return { allowed: true, waitMs: 0, used: list.length, n: rule.n, hours: rule.hours };
+}
+function hlPracFmt_(ms){
+  const m = Math.max(1, Math.ceil(ms / 60000));
+  if(m < 60) return m + ' min';
+  const hh = Math.floor(m / 60), mm = m % 60;
+  return hh + ' h' + (mm ? ' ' + mm + ' min' : '');
+}
+async function hlPracShowLimit_(info){
+  try{ hideQuizLoading(); }catch(e){}
+  const now = Date.now();
+  if(window.__hlPracShownAt && now - window.__hlPracShownAt < 4000) return;   // several requests can fail together: say it once
+  window.__hlPracShownAt = now;
+  const tier = info.tier || await hlPracTier_();
+  const what = info.kind === 'rapid' ? 'Rapid Fire rounds' : 'sets';
+  const one = info.kind === 'rapid' ? 'round' : 'set';
+  const wait = hlPracFmt_(info.waitMs != null ? info.waitMs : (Number(info.minutes) || 60) * 60000);
+  const n = info.n || 1, hrs = info.hours || 24;
+  try{ hlPracBlockSet_(info.kind || 'sets', tier, info.waitMs != null ? info.waitMs : (Number(info.minutes) || 60) * 60000); }catch(e){}
+  if(tier === 'premium'){
+    alert('Practice break. You have used your ' + n + ' ' + what + '. Your next ' + one + ' opens in ' + wait + '.\n\nThis short rest keeps the question bank safe and the app fast for everyone. Use the time to revise your notes or Bookmarks.');
+    return;
+  }
+  const msg = tier === 'trial'
+    ? 'Practice break. In the free trial you can open ' + n + ' ' + what + ', then rest ' + hrs + ' hours. Your next ' + one + ' opens in ' + wait + '.\n\nPremium gives 5 sets every hour and unlimited Rapid Fire. See Premium plans?'
+    : 'Practice limit reached. Free students can open ' + n + ' ' + one + (n === 1 ? '' : 's') + ' every ' + hrs + ' hours. Your next ' + one + ' opens in ' + wait + '.\n\nPremium gives 5 sets every hour and unlimited Rapid Fire. See Premium plans?';
+  if(await showPremiumLockModal(msg)){
+    try{ premiumBackTarget = document.querySelector('.screen.active') ? window[document.querySelector('.screen.active').id] : homeScreen; }catch(e){}
+    showScreen(upgradeScreen); renderPremiumStatus();
+  }
+}
+async function hlPracNote_(){   // the note above the list of sets
+  const box = document.getElementById('setLimitNote'); if(!box) return;
+  try{
+    const tier = await hlPracTier_(); const rule = (HL_PRAC_RULES_.sets || {})[tier];
+    if(tier === 'owner' || !rule){ box.className = 'hl-pracnote'; box.textContent = ''; return; }
+    const d = hlPracDecide_('sets', '__none__', tier);
+    if(!d.allowed){ box.className = 'hl-pracnote show wait'; box.innerHTML = '⏳ <b>Practice break.</b> Your next set opens in <b>' + hlEsc(hlPracFmt_(d.waitMs)) + '</b>. ' + (tier === 'premium' ? '' : 'Premium gives 5 sets every hour.'); return; }
+    const left = Math.max(0, rule.n - d.used);
+    box.className = 'hl-pracnote show';
+    box.innerHTML = '📚 <b>' + left + ' of ' + rule.n + ' set' + (rule.n === 1 ? '' : 's') + ' left</b> in this ' + rule.hours + '-hour window' + (tier === 'trial' ? ' (free trial)' : (tier === 'free' ? ' (free plan)' : '')) + '. Opening the same set again does not use another one.';
+  }catch(e){ box.className = 'hl-pracnote'; }
+}
+// Rapid Fire: Premium and the owner are never limited. Everybody else asks the server when a round really starts (the questions are loaded ahead of time, so the question request cannot count it).
+async function hlRfGate_(mode, post){
+  if(['quick', 'daily', 'weak', 'random', 'concept', 'topic'].indexOf(mode) === -1) return true;   // mistakes and revision use questions already on the phone
+  const tier = await hlPracTier_();
+  if(tier === 'owner' || tier === 'premium') return true;
+  const key = mode + '#' + post + '#' + Date.now() + Math.random().toString(36).slice(2, 6);
+  const d = hlPracDecide_('rapid', key, tier);
+  if(!d.allowed){ await hlPracShowLimit_({ kind: 'rapid', tier: tier, waitMs: d.waitMs, n: d.n, hours: d.hours }); return false; }
+  try{
+    const token = window.getAiAuthToken ? await window.getAiAuthToken() : '';
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 12000);
+    const res = await fetch(SHEET_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'practiceStart', idToken: token, kind: 'rapid', key: key, consume: true }), signal: ctl.signal });
+    clearTimeout(tm);
+    const j = await res.json();
+    if(j && j.error === 'practiceLimit'){ await hlPracShowLimit_({ kind: 'rapid', tier: j.tier || tier, waitMs: j.waitMs, n: j.n, hours: j.hours }); return false; }
+    if(j && j.ok) hlPracRecord_('rapid', key);
+  }catch(e){}   // the server cannot be reached right now: let the round start
+  return true;
+}
 function fetchWithTimeout(url, timeoutMs = 35000){
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -17132,6 +17285,7 @@ async function hlContentFetch_(url, init){
   let data = null;
   try{ data = await res.clone().json(); }catch(e){ return res; }
   if(data && !Array.isArray(data) && typeof data.error === 'string'){
+    if(data.error === 'practiceLimit'){ hlPracShowLimit_({ kind: data.kind || 'sets', tier: data.tier, waitMs: data.waitMs, minutes: data.minutes, n: data.n, hours: data.hours }); const pe = new Error('Practice limit reached.'); pe.hlRefusal = true; pe.hlPractice = data; throw pe; }
     if(data.error === 'rateLimited') hlRefuse_('You have loaded a lot of questions in a short time. Please wait ' + hlWaitText_(data.minutes) + ' and try again.');
     if(data.error === 'loginRequired') hlRefuse_('Please close the app completely and open it again, then try once more.');
     throw new Error('Could not load the questions right now. Please try again.');
@@ -17228,7 +17382,16 @@ function saveMoodEntry(entry){
 let moodDraft = { level:null, emotions:[], causes:[], note:'' };
 let moodFlowFromHome = false; // true when triggered from Home's "+ Check In", not the daily gate
 
+// v731: "Skip all". Skips the mood check-in, the setup questions and (later) the exam question once an exam is chosen. Home still has the mood button and Profile still has Study preferences.
+function hlSkipExtras_(){ try{ return localStorage.getItem(uk('hl_skip_extras')) === '1'; }catch(e){ return false; } }
+function hlSetSkipExtras_(){ try{ localStorage.setItem(uk('hl_skip_extras'), '1'); localStorage.setItem(uk('hl_onboarding_done'), '1'); localStorage.setItem(uk('hl_mood_last_shown'), todayISO()); }catch(e){} }
+function hlGoAfterExam_(){ let done = false; try{ done = localStorage.getItem(uk('hl_onboarding_done')) === '1'; }catch(e){} if(done) checkAndShowHealthDayStartupCard(); else startOnboardingWizard(); }
 function initMoodCheckin(){
+  if(hlSkipExtras_()){
+    showScreen(postGateScreen);
+    if(window.renderPostPickerInto) window.renderPostPickerInto('postGateRow');
+    return;
+  }
   if(!hlHasHealthConsent_()){
     // No mood/health consent: skip the daily mood check-in entirely
     showScreen(postGateScreen);
@@ -17639,6 +17802,8 @@ function finishMoodCheckin(){
   }
 }
 safeOn('moodSkipLink', 'click', finishMoodCheckin);
+safeOn('moodSkipAllBtn', 'click', () => { hlSetSkipExtras_(); finishMoodCheckin(); });   // v731
+safeOn('onboardingSkipAllBtn', 'click', () => { hlSetSkipExtras_(); if(onboardingEditMode){ showScreen(profileScreen); } else { checkAndShowHealthDayStartupCard(); } });   // v731
 safeOn('moodEmotionsSkipLink', 'click', finishMoodCheckin);
 safeOn('moodCausesSkipLink', 'click', finishMoodCheckin);
 
@@ -22092,7 +22257,7 @@ async function hlOffRun_(rows){
     for(let n = 1; n <= r.sets; n++){
       if(hlOff_.stop) break outer; note.textContent = r.name + ' — ' + n + ' / ' + r.sets + '  (' + (done + 1) + ' / ' + total + ')';
       let pool = null;
-      for(let t = 0; t < 2 && !pool; t++){ try{ const res = await fetchWithTimeout(`${SHEET_API_URL}?action=setQuestions&subject=${encodeURIComponent(r.name)}&setNumber=${n}&setSize=${SET_SIZE}&post=${hlOff_.post}`), j = await res.json(); if(Array.isArray(j) && j.length) pool = j; else break; }catch(e){ if(e && e.hlRefusal){ fail = 'limit'; break; } await new Promise(q => setTimeout(q, 800)); } }
+      for(let t = 0; t < 2 && !pool; t++){ try{ const res = await fetchWithTimeout(`${SHEET_API_URL}?action=setQuestions&subject=${encodeURIComponent(r.name)}&setNumber=${n}&setSize=${SET_SIZE}&post=${hlOff_.post}&use=offline`), j = await res.json(); if(Array.isArray(j) && j.length) pool = j; else break; }catch(e){ if(e && e.hlRefusal){ fail = 'limit'; break; } await new Promise(q => setTimeout(q, 800)); } }
       if(fail === 'limit') break outer;
       if(!pool){ if(n > Math.ceil(r.count / SET_SIZE)) break; fail = 'net'; break outer; }
       try{ await hlOffPut_(hlOffKey_(hlOff_.post, r.name, n), { t: Date.now(), b: JSON.stringify(pool).length, q: pool }); }catch(e){ fail = 'space'; break outer; }
@@ -24953,6 +25118,10 @@ function getSelectedPosts(){
     const raw = localStorage.getItem(uk('hl_selected_posts'));
     if(raw){
       const arr = JSON.parse(raw);
+      if(Array.isArray(arr) && arr.length > 1){   // v729: only ONE exam per student; an older choice of two keeps the first one
+        const one = [String(arr[0])]; try{ localStorage.setItem(uk('hl_selected_posts'), JSON.stringify(one)); }catch(e){}
+        return one;
+      }
       return Array.isArray(arr) ? arr : [];
     }
     // Migrate the old single-select preference, if present, so existing users don't lose it
@@ -24982,19 +25151,15 @@ function renderPostPickerInto(containerId){
   `).join('');
   container.querySelectorAll('.exam-type-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      let current = getSelectedPosts();
       const key = btn.dataset.exam;
-      if(current.includes(key)){
-        current = current.filter(k => k !== key);
-      } else {
-        if(current.length >= 2){
-          alert('You can only pick 2 — remove one first.');
-          return;
-        }
-        current.push(key);
-      }
+      const current = [key];   // v729: choosing an exam REPLACES the old one (one exam per student); tapping the chosen one again changes nothing
       setSelectedPosts(current);
       if(window.saveExamTypePreference) window.saveExamTypePreference(current);
+      if(containerId === 'postGateRow'){   // v731: on the first screen, tapping your exam is enough: it opens the app (no Continue button)
+        container.querySelectorAll('.exam-type-btn').forEach(b => b.classList.toggle('active', b.dataset.exam === key));
+        setTimeout(() => { if(document.getElementById('postGateScreen').classList.contains('active')) hlGoAfterExam_(); }, 260);
+        return;
+      }
       // Re-render everywhere this picker appears so Profile and the Gate screen stay in sync
       renderPostPickerInto('examTypeRow');
       renderPostPickerInto('postGateRow');
@@ -25550,16 +25715,10 @@ safeOn('focusCancelBtn', 'click', async () => {
 safeOn('postGateContinueBtn', 'click', () => {
   const selected = getSelectedPosts();
   if(selected.length === 0){
-    alert('Please select at least 1 exam to continue.');
+    alert('Please choose your exam to continue.');
     return;
   }
-  let onboardingDone = false;
-  try{ onboardingDone = localStorage.getItem(uk('hl_onboarding_done')) === '1'; }catch(e){}
-  if(onboardingDone){
-    checkAndShowHealthDayStartupCard();
-  } else {
-    startOnboardingWizard();
-  }
+  hlGoAfterExam_();
 });
 
 // ---------- High Contrast Mode (accessibility) ----------
@@ -28700,6 +28859,7 @@ function renderMockPosts(){
       }
     });
   });
+  try{ posts.forEach(p => { if(p && p.ready) hlPostCounts_(p.key); }); }catch(e){}   // v730: warm the subject counts now, so tapping an exam does not wait for them
 }
 
 // Small reusable loading overlay — shown while Mock Test / a Set's questions load from the
@@ -28836,30 +28996,27 @@ function hideQuizLoading(){
 }
 
 async function startMockTest(post){
-  if(window.checkAndIncrementMockTestUsage){
-    const usage = await window.checkAndIncrementMockTestUsage();
-    if(!usage.allowed){
-      if(await showPremiumLockModal('You\'ve used your free Mock Test for this week. Upgrade to Premium for unlimited Mock Tests?')){
-        premiumBackTarget = mockPostScreen;
-        showScreen(upgradeScreen);
-        renderPremiumStatus();
-      }
-      return;
-    }
-  }
+  // v730: FAST START. The questions are asked from the server at once (the server itself checks the login and the free-use limit and counts the use),
+  // while the "read carefully" reminder is on screen. Before, the app waited for a look-only limit check, then the reminder, and only then asked for the questions.
+  const reqP = (async () => {
+    try{
+      const res = await postJsonWithTimeout({
+        action: 'mockTestQuestions',
+        idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''),
+        count: post.questionCount,
+        post: post.key
+      });
+      return { res };
+    }catch(err){ return { err }; }
+  })();
   await showReadCarefullyReminder();
   currentSetInfo = null;
   mockTestActive = true;
   showQuizLoading('Please wait, loading your Mock Test… this may take a moment.');
   try{
-    // Secure request: the backend checks the login token and counts this Mock Test in the same
-    // step that sends the questions (the questions are exactly what 'random' gave before).
-    const res = await postJsonWithTimeout({
-      action: 'mockTestQuestions',
-      idToken: (window.getAiAuthToken ? await window.getAiAuthToken() : ''),
-      count: post.questionCount,
-      post: post.key
-    });
+    const got = await reqP;
+    if(got.err) throw got.err;
+    const res = got.res;
     const pool = await res.json();
 
     if(!Array.isArray(pool)){
@@ -29067,6 +29224,15 @@ async function startPastQuestionPaper(paperName){
 // A post/subject not listed here (PHO, BPH License, General Awareness/Public Management-less
 // posts, etc.) simply shows no bracket — nothing is guessed.
 
+// v732: how many questions does this subject have? Remembered from the subject list (already loaded one screen earlier) or from the last visit, so ALL sets can be drawn at once.
+function hlSetCountKnown_(post, subjectName){
+  try{
+    const c = HL_POST_COUNTS_[post];
+    if(c && Array.isArray(c.list)){ const m = c.list.find(f => f && f.name === subjectName); if(m && Number(m.count) > 0) return Number(m.count); }
+  }catch(e){}
+  try{ const v = Number(localStorage.getItem('hl_setcount_' + post + '_' + subjectName)); if(v > 0) return v; }catch(e){}
+  return 0;
+}
 function openSetSelect(subjectName){
   selectedSubject = subjectName === 'All Subjects (Mixed)' ? '__ALL__' : subjectName;
   document.getElementById('setSelectTitle').textContent = subjectName;
@@ -29085,20 +29251,30 @@ function openSetSelect(subjectName){
   const pKey = progressKey(selectedSubject);
   const completedSets = (p[pKey] && p[pKey].completed) || [];
   const knownMaxSet = Math.max(1, ...completedSets.map(n => n + 1)); // show one set beyond your furthest progress
+  const post0 = currentMcqPost, known = hlSetCountKnown_(post0, subjectName);
 
-  renderSetList(knownMaxSet, null); // null totalSets = still checking for more, in background
+  window.__hlSetSig = '';
+  if(known > 0) renderSetList(Math.max(1, Math.ceil(known / SET_SIZE)), known, true);   // v732: every set appears at once, one after another
+  else renderSetList(knownMaxSet, null, true);   // not known yet: as before, refined in the background
+  try{ hlPracNote_(); }catch(e){}
   showScreen(setSelectScreen);
 
   // Background check — does NOT block the screen above, just quietly refines it if more sets exist
   fetch(`${SHEET_API_URL}?action=subjects&post=${currentMcqPost}`).then(r => r.json()).then(fresh => {
+    if(currentMcqPost !== post0) return;
     const match = fresh.find(f => f.name === subjectName);
     const count = match ? match.count : 0;
+    try{ if(count > 0) localStorage.setItem('hl_setcount_' + post0 + '_' + subjectName, String(count)); }catch(e){}
     const totalSets = Math.max(1, Math.ceil(count / SET_SIZE));
-    renderSetList(totalSets, count);
+    renderSetList(totalSets, count, false);
   }).catch(() => {});
 }
 
-function renderSetList(totalSets, exactCount){
+function renderSetList(totalSets, exactCount, animate){
+  const sig = selectedSubject + '|' + totalSets + '|' + exactCount + '|' + (currentMcqPost || '');
+  if(window.__hlSetSig === sig && animate === false) return;   // v732: nothing changed: no flicker, no second animation
+  const wasShown = !!window.__hlSetSig && animate === false;
+  window.__hlSetSig = sig;
   let html = '';
   for(let i = 1; i <= totalSets; i++){
     const unlocked = isSetUnlocked(selectedSubject, i);
@@ -29109,7 +29285,7 @@ function renderSetList(totalSets, exactCount){
       ? `${Math.min(SET_SIZE, exactCount - (i-1)*SET_SIZE)} questions`
       : `up to ${SET_SIZE} questions`;
     html += `
-      <div class="set-card ${cls}" data-set="${i}" data-unlocked="${unlocked}">
+      <div class="set-card ${cls}${wasShown ? ' hl-noanim' : ''}" data-set="${i}" data-unlocked="${unlocked}" style="animation-delay:${Math.min(i - 1, 24) * 55}ms">
         <div class="set-icon">${i}</div>
         <div class="set-text">
           <h4>Set ${i}</h4>
@@ -29237,6 +29413,7 @@ async function downloadSetAsPdf(subject, setNumber){
 
     pdf.save(`${subject}-Set-${setNumber}.pdf`);
   }catch(err){
+    if(err && err.hlPractice) return;   // v732: practice break message already shown
     alert('Could not generate the PDF. Please check your internet connection and try again.');
   }
 }
@@ -29321,6 +29498,11 @@ function generateCertificate(subject, totalSets){
 // ---------- Start a specific Set (fixed 50 questions, stable order per set) ----------
 // This is the ONE moment a network fetch is genuinely unavoidable — we need real questions.
 async function startSet(subject, setNumber, totalSets){
+  const pracKey = subject + '#' + setNumber + '#' + (currentMcqPost || '');   // v732: practice allowance (same key shape as the server)
+  try{
+    const pt = await hlPracTier_();
+    if(pt !== 'owner'){ const pdn = hlPracDecide_('sets', pracKey, pt); if(!pdn.allowed){ await hlPracShowLimit_({ kind: 'sets', tier: pt, waitMs: pdn.waitMs, n: pdn.n, hours: pdn.hours }); return; } }
+  }catch(e){}
   await showReadCarefullyReminder();
   const cacheKey = 'hl_set_cache_' + progressKey(subject) + '_' + setNumber;
   showQuizLoading('Loading your questions…');
@@ -29346,10 +29528,12 @@ async function startSet(subject, setNumber, totalSets){
     }
 
     try{ localStorage.setItem(cacheKey, JSON.stringify(pool)); }catch(e){}
+    try{ hlPracRecord_('sets', pracKey); }catch(e){}   // v732
     hideQuizLoading();
     pool = shuffle([...pool]); // vary display order each attempt
     launchQuiz(pool, subject, setNumber, totalSets);
   }catch(err){
+    if(err && err.hlPractice){ hideQuizLoading(); return; }   // v732: practice break: the message is already on screen; no saved copy is used to get around it
     // Network failed or we're offline — try the cached copy from a previous successful load
     let cachedPool = null;
     try{ cachedPool = JSON.parse(localStorage.getItem(cacheKey) || 'null'); }catch(e){}
@@ -30747,6 +30931,29 @@ function renderRapidFireModes(){
     card.addEventListener('click', () => openRapidFireSetup(card.dataset.mode));
   });
 }
+// v730: FAST START for Rapid Fire. As soon as the student opens Rapid Fire (and again on the setup screen) the questions are fetched in the background and kept in memory for 4 minutes.
+// Pressing Start then uses them at once. If they are not there (or not enough), it asks the server exactly as before.
+const HL_RF_PRE_ = {};
+function hlRfPrefetch_(post){
+  try{
+    const cur = HL_RF_PRE_[post]; if(cur && Date.now() - cur.t < 240000) return cur.p;
+    const need = Math.min(100, Math.max(10, Math.round((Math.max.apply(null, RAPID_FIRE_TIME_PRESETS) * 60) / hlRapidPace_(post))));
+    const p = fetchWithTimeout(`${SHEET_API_URL}?action=random&count=${need}&post=${encodeURIComponent(post)}`).then(r => r.json()).then(list => {
+      if(Array.isArray(list) && list.length){ HL_RF_PRE_[post] = { t: Date.now(), list, p }; return list; }
+      delete HL_RF_PRE_[post]; return null;
+    }).catch(() => { delete HL_RF_PRE_[post]; return null; });
+    HL_RF_PRE_[post] = { t: Date.now(), list: null, p };
+    return p;
+  }catch(e){ return null; }
+}
+async function hlRfTakePre_(post, count){
+  try{
+    const cur = HL_RF_PRE_[post]; if(!cur || Date.now() - cur.t >= 240000) return null;
+    const list = cur.list || await cur.p;
+    if(Array.isArray(list) && list.length >= count){ delete HL_RF_PRE_[post]; return list.slice().sort(() => Math.random() - 0.5).slice(0, count); }
+  }catch(e){}
+  return null;
+}
 function rapidFireDefaultPost(){
   const selected = getSelectedPosts();
   return selected.length > 0 ? selected[0] : (currentMcqPost || 'pho');
@@ -30804,6 +31011,7 @@ function openRapidFireSetup(modeKey){
   }
   updateRapidFirePreview();
   showScreen(rapidFireSetupScreen);
+  if(modeKey === 'quick' || modeKey === 'daily'){ try{ hlRfPrefetch_(rapidFireDefaultPost()); }catch(e){} }   // v730
 }
 safeOn('rapidFireCustomTime', 'input', (e) => {
   const val = parseInt(e.target.value, 10);
@@ -30842,9 +31050,11 @@ async function startRapidFire(){
 
   showQuizLoading('Preparing your Rapid Fire…');
   try{
+    if(!(await hlRfGate_(mode, post))){ hideQuizLoading(); return; }   // v732: practice allowance for free and trial students
     let pool = [];
     if(mode === 'quick' || mode === 'daily'){
-      pool = await (await fetchWithTimeout(`${SHEET_API_URL}?action=random&count=${questionCount}&post=${post}`)).json();
+      pool = await hlRfTakePre_(post, questionCount);   // v730: ready-made questions if they are already loaded
+      if(!pool) pool = await (await fetchWithTimeout(`${SHEET_API_URL}?action=random&count=${questionCount}&post=${post}`)).json();
     } else if(mode === 'weak'){
       const weakSubject = getBestWeakSubject();
       if(!weakSubject){
@@ -31110,6 +31320,16 @@ function refreshOmrStrip(){
 }
 
 // ---------- Render question ----------
+// ---------- v732: "Search this question on Google": opens Google with the question already typed in ----------
+function hlGoogleQuery_(q){
+  let s = hlQStrip_(q && q.Question).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  if(s.length > 220) s = s.slice(0, 220).replace(/\s+\S*$/, '');
+  return s;
+}
+function hlGoogleSearch_(q){
+  const s = hlGoogleQuery_(q); if(!s) return;
+  try{ window.open('https://www.google.com/search?q=' + encodeURIComponent(s), '_blank'); }catch(e){}
+}
 function renderQuestion(){
   const q = quizQuestions[currentIndex];
   document.getElementById('qCounter').textContent = `Q ${currentIndex + 1} / ${quizQuestions.length}`;
@@ -31158,6 +31378,7 @@ function renderQuestion(){
     starBtn.style.color = isBookmarked(q) ? 'var(--gold)' : 'var(--ink-soft)';
   };
 
+  try{ const gb = document.getElementById('qGoogleBtn'); if(gb) gb.onclick = () => hlGoogleSearch_(q); }catch(e){}   // v732
   // Admin-only "Edit this question" controls (does nothing for everyone else)
   try{ hlRenderAdminQuizControls_(q); }catch(e){}
 }
@@ -32298,7 +32519,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v728'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v732'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 93, features: {
   'admin-security': 'Security center (Admin lock, blocked tries)',
   // v714: every owner tool in the Control Center, so the Backend check says exactly which tool is waiting for a newer backend
@@ -36544,6 +36765,7 @@ function reviewRow(q, i, status, chosen){
     ${explanation}
     <div class="rv-actions">
       <button class="rv-act" data-act="bookmark" data-idx="${i}">${isBookmarked(q) ? 'Bookmarked' : 'Bookmark'}</button>
+      <button class="rv-act" data-act="google" data-idx="${i}">Search on Google</button>
       <button class="rv-act" data-act="report" data-idx="${i}">Report a mistake</button>
       ${q.Explanation ? `<button class="rv-act" data-act="listen" data-idx="${i}">Listen</button><button class="rv-act" data-act="save" data-idx="${i}">Save to Notes</button>` : ''}
     </div>
@@ -36602,6 +36824,7 @@ function handleReviewClick(e){
     else if(act.dataset.act === 'listen'){ speakText(q.Explanation || '', act); }
     else if(act.dataset.act === 'save'){ saveQuestionToNotes(q); act.textContent = 'Saved to Notes'; }
     else if(act.dataset.act === 'report'){ hlReportQuestion_(q); }
+    else if(act.dataset.act === 'google'){ hlGoogleSearch_(q); }
   }
 }
 
