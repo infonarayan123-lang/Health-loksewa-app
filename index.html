@@ -26932,6 +26932,26 @@ async function loadQuestionOfDay(){
   }
 }
 
+// v740: admin-only strip under Question of the Day (and Yesterday's question): where it comes from + the answer + Sheet tab/row
+function hlQotdAdminStrip_(q, label){
+  try{
+    if(!q || !hlIsAdminUser_() || !hlAdminModeOn_()) return '';
+    const pk = (typeof hlQotdPost_ === 'function') ? hlQotdPost_() : '';
+    return '<div class="hl-qotd-admin" style="margin-top:10px; padding:8px 10px; border:1.5px dashed var(--gold); border-radius:10px; font-size:11.5px; color:var(--ink); text-align:left;"><b>ADMIN</b> · ' + hlEsc(label || 'Question of the Day') + '<div>' + hlEsc(hlAdminWhereLocal_(q, pk)) + '</div><div class="hl-qotd-admin-out" style="white-space:pre-wrap; word-break:break-word; margin-top:4px;"></div><div style="display:flex; gap:6px; margin-top:6px;"><button type="button" data-hl-qa="where" style="flex:1; margin:0; padding:6px 4px; font-size:12px;">Where is this from?</button><button type="button" data-hl-qa="ans" style="flex:1; margin:0; padding:6px 4px; font-size:12px;">Show answer</button></div></div>';
+  }catch(e){ return ''; }
+}
+if(!window.__hlQotdAdminBound_){
+  window.__hlQotdAdminBound_ = true;
+  document.addEventListener('click', async function(e){
+    const b = e.target && e.target.closest ? e.target.closest('[data-hl-qa]') : null;
+    if(!b) return;
+    const box = b.closest('.hl-qotd-admin'); const out = box && box.querySelector('.hl-qotd-admin-out'); const q = window.hlQotdCur_;
+    if(!out || !q || !hlAdminModeOn_()) return;
+    const pk = (typeof hlQotdPost_ === 'function') ? hlQotdPost_() : '';
+    if(b.dataset.hlQa === 'ans'){ out.textContent = hlAdminAnswerText_(q); return; }
+    out.textContent = 'Looking in the Sheet…'; out.textContent = await hlAdminWhereRemote_(q, pk);
+  });
+}
 function paintQotdQuestion(q, todayKey){
   window.hlQotdCur_ = q;
   const letters = ['A','B','C','D'];
@@ -26950,6 +26970,7 @@ function paintQotdQuestion(q, todayKey){
       <button type="button" class="hl-qshare-btn" data-hl-qshare="question" data-hl-qfmt="square"><i class="bi bi-image"></i> Share as picture</button>
       <button type="button" class="hl-qshare-btn" data-hl-qshare="question" data-hl-qfmt="story"><i class="bi bi-phone"></i> Share as Story</button>
     </div>
+    ${hlQotdAdminStrip_(q, 'Question of the Day')}
   `;
   document.querySelectorAll('.qotd-opt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -26987,6 +27008,7 @@ function paintQotdAnswered(data){
       <button type="button" class="hl-qshare-btn" data-hl-qshare="answer" data-hl-qfmt="square"><i class="bi bi-image"></i> Share answer picture</button>
       <button type="button" class="hl-qshare-btn" data-hl-qshare="answer" data-hl-qfmt="story"><i class="bi bi-phone"></i> Share as Story</button>
     </div>
+    ${hlQotdAdminStrip_(question, 'Question of the Day')}
     <p style="text-align:center; opacity:0.85; font-size:11.5px; margin-top:10px;">Come back tomorrow for a new question! 🗓️</p>
   `;
 }
@@ -32704,7 +32726,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v739'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v740'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 93, features: {
   'admin-security': 'Security center (Admin lock, blocked tries)',
   // v714: every owner tool in the Control Center, so the Backend check says exactly which tool is waiting for a newer backend
@@ -34494,10 +34516,10 @@ function hlAdminModeOn_(){
   try{ return hlIsAdminUser_() && localStorage.getItem('hl_admin_mode') === '1'; }catch(e){ return false; }
 }
 // v739: ADMIN ONLY: "where does this question come from?" and "show me the answer". Students never see any of this (every use is behind hlAdminModeOn_()).
-function hlAdminWhereLocal_(q){
+function hlAdminWhereLocal_(q, postOv){
   const parts = [];
   try{
-    const post = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? String(currentMcqPost).toUpperCase() : '';
+    const post = postOv ? String(postOv).toUpperCase() : ((typeof currentMcqPost !== 'undefined' && currentMcqPost) ? String(currentMcqPost).toUpperCase() : '');
     if(post) parts.push('Exam: ' + post);
     const subj = (q && q.Subject) || (typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.subject) || '';
     if(subj) parts.push('Subject: ' + subj);
@@ -34508,8 +34530,8 @@ function hlAdminWhereLocal_(q){
   }catch(e){}
   return parts.length ? parts.join(' · ') : 'Mixed questions (no single subject or set)';
 }
-async function hlAdminWhereRemote_(q){   // asks the server which Sheet tab and row hold this question (read only)
-  const post = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+async function hlAdminWhereRemote_(q, postOv){   // asks the server which Sheet tab and row hold this question (read only)
+  const post = postOv || ((typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho');
   const hintSheet = (q && q.PastPaper) || (typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.subject) || '';
   let d = null;
   try{ d = await hlAdminQCall_({ op: 'where', post, hintSheet, originalQuestion: String(q && q.Question != null ? q.Question : '') }); }catch(e){ return 'Could not reach the server.'; }
