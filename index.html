@@ -32704,7 +32704,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v738'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v739'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 93, features: {
   'admin-security': 'Security center (Admin lock, blocked tries)',
   // v714: every owner tool in the Control Center, so the Backend check says exactly which tool is waiting for a newer backend
@@ -34493,6 +34493,39 @@ function hlRefreshRoleSoon_(){
 function hlAdminModeOn_(){
   try{ return hlIsAdminUser_() && localStorage.getItem('hl_admin_mode') === '1'; }catch(e){ return false; }
 }
+// v739: ADMIN ONLY: "where does this question come from?" and "show me the answer". Students never see any of this (every use is behind hlAdminModeOn_()).
+function hlAdminWhereLocal_(q){
+  const parts = [];
+  try{
+    const post = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? String(currentMcqPost).toUpperCase() : '';
+    if(post) parts.push('Exam: ' + post);
+    const subj = (q && q.Subject) || (typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.subject) || '';
+    if(subj) parts.push('Subject: ' + subj);
+    if(q && q.PastPaper) parts.push('Paper: ' + q.PastPaper);
+    if(q && q.Chapter) parts.push('Chapter: ' + q.Chapter);
+    if(typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.setNumber) parts.push('Set ' + currentSetInfo.setNumber + (currentSetInfo.totalSets ? ' of ' + currentSetInfo.totalSets : ''));
+    if(q && q.ID) parts.push('ID: ' + q.ID);
+  }catch(e){}
+  return parts.length ? parts.join(' · ') : 'Mixed questions (no single subject or set)';
+}
+async function hlAdminWhereRemote_(q){   // asks the server which Sheet tab and row hold this question (read only)
+  const post = (typeof currentMcqPost !== 'undefined' && currentMcqPost) ? currentMcqPost : 'pho';
+  const hintSheet = (q && q.PastPaper) || (typeof currentSetInfo !== 'undefined' && currentSetInfo && currentSetInfo.subject) || '';
+  let d = null;
+  try{ d = await hlAdminQCall_({ op: 'where', post, hintSheet, originalQuestion: String(q && q.Question != null ? q.Question : '') }); }catch(e){ return 'Could not reach the server.'; }
+  if(!d) return 'No answer from the server.';
+  if(d.ok){
+    if(!d.count) return 'Not found in the Sheet (it may have been edited or removed).';
+    return d.matches.map(m => 'Tab "' + m.tab + '", row ' + m.row + ' · ' + m.status + (m.id ? ' · ID ' + m.id : '')).join('\n') + (d.count > d.matches.length ? '\n…and ' + (d.count - d.matches.length) + ' more' : '') + (d.count > 1 ? '\nThis question text appears ' + d.count + ' times.' : '');
+  }
+  try{ return hlAdminErrorText_(d); }catch(e){ return 'Could not find it.'; }
+}
+function hlAdminAnswerText_(q){
+  const L = (typeof correctLetterOf === 'function') ? correctLetterOf(q) : String(q && q.CorrectAnswer || '').trim().toUpperCase();
+  const txt = q && L ? q['Option' + L] : '';
+  const ex = q && q.Explanation ? String(q.Explanation).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400) : '';
+  return 'Correct answer: ' + (L || '?') + (txt ? ' · ' + String(txt).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '') + (ex ? '\nExplanation: ' + ex : '\nNo explanation saved for this question.');
+}
 function hlRenderAdminQuizControls_(q){
   let bar = document.getElementById('hlAdminQuizBar');
   const qText = document.getElementById('qText');
@@ -34522,7 +34555,12 @@ function hlRenderAdminQuizControls_(q){
     + '<button type="button" id="hlAdminDupBtn" style="' + sec + '">Duplicate</button>'
     + '<button type="button" id="hlAdminMoveBtn" style="' + sec + '">Move</button>'
     + '<button type="button" id="hlAdminArchBtn" style="' + sec + '">Archive</button>'
-    + '</div><div id="hlAdminQuizStatus" style="font-size:11.5px; margin-top:6px; color:var(--ink); min-height:0;"></div>';
+    + '</div><div style="display:flex; gap:6px; margin-top:6px;">'
+    + '<button type="button" id="hlAdminWhereBtn" style="' + sec + '">Where is this from?</button>'
+    + '<button type="button" id="hlAdminAnsBtn" style="' + sec + '">Show answer</button>'
+    + '</div><div id="hlAdminInfo" style="font-size:11.5px; margin-top:6px; color:var(--ink); white-space:pre-wrap; word-break:break-word;">' + hlEsc(hlAdminWhereLocal_(q)) + '</div><div id="hlAdminQuizStatus" style="font-size:11.5px; margin-top:6px; color:var(--ink); min-height:0;"></div>';
+  bar.querySelector('#hlAdminWhereBtn').onclick = async () => { const el = bar.querySelector('#hlAdminInfo'); const cq = quizQuestions[currentIndex]; el.textContent = hlAdminWhereLocal_(cq) + '\nLooking in the Sheet…'; el.textContent = hlAdminWhereLocal_(cq) + '\n' + await hlAdminWhereRemote_(cq); };
+  bar.querySelector('#hlAdminAnsBtn').onclick = () => { const el = bar.querySelector('#hlAdminInfo'); const cq = quizQuestions[currentIndex]; el.textContent = hlAdminWhereLocal_(cq) + '\n' + hlAdminAnswerText_(cq); };
   bar.querySelector('#hlAdminDupBtn').onclick = () => hlAdminQAction_(quizQuestions[currentIndex], 'duplicate');
   bar.querySelector('#hlAdminMoveBtn').onclick = () => hlAdminQAction_(quizQuestions[currentIndex], 'move');
   bar.querySelector('#hlAdminArchBtn').onclick = () => hlAdminQAction_(quizQuestions[currentIndex], 'archive');
@@ -37100,6 +37138,7 @@ function reviewRow(q, i, status, chosen){
     ${note}
     <div class="rv-opts">${optsHtml}</div>
     ${explanation}
+    ${(function(){ try{ return hlAdminModeOn_() ? '<div class="rv-admin" style="margin-top:8px; padding:8px 10px; border:1.5px dashed var(--gold); border-radius:10px; font-size:11.5px;"><b>ADMIN</b> · ' + hlEsc(hlAdminWhereLocal_(q)) + '<div id="rvw' + i + '" style="white-space:pre-wrap; margin-top:4px;"></div><button class="rv-act" data-act="where" data-idx="' + i + '" style="margin-top:6px;">Where is this from?</button></div>' : ''; }catch(e){ return ''; } })()}
     <div class="rv-actions">
       <button class="rv-act" data-act="bookmark" data-idx="${i}">${isBookmarked(q) ? 'Bookmarked' : 'Bookmark'}</button>
       <button class="rv-act" data-act="google" data-idx="${i}">Search on Google</button>
@@ -37162,6 +37201,7 @@ function handleReviewClick(e){
     else if(act.dataset.act === 'save'){ saveQuestionToNotes(q); act.textContent = 'Saved to Notes'; }
     else if(act.dataset.act === 'report'){ hlReportQuestion_(q); }
     else if(act.dataset.act === 'google'){ hlGoogleSearch_(q); }
+    else if(act.dataset.act === 'where'){ const out = document.getElementById('rvw' + act.dataset.idx); if(out){ out.textContent = 'Looking in the Sheet…'; hlAdminWhereRemote_(q).then(t => { out.textContent = t; }); } }
   }
 }
 
