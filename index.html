@@ -195,7 +195,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Health Loksewa — MCQ Practice</title>
+<title>Health Loksewa Hub — MCQ Practice</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1426">
 <link rel="icon" href="icon-192.png">
@@ -563,6 +563,7 @@ button,input,select,textarea{font-family:var(--hl-font)}
     flex:1; text-align:center; color:#fff; font-weight:800;
     font-size:18px; letter-spacing:0.03em; font-family:var(--hl-font);
   }
+  @media (max-width:345px){ .header-brand-title{ font-size:15px; letter-spacing:0; white-space:nowrap; } }
   .header-status-line{
     font-size:12px; color:#fff; cursor:pointer; font-weight:600;
     margin:4px 0 12px; padding:11px 14px; line-height:1.35;
@@ -1341,6 +1342,8 @@ button,input,select,textarea{font-family:var(--hl-font)}
   }
   .legal-info-content h3:first-child{ margin-top:0; }
   .legal-info-content p{ margin-bottom:10px; }
+  .legal-info-content p.hl-ref{ padding-left:2em; text-indent:-2em; margin:0 0 9px; line-height:1.6; font-size:13.5px; overflow-wrap:anywhere; }
+  .legal-info-content p.hl-ref a{ white-space:nowrap; font-weight:700; }
   .legal-info-content ul{ margin:0 0 10px 20px; }
   .legal-info-content li{ margin-bottom:5px; }
   .legal-info-content a{ color:var(--navy-on-light); }
@@ -3312,7 +3315,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <!-- TOP HEADER BAR -->
       <div class="app-header-bar">
         <button class="header-logo-btn" id="headerLogoBtn" aria-label="News &amp; Resources">📰</button>
-        <div class="header-brand-title">Health Loksewa</div>
+        <div class="header-brand-title">Health Loksewa Hub</div>
         <div class="header-icons">
           <button class="header-icon-btn notif-btn-wrap" id="headerNotifBtn" aria-label="Notifications">
             🔔
@@ -3582,8 +3585,8 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
       <div id="homeThemeBand"><section class="hlj" aria-label="Study today. Serve tomorrow."><div class="hlj-top"><svg class="hlj-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="8" y="14" width="48" height="34" rx="4" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M10 18l22 17 22-17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 38l3 6 6.6.9-4.8 4.6 1.2 6.5L32 52.8l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z" fill="#FFD54A"/></svg><div><p class="hlj-eyebrow">Your journey</p><div class="hlj-title" role="heading" aria-level="2">Study today. Serve tomorrow.</div><p class="hlj-ne" lang="ne">आज पढ्नुहोस्, भोलि सेवा गर्नुहोस्।</p></div></div><p class="hlj-story">Every appointment letter begins with one quiet hour of study. Make today count.</p><ol class="hlj-steps" aria-label="Your journey: Learn, Practise, Revise, Pass, Serve"><li><span class="hlj-dot" aria-hidden="true">1</span>Learn</li><li><span class="hlj-dot" aria-hidden="true">2</span>Practise</li><li><span class="hlj-dot" aria-hidden="true">3</span>Revise</li><li><span class="hlj-dot" aria-hidden="true">4</span>Pass</li><li><span class="hlj-dot" aria-hidden="true">&#9733;</span>Serve</li></ol></section></div>
 
       <div class="app-footer">
-        <div class="footer-brand">Health Loksewa</div>
-        © 2026 Health Loksewa. All rights reserved.<br>
+        <div class="footer-brand">Health Loksewa Hub</div>
+        © 2026 Health Loksewa Hub. All rights reserved.<br>
         Produced by Narayan Prasad Rimal
       </div>
       <div id="hlViewCount" class="hl-viewcount" hidden><span class="vi" aria-hidden="true">📊</span><b id="hlVcTotal">0</b> <span>total views</span> <i>·</i> <b id="hlVcToday">0</b> <span>views today</span></div>
@@ -3828,6 +3831,7 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
           <button class="profile-menu-item" id="menuShareApp"><span class="pm-icon"><i class="bi bi-share"></i></span> Share app</button>
           <button class="profile-menu-item" id="menuCommunityRules"><span class="pm-icon"><i class="bi bi-people"></i></span> Community Rules</button>
           <button class="profile-menu-item" id="menuContentPolicy"><span class="pm-icon"><i class="bi bi-patch-check"></i></span> How we check our content</button>
+          <button class="profile-menu-item" id="menuReferences"><span class="pm-icon"><i class="bi bi-journal-bookmark"></i></span> Sources and references</button>
           <button class="profile-menu-item" id="menuReportProblem"><span class="pm-icon"><i class="bi bi-flag"></i></span> Report a problem or user</button>
           <button class="profile-menu-item" id="menuAdminCenter" style="display:none;"><span class="pm-icon"><i class="bi bi-grid-1x2"></i></span> Admin Control Center</button>
           <button class="profile-menu-item" id="menuAdminReports" style="display:none;"><span class="pm-icon"><i class="bi bi-shield-exclamation"></i></span> Reports (admin)</button>
@@ -4686,6 +4690,14 @@ a#forgotPasswordLink, a#loginToggleLink, a#editNameLink, a#homeViewFullProgressL
         <div style="font-size:14px; font-weight:800; margin-bottom:4px;">Compare with friends</div>
         <div style="font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin-bottom:10px;">Make a Study Group, share its code with your friends, and see who is ahead. Each group has its own leaderboard.</div>
         <button type="button" class="calc-btn" id="lbFriendsBtn" style="margin:0; width:auto; padding:8px 16px; font-size:12.5px;">Open Study Groups</button>
+      </div>
+      <div id="lbPublicCard" class="content-card" hidden style="margin-top:12px; padding:14px 16px; border-top:4px solid #7C3AED;">
+        <div style="font-size:14px; font-weight:800; margin-bottom:4px;">Show me on the website's Top Learners</div>
+        <div style="font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin-bottom:10px;">Every week the best learners are shown on healthloksewa.com. It is <b>your choice</b> and it is <b>off</b> unless you turn it on. If you turn it on, people can see only your <b>first name</b>, your <b>weekly points</b> and your <b>place</b>. Nothing else is shown: not your email, photo or phone. You can turn it off any time and it disappears from the website within seconds.</div>
+        <div id="lbPublicMsg" style="font-size:12.5px; font-weight:700; margin-bottom:8px;" role="status" aria-live="polite"></div>
+        <div id="lbPublicAsk" hidden style="margin-bottom:8px; font-size:12.5px; line-height:1.5;"></div>
+        <button type="button" class="calc-btn" id="lbPublicBtn" style="margin:0; width:auto; padding:8px 16px; font-size:12.5px;">Checking…</button>
+        <button type="button" class="calc-btn" id="lbPublicNo" hidden style="margin:0 0 0 8px; width:auto; padding:8px 16px; font-size:12.5px; background:var(--panel); color:var(--ink); border:1.5px solid var(--line);">Cancel</button>
       </div>
       <div id="leaderboardContent">
         <p style="color:var(--ink-soft); font-size:13.5px;">Loading…</p>
@@ -23639,6 +23651,69 @@ document.addEventListener('click', function(ev){
   const t = ev.target && ev.target.closest ? ev.target.closest('#lbFriendsBtn') : null; if(!t) return;
   try{ showScreen(studyGroupsScreen); if(window.renderMyGroups) renderMyGroups(); else if(typeof renderMyGroups === 'function') renderMyGroups(); }catch(e){}
 });
+/* ===== v742: Weekly Top Learners on the website - opt-in switch (default OFF). Only talks to the backend (publicBoardGet / publicBoardSet); every text is set with textContent. ===== */
+let hlPb_ = { on: null, busy: false, asking: false, at: 0 };
+function hlPbEls_(){ return { card: document.getElementById('lbPublicCard'), msg: document.getElementById('lbPublicMsg'), ask: document.getElementById('lbPublicAsk'), btn: document.getElementById('lbPublicBtn'), no: document.getElementById('lbPublicNo') }; }
+function hlPbPaint_(msg){
+  const e = hlPbEls_(); if(!e.card || !e.btn) return;
+  e.msg.textContent = msg || (hlPb_.on === true ? 'ON: your first name and weekly points can be seen on the website.' : hlPb_.on === false ? 'OFF: you are not shown on the website.' : '');
+  e.msg.style.color = hlPb_.on === true ? '#047857' : 'var(--ink-soft)';
+  e.ask.hidden = !hlPb_.asking; e.no.hidden = !hlPb_.asking;
+  if(hlPb_.asking){
+    const nm = hlPbFirstName_();
+    e.ask.textContent = 'Please confirm: the website will show "' + nm + '", your points this week and your place. Nothing else.';
+    e.btn.textContent = 'Yes, show my first name';
+  } else e.btn.textContent = hlPb_.on === true ? 'Turn off' : hlPb_.on === false ? 'Turn on' : 'Checking…';
+  e.btn.disabled = hlPb_.busy || hlPb_.on === null;
+  e.btn.style.opacity = e.btn.disabled ? '.6' : '1';
+}
+function hlPbFirstName_(){
+  const raw = String((window.currentUser && window.currentUser.displayName) || '').trim();
+  if(!raw || /[@<>&"\/\\]/.test(raw)) return 'Learner';
+  let w = raw.split(/\s+/)[0]; try{ w = w.replace(/[^\p{L}\p{M}'\-]/gu, ''); }catch(e){ w = w.replace(/[^A-Za-z'\-]/g, ''); }
+  w = w.slice(0, 14); return w.length >= 2 ? w : 'Learner';
+}
+async function hlPbCall_(action, extra){
+  const token = window.getAiAuthToken ? await window.getAiAuthToken() : '';
+  if(!token) return { error: 'auth' };
+  const res = await postJsonWithTimeout(Object.assign({ action: action, idToken: token }, extra || {}), 15000);
+  return await res.json();
+}
+function hlPbErrText_(r){
+  const e = r && r.error;
+  if(e === 'wait') return 'Please wait a few seconds and try again.';
+  if(e === 'full') return 'The Top Learners list is full for now. Please try again later.';
+  if(e === 'auth') return 'Please sign in again and try once more.';
+  return 'Could not reach the server. Your choice has not changed. Please try again later.';
+}
+async function hlPbInit_(){
+  const e = hlPbEls_(); if(!e.card) return;
+  if(!window.currentUser){ e.card.hidden = true; return; }
+  e.card.hidden = false;
+  if(hlPb_.on !== null && Date.now() - hlPb_.at < 300000){ hlPbPaint_(); return; }   // known in the last 5 minutes: no new request
+  hlPb_.asking = false; hlPb_.on = null; hlPbPaint_();
+  try{
+    const r = await hlPbCall_('publicBoardGet');
+    if(r && r.ok === true){ hlPb_.on = r.on === true; hlPb_.at = Date.now(); hlPbPaint_(); }
+    else { e.card.hidden = (r && r.error === 'auth'); hlPb_.on = null; hlPbPaint_(r && r.error === 'auth' ? '' : 'Could not check right now.'); e.btn.textContent = 'Try again'; e.btn.disabled = false; e.btn.style.opacity = '1'; hlPb_.retry = true; }
+  }catch(err){ hlPb_.on = null; hlPbPaint_('Could not check right now.'); e.btn.textContent = 'Try again'; e.btn.disabled = false; e.btn.style.opacity = '1'; hlPb_.retry = true; }
+}
+document.addEventListener('click', async (ev) => {
+  const t = ev.target && ev.target.closest ? ev.target.closest('#lbPublicBtn,#lbPublicNo') : null; if(!t) return;
+  ev.preventDefault();
+  if(hlPb_.busy) return;
+  if(t.id === 'lbPublicNo'){ hlPb_.asking = false; hlPbPaint_(); return; }
+  if(hlPb_.retry && hlPb_.on === null){ hlPb_.retry = false; hlPb_.at = 0; hlPbInit_(); return; }
+  if(hlPb_.on === null) return;
+  if(hlPb_.on === false && !hlPb_.asking){ hlPb_.asking = true; hlPbPaint_(); return; }   // turning ON needs one more tap: an explicit yes
+  const wantOn = (hlPb_.on === false);
+  hlPb_.busy = true; hlPbPaint_('Saving…');
+  try{
+    const r = await hlPbCall_('publicBoardSet', { on: wantOn });
+    if(r && r.ok === true){ hlPb_.on = r.on === true; hlPb_.at = Date.now(); hlPb_.asking = false; hlPb_.busy = false; hlPbPaint_(); }
+    else { hlPb_.busy = false; hlPb_.asking = false; hlPbPaint_(hlPbErrText_(r)); }
+  }catch(err){ hlPb_.busy = false; hlPb_.asking = false; hlPbPaint_(hlPbErrText_(null)); }
+});
 async function renderLeaderboard(){
   const wrap = document.getElementById('leaderboardContent');
   const rankCardWrap = document.getElementById('leaderboardMyRankCard');
@@ -23648,6 +23723,7 @@ async function renderLeaderboard(){
   checkWeeklyRewards();
   checkMonthlyChampionship();
   renderLeaderboardBadges();
+  try{ hlPbInit_(); }catch(e){}
 
   if(!window.fetchLeaderboard){
     wrap.innerHTML = `<p style="color:var(--ink-soft); font-size:13.5px;">Leaderboard needs you to be signed in.</p>`;
@@ -24735,7 +24811,7 @@ window.addEventListener('pageshow', (event) => {
 function openLegalInfo(title, htmlContent){
   document.getElementById('legalInfoTitle').textContent = title;
   const legalBox = document.getElementById('legalInfoContent');
-  if(/^(Privacy Policy|Terms and Conditions|Community Rules)$/.test(String(title))) legalBox.setAttribute('data-hl-nolang', ''); else legalBox.removeAttribute('data-hl-nolang');   /* legal texts stay as written until the owner has checked the Nepali */
+  if(/^(Privacy Policy|Terms and Conditions|Community Rules|Sources and references)$/.test(String(title))) legalBox.setAttribute('data-hl-nolang', ''); else legalBox.removeAttribute('data-hl-nolang');   /* legal texts stay as written until the owner has checked the Nepali */
   legalBox.innerHTML = htmlContent;
   legalInfoBackTarget = profileScreen;
   showScreen(legalInfoScreen);
@@ -32740,7 +32816,7 @@ safeOn('scanTorchBtn', 'click', () => {
 
 // v646: start the Web Portal refresh early (behind the loading and sign-in screens), so the newest links are ready before Home is even shown.
 setTimeout(() => { try{ if(window.renderHomeWebPortal) renderHomeWebPortal(); }catch(e){} }, 400);
-const HL_APP_VERSION_ = 'v741'; // v680: Profile colours
+const HL_APP_VERSION_ = 'v744'; // v680: Profile colours
 const HL_EXPECTED_BACKEND_ = { version: 93, features: {
   'admin-security': 'Security center (Admin lock, blocked tries)',
   // v714: every owner tool in the Control Center, so the Backend check says exactly which tool is waiting for a newer backend
@@ -33384,7 +33460,7 @@ window.addEventListener('unhandledrejection', (ev) => { try{ hlNoteQuotaError_(e
 // for 5 minutes (the same address, the same day), so going back and forth costs nothing. Pull-to-refresh and the owner's "Manage this screen" always get a fresh answer
 // (hlClearGetCache_). Only successful GET answers are remembered (never errors, never POST, never any other request); every start of the app begins empty.
 // ==========================================================================================
-const HL_GET_CACHE_ACTIONS_ = ['questionOfDay', 'homeCarousel', 'examDates', 'notifications'];
+const HL_GET_CACHE_ACTIONS_ = ['questionOfDay', 'homeCarousel', 'examDates', 'notifications', 'references'];
 const HL_GET_CACHE_TTL_MS_ = 5 * 60 * 1000;
 const hlGetCache_ = new Map();
 function hlClearGetCache_(){ hlGetCache_.clear(); }
@@ -34283,6 +34359,40 @@ safeOn('menuCommunityRules', 'click', () => { openLegalInfo('Community Rules', h
 // Support and About > "How we check our content": opens the website page in a new tab. WEB version only (the Android app shows no website mentions: the row is hidden there).
 // The address is a constant on purpose (it is changed together with the app on the day the domain changes).
 const HL_CONTENT_POLICY_URL_ = 'https://healthloksewa.com/content-policy.html';
+/* ===== v743: Profile > Support and About > Sources and references. The owner types the list by hand in the Sheet tab "References" (Reference | Link | Category | Order).
+   Shown line by line (no boxes) in a reference style: the second line of each reference is indented. *Stars* around a title make it italic. A line with a link gets an "Open" link. ===== */
+function hlRefLine_(text, link){
+  let s = hlEsc(text).replace(/\*([^*\n]{1,300})\*/g, '<em>$1</em>');
+  const u = hlSafeHttps_(link);
+  if(u) s += ' <a href="' + hlEsc(u) + '" target="_blank" rel="noopener noreferrer">Open &#8599;</a>';
+  return '<p class="hl-ref">' + s + '</p>';
+}
+function hlRefsHtml_(items){
+  const ok = items.filter(i => i && typeof i.text === 'string'), hasCat = ok.some(i => String(i.category || '').trim());
+  if(!hasCat) return ok.map(i => hlRefLine_(i.text, i.link)).join('');
+  const order = [], groups = {};   // each heading once, in the order it first appears; lines keep the Sheet order inside it
+  ok.forEach(i => { const c = String(i.category || '').trim() || 'Other'; if(!Object.prototype.hasOwnProperty.call(groups, c)){ groups[c] = []; order.push(c); } groups[c].push(i); });
+  return order.map(c => '<h3>' + hlEsc(c) + '</h3>' + groups[c].map(i => hlRefLine_(i.text, i.link)).join('')).join('');
+}
+async function hlOpenReferences_(){
+  const title = 'Sources and references';
+  openLegalInfo(title, '<p style="color:var(--ink-soft);">Loading&hellip;</p>');
+  const note = '<p style="margin-top:16px; font-size:12px; color:var(--ink-soft); line-height:1.5;">Health Loksewa is an independent study aid. It is not an official publication of any government office. Please check the official documents for the latest rules and numbers.</p>';
+  const adminNote = hlIsOwnerRaw_() ? '<p style="margin-top:10px; font-size:12px; color:var(--ink-soft); line-height:1.5;"><b>Admin:</b> edit this list in your Google Sheet, tab <b>References</b> (columns: Reference, Link, Category, Order). Put *stars* around a title to make it italic. Link and Category are optional.</p>' : '';
+  let items = null;
+  try{
+    const res = await fetch(`${SHEET_API_URL}?action=references`);
+    const j = await res.json();
+    if(j && j.ok === true && Array.isArray(j.items)){ items = j.items.slice(0, 400); try{ localStorage.setItem('hl_refs_v1', JSON.stringify(items)); }catch(e){} }
+  }catch(e){}
+  if(items === null){ try{ const c = JSON.parse(localStorage.getItem('hl_refs_v1') || 'null'); if(Array.isArray(c)) items = c; }catch(e){} }
+  const tEl = document.getElementById('legalInfoTitle'), box = document.getElementById('legalInfoContent');
+  if(!tEl || !box || tEl.textContent !== title) return;   // the student already went somewhere else
+  if(items === null) box.innerHTML = '<p>Could not load the list now. Please check your internet and try again.</p>' + note;
+  else if(!items.length) box.innerHTML = '<p>The list of sources will be shown here soon.</p>' + note + adminNote;
+  else box.innerHTML = hlRefsHtml_(items) + note + adminNote;
+}
+safeOn('menuReferences', 'click', () => { hlOpenReferences_(); });
 function hlContentPolicyRow_(){ const b = document.getElementById('menuContentPolicy'); if(b) b.style.display = hlIsNative_() ? 'none' : ''; }
 hlContentPolicyRow_();
 try{ const acc = document.getElementById('accSupport'); if(acc) acc.addEventListener('toggle', hlContentPolicyRow_); }catch(e){}
